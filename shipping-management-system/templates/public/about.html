@@ -1,0 +1,818 @@
+{% extends "base.html" %}
+
+{% block title %}About DHL Group - Global Logistics Leader{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* DHL About Page Styles - Corporate Version */
+    .about-header {
+        position: relative;
+        background: linear-gradient(135deg, #D40511 0%, #AA0000 100%);
+        color: white;
+        padding: 80px 0;
+        margin-bottom: 40px;
+        overflow: hidden;
+    }
+
+    .about-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23FFCC00" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+        background-size: cover;
+        opacity: 0.15;
+        animation: dhlWave 20s linear infinite;
+    }
+
+    .about-header h1 {
+        position: relative;
+        z-index: 2;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: -0.5px;
+        font-size: 3rem;
+    }
+
+    .about-header p {
+        position: relative;
+        z-index: 2;
+        font-size: 1.2rem;
+        opacity: 0.9;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .about-header i {
+        color: #FFCC00;
+        margin-right: 10px;
+    }
+
+    /* DHL Story Section */
+    .story-section {
+        padding: 40px 0;
+    }
+
+    .story-section h2 {
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: -0.5px;
+        position: relative;
+        padding-bottom: 15px;
+        margin-bottom: 30px;
+        color: #2D2D2D;
+    }
+
+    .story-section h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: #FFCC00;
+    }
+
+    .story-section p {
+        color: #666666;
+        line-height: 1.8;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+    }
+
+    .story-image {
+        position: relative;
+        overflow: hidden;
+        border: none;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .story-image:hover {
+        transform: scale(1.02);
+        box-shadow: 0 15px 40px rgba(212, 5, 17, 0.2);
+    }
+
+    .story-image::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: #FFCC00;
+    }
+
+    /* DHL Values Cards */
+    .value-card {
+        border: none !important;
+        border-radius: 0 !important;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        background: #FFFFFF;
+        border-bottom: 3px solid transparent !important;
+        padding: 30px 20px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    .value-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(212, 5, 17, 0.1) !important;
+        border-bottom-color: #FFCC00 !important;
+    }
+
+    .value-card i {
+        color: #D40511;
+        transition: all 0.3s ease;
+    }
+
+    .value-card:hover i {
+        transform: scale(1.1);
+        color: #AA0000;
+    }
+
+    .value-card h4 {
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin: 20px 0 15px;
+        color: #2D2D2D;
+    }
+
+    .value-card p {
+        color: #666666;
+        line-height: 1.6;
+    }
+
+    /* DHL Leadership Team */
+    .team-section {
+        padding: 60px 0;
+        background: #F8F9FA;
+        margin-top: 40px;
+    }
+
+    .team-section h2 {
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: -0.5px;
+        position: relative;
+        padding-bottom: 15px;
+        margin-bottom: 50px;
+        text-align: center;
+        color: #2D2D2D;
+    }
+
+    .team-section h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 3px;
+        background: #FFCC00;
+    }
+
+    .team-card {
+        border: none !important;
+        border-radius: 0 !important;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        background: #FFFFFF;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    .team-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(212, 5, 17, 0.15) !important;
+    }
+
+    .team-card img {
+        border-radius: 0 !important;
+        padding: 0 !important;
+        transition: all 0.5s ease;
+        filter: grayscale(20%);
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+    }
+
+    .team-card:hover img {
+        transform: scale(1.05);
+        filter: grayscale(0%);
+    }
+
+    .team-card .card-body {
+        position: relative;
+        padding: 20px;
+        text-align: center;
+        border-top: 3px solid #FFCC00;
+    }
+
+    .team-card h5 {
+        font-weight: 700;
+        color: #2D2D2D;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .team-card p {
+        color: #D40511;
+        font-weight: 500;
+        margin: 0;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.3px;
+    }
+
+    /* DHL Stats Counter */
+    .about-stats {
+        background: linear-gradient(135deg, #2D2D2D 0%, #1A1A1A 100%);
+        color: white;
+        padding: 60px 0;
+        margin: 40px 0;
+    }
+
+    .stat-item {
+        text-align: center;
+        position: relative;
+    }
+
+    .stat-item i {
+        color: #FFCC00;
+        font-size: 3rem;
+        margin-bottom: 15px;
+    }
+
+    .stat-item h3 {
+        font-weight: 700;
+        font-size: 2.5rem;
+        margin-bottom: 5px;
+        color: #FFCC00;
+    }
+
+    .stat-item p {
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        opacity: 0.9;
+    }
+
+    .stat-item::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        right: 0;
+        transform: translateY(-50%);
+        width: 1px;
+        height: 50px;
+        background: rgba(255,255,255,0.2);
+    }
+
+    .stat-item:last-child::after {
+        display: none;
+    }
+
+    /* DHL Timeline - Corporate History */
+    .timeline-section {
+        padding: 60px 0;
+    }
+
+    .timeline {
+        position: relative;
+        padding: 40px 0;
+    }
+
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 3px;
+        height: 100%;
+        background: linear-gradient(180deg, #D40511, #FFCC00, #D40511);
+    }
+
+    .timeline-item {
+        position: relative;
+        margin-bottom: 60px;
+    }
+
+    .timeline-item:nth-child(odd) {
+        padding-right: calc(50% + 40px);
+        text-align: right;
+    }
+
+    .timeline-item:nth-child(even) {
+        padding-left: calc(50% + 40px);
+        text-align: left;
+    }
+
+    .timeline-year {
+        display: inline-block;
+        background: #D40511;
+        color: white;
+        padding: 10px 25px;
+        font-weight: 700;
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        position: relative;
+        border-left: 4px solid #FFCC00;
+    }
+
+    .timeline-content {
+        background: white;
+        padding: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        border-left: 4px solid #FFCC00;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-content {
+        border-left: none;
+        border-right: 4px solid #FFCC00;
+    }
+
+    .timeline-content h5 {
+        color: #2D2D2D;
+        font-weight: 700;
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+    }
+
+    .timeline-content p {
+        color: #666666;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    /* DHL Global Network Section */
+    .dhl-network-section {
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        padding: 60px 0;
+        margin: 40px 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .dhl-network-section::before {
+        content: '';
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 300px;
+        height: 300px;
+        background-image: url('https://www.dhl.com/content/dam/dhl/global/core/images/logos/dhl-logo-symbol.svg');
+        background-size: contain;
+        background-repeat: no-repeat;
+        opacity: 0.03;
+        transform: rotate(15deg);
+    }
+
+    .network-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        margin-top: 40px;
+    }
+
+    .network-stat-item {
+        text-align: center;
+        padding: 30px;
+        background: white;
+        border: 1px solid #e9ecef;
+        transition: all 0.3s ease;
+    }
+
+    .network-stat-item:hover {
+        border-color: #D40511;
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(212,5,17,0.1);
+    }
+
+    .network-stat-item i {
+        font-size: 2.5rem;
+        color: #D40511;
+        margin-bottom: 15px;
+    }
+
+    .network-stat-item h4 {
+        color: #2D2D2D;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .network-stat-item p {
+        color: #666666;
+        margin: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+        .network-stats {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .about-header h1 {
+            font-size: 2.2rem;
+        }
+
+        .timeline::before {
+            left: 20px;
+        }
+        
+        .timeline-item:nth-child(odd),
+        .timeline-item:nth-child(even) {
+            padding-left: 60px;
+            padding-right: 0;
+            text-align: left;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content,
+        .timeline-item:nth-child(even) .timeline-content {
+            border-left: 4px solid #FFCC00;
+            border-right: none;
+        }
+        
+        .stat-item::after {
+            display: none;
+        }
+
+        .network-stats {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .team-card img {
+            height: 250px;
+        }
+    }
+
+    /* DHL Button Styles */
+    .btn-outline-dhl {
+        border: 2px solid #D40511;
+        color: #D40511;
+        background: transparent;
+        padding: 10px 30px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-outline-dhl:hover {
+        background: #D40511;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(212,5,17,0.3);
+    }
+
+    .btn-dhl-primary {
+        background: #D40511;
+        color: white;
+        border: none;
+        padding: 10px 30px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-dhl-primary:hover {
+        background: #AA0000;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(212,5,17,0.3);
+    }
+
+    .border-bottom {
+        border-bottom: 3px solid #FFCC00 !important;
+    }
+
+    .counter {
+        font-weight: 700;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- About Header -->
+<div class="about-header">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold mb-3">
+            <i class="fas fa-shipping-fast"></i> About DHL Group
+        </h1>
+        <p class="lead mx-auto">
+            DHL is the world's leading logistics company, connecting people and markets and enabling global trade. 
+            With around 600,000 employees in more than 220 countries and territories, we deliver excellence. Simply delivered.
+        </p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <!-- Our Story Section - DHL History -->
+    <div class="story-section row mb-5 align-items-center">
+        <div class="col-lg-6">
+            <h2>Our History</h2>
+            <p>
+                DHL was founded in 1969 in San Francisco by Adrian Dalsey, Larry Hillblom, and Robert Lynn – 
+                the initials of their last names gave the company its name. They revolutionized the logistics industry 
+                by starting a new service: delivering documents by air before the cargo ship carrying the corresponding 
+                goods arrived at the port, dramatically reducing customs clearance times.
+            </p>
+            <p>
+                Today, DHL is part of Deutsche Post DHL Group, the world's leading logistics provider. With five operating 
+                divisions – DHL Express, DHL Global Forwarding, DHL Supply Chain, DHL eCommerce, and Post & Parcel Germany – 
+                we offer an unrivalled portfolio of logistics services ranging from national and international parcel delivery 
+                to international express, road, air and ocean transport to industrial supply chain management.
+            </p>
+            <div class="mt-4">
+                <a href="#" class="btn-dhl-primary me-2"><i class="fas fa-play-circle"></i> Watch Our Story</a>
+                <a href="#" class="btn-outline-dhl"><i class="fas fa-download"></i> Company Brochure</a>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <img src="https://www.dpdhl.com/content/dam/dpdhl/en/innovation/technology/dhl-trend-report/dhl-trend-report-background.jpg" 
+                 alt="DHL History" class="story-image img-fluid rounded shadow"
+                 onerror="this.src='https://via.placeholder.com/600x400/D40511/FFCC00?text=DHL+Global+Logistics'">
+        </div>
+    </div>
+
+    <!-- DHL Group Key Figures -->
+    <div class="about-stats">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-6 stat-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3 class="counter" data-target="1969">0</h3>
+                    <p>Founded</p>
+                </div>
+                <div class="col-md-3 col-6 stat-item">
+                    <i class="fas fa-globe"></i>
+                    <h3 class="counter" data-target="220">0</h3>
+                    <p>Countries</p>
+                </div>
+                <div class="col-md-3 col-6 stat-item">
+                    <i class="fas fa-users"></i>
+                    <h3 class="counter" data-target="600000">0</h3>
+                    <p>Employees</p>
+                </div>
+                <div class="col-md-3 col-6 stat-item">
+                    <i class="fas fa-euro-sign"></i>
+                    <h3 class="counter" data-target="82">0</h3>
+                    <p>Billion Revenue (€)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vision, Mission, Values - DHL Corporate -->
+    <div class="row mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="value-card h-100">
+                <div class="text-center">
+                    <i class="fas fa-eye fa-3x mb-3"></i>
+                    <h4>Our Vision</h4>
+                    <p class="text-muted">
+                        To be the logistics company for the world – connecting people and markets, 
+                        improving lives, and enabling global trade through sustainable practices.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="value-card h-100">
+                <div class="text-center">
+                    <i class="fas fa-bullseye fa-3x mb-3"></i>
+                    <h4>Our Mission</h4>
+                    <p class="text-muted">
+                        Excellence. Simply delivered. We provide unrivalled logistics solutions 
+                        with a focus on quality, reliability, and customer satisfaction.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="value-card h-100">
+                <div class="text-center">
+                    <i class="fas fa-heart fa-3x mb-3"></i>
+                    <h4>Our Values</h4>
+                    <p class="text-muted">
+                        Respect & Results – putting customers first, working as one team, 
+                        taking responsibility, and delivering on our promises.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DHL Global Network -->
+    <div class="dhl-network-section">
+        <div class="container">
+            <h2 class="text-center mb-5">
+                <span class="border-bottom pb-2">DHL Global Network</span>
+            </h2>
+            
+            <div class="network-stats">
+                <div class="network-stat-item">
+                    <i class="fas fa-plane"></i>
+                    <h4>Air Network</h4>
+                    <p>270+ aircraft, 220+ airports served worldwide</p>
+                </div>
+                <div class="network-stat-item">
+                    <i class="fas fa-truck"></i>
+                    <h4>Road Network</h4>
+                    <p>34,000+ vehicles, 1.2 billion km annually</p>
+                </div>
+                <div class="network-stat-item">
+                    <i class="fas fa-ship"></i>
+                    <h4>Ocean Network</h4>
+                    <p>2.5 million TEU container volume annually</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Timeline Section - DHL Corporate History -->
+    <div class="timeline-section mb-5">
+        <h2 class="text-center mb-5">
+            <span class="border-bottom pb-2">DHL Corporate History</span>
+        </h2>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-year">1969</div>
+                <div class="timeline-content">
+                    <h5>DHL Founded</h5>
+                    <p>Adrian Dalsey, Larry Hillblom, and Robert Lynn found DHL in San Francisco, pioneering door-to-door express shipping.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">1970s</div>
+                <div class="timeline-content">
+                    <h5>Global Expansion</h5>
+                    <p>DHL expands to the Far East, Pacific Rim, Middle East, Africa, and Europe, establishing global presence.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">1998</div>
+                <div class="timeline-content">
+                    <h5>Deutsche Post acquires DHL</h5>
+                    <p>Deutsche Post begins acquiring DHL, eventually becoming the sole owner and forming Deutsche Post DHL Group.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">2012</div>
+                <div class="timeline-content">
+                    <h5>Strategy 2020</h5>
+                    <p>DHL launches Strategy 2020, focusing on profitable growth, digitalization, and employee engagement.</p>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-year">2025</div>
+                <div class="timeline-content">
+                    <h5>Sustainability Roadmap</h5>
+                    <p>DHL commits to €7 billion investment in sustainable logistics, aiming for net-zero emissions by 2050.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leadership Team - DHL Executive Board -->
+    <div class="team-section">
+        <div class="container">
+            <h2>DHL Group Executive Board</h2>
+            
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <div class="team-card">
+                        <img src="https://www.dpdhl.com/content/dam/dpdhl/en/management/tobias-meyer-2023-01.jpg" 
+                             alt="Tobias Meyer"
+                             onerror="this.src='https://via.placeholder.com/300x300/D40511/FFFFFF?text=Tobias+Meyer'">
+                        <div class="card-body">
+                            <h5>Tobias Meyer</h5>
+                            <p>Chief Executive Officer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="team-card">
+                        <img src="https://www.dpdhl.com/content/dam/dpdhl/en/management/melanie-kreis-2023-02.jpg" 
+                             alt="Melanie Kreis"
+                             onerror="this.src='https://via.placeholder.com/300x300/FFCC00/000000?text=Melanie+Kreis'">
+                        <div class="card-body">
+                            <h5>Melanie Kreis</h5>
+                            <p>Chief Financial Officer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="team-card">
+                        <img src="https://www.dpdhl.com/content/dam/dpdhl/en/management/thomas-ogilvie-2023.jpg" 
+                             alt="Thomas Ogilvie"
+                             onerror="this.src='https://via.placeholder.com/300x300/D40511/FFFFFF?text=Thomas+Ogilvie'">
+                        <div class="card-body">
+                            <h5>Thomas Ogilvie</h5>
+                            <p>HR & Labor Director</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="team-card">
+                        <img src="https://www.dpdhl.com/content/dam/dpdhl/en/management/john-pearson-2023.jpg" 
+                             alt="John Pearson"
+                             onerror="this.src='https://via.placeholder.com/300x300/FFCC00/000000?text=John+Pearson'">
+                        <div class="card-body">
+                            <h5>John Pearson</h5>
+                            <p>CEO DHL Express</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sustainability Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-5">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h3 class="mb-3"><i class="fas fa-leaf" style="color: #FFCC00;"></i> Our Commitment to Sustainability</h3>
+                            <p class="text-muted mb-0">
+                                DHL is committed to sustainable logistics. By 2030, we will invest €7 billion in clean operations, 
+                                including electric vehicles, sustainable aviation fuels, and climate-neutral buildings. Our goal is 
+                                to achieve net-zero emissions by 2050, connecting people and improving lives while protecting our planet.
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <a href="#" class="btn-dhl-primary btn-lg">Read Sustainability Report</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Counter animation for stats
+    const counters = document.querySelectorAll('.counter');
+    
+    counters.forEach(counter => {
+        const target = parseFloat(counter.getAttribute('data-target'));
+        const duration = 2000;
+        const step = target / (duration / 16);
+        
+        let current = 0;
+        
+        const updateCounter = () => {
+            current += step;
+            if (current < target) {
+                if (Number.isInteger(target)) {
+                    counter.textContent = Math.floor(current).toLocaleString();
+                } else {
+                    counter.textContent = current.toFixed(1);
+                }
+                requestAnimationFrame(updateCounter);
+            } else {
+                counter.textContent = target.toLocaleString();
+            }
+        };
+        
+        updateCounter();
+    });
+    
+    // Add animation on scroll for timeline items
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateX(0)';
+            }
+        });
+    }, { threshold: 0.5 });
+    
+    timelineItems.forEach(item => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateX(' + (item.classList.contains('odd') ? '-50px' : '50px') + ')';
+        item.style.transition = 'all 0.5s ease';
+        observer.observe(item);
+    });
+});
+</script>
+{% endblock %}

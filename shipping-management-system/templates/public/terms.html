@@ -1,0 +1,603 @@
+{% extends "base.html" %}
+
+{% block title %}Terms of Use - DHL Group{% endblock %}
+
+{% block content %}
+<style>
+    /* DHL Terms of Use Styles */
+    .dhl-terms-hero {
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        padding: 60px 0;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 4px solid var(--dhl-yellow);
+    }
+
+    .dhl-terms-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: url('https://www.dhl.com/content/dam/dhl/global/core/images/backgrounds/dhl-bg-pattern.png');
+        background-size: 400px;
+        background-repeat: repeat;
+        opacity: 0.03;
+        pointer-events: none;
+    }
+
+    .dhl-terms-header h1 {
+        color: var(--dhl-red);
+        font-weight: 700;
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .dhl-terms-header h1::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 80px;
+        height: 4px;
+        background: var(--dhl-yellow);
+    }
+
+    .dhl-terms-header .lead {
+        color: var(--dhl-gray);
+        font-size: 1.2rem;
+        max-width: 800px;
+    }
+
+    /* Terms Sections */
+    .terms-section {
+        margin: 40px 0;
+        scroll-margin-top: 80px;
+    }
+
+    .section-title {
+        color: var(--dhl-gray);
+        font-weight: 700;
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: var(--dhl-yellow);
+    }
+
+    .terms-card {
+        background: white;
+        border: 1px solid var(--dhl-border);
+        padding: 30px;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+        border-left: 4px solid transparent;
+    }
+
+    .terms-card:hover {
+        border-left-color: var(--dhl-yellow);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+
+    .terms-card h3 {
+        color: var(--dhl-red);
+        font-weight: 600;
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+    }
+
+    .terms-card h4 {
+        color: var(--dhl-gray);
+        font-weight: 600;
+        font-size: 1.1rem;
+        margin: 20px 0 10px;
+    }
+
+    .terms-card p {
+        color: var(--dhl-text);
+        line-height: 1.6;
+        margin-bottom: 15px;
+    }
+
+    .terms-card ul, .terms-card ol {
+        color: var(--dhl-text);
+        line-height: 1.6;
+        margin-bottom: 15px;
+        padding-left: 20px;
+    }
+
+    .terms-card li {
+        margin-bottom: 8px;
+    }
+
+    .terms-card hr {
+        margin: 30px 0;
+        border-color: var(--dhl-border);
+    }
+
+    .terms-card .note {
+        background: #FFF8E1;
+        border-left: 4px solid var(--dhl-yellow);
+        padding: 15px;
+        margin: 20px 0;
+        font-size: 0.95rem;
+    }
+
+    .terms-card .note i {
+        color: var(--dhl-yellow);
+        margin-right: 10px;
+    }
+
+    .terms-card .legal-highlight {
+        background: var(--dhl-light-gray);
+        padding: 15px;
+        font-family: monospace;
+        font-size: 0.9rem;
+        border: 1px solid var(--dhl-border);
+        margin: 15px 0;
+    }
+
+    /* Quick Navigation */
+    .terms-nav {
+        background: white;
+        border: 1px solid var(--dhl-border);
+        padding: 20px;
+        margin-bottom: 30px;
+        position: sticky;
+        top: 80px;
+        z-index: 100;
+    }
+
+    .terms-nav h5 {
+        color: var(--dhl-gray);
+        font-weight: 600;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .terms-nav h5 i {
+        color: var(--dhl-yellow);
+    }
+
+    .terms-nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .terms-nav-link {
+        padding: 8px 15px;
+        background: var(--dhl-light-gray);
+        color: var(--dhl-text);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+    }
+
+    .terms-nav-link:hover {
+        background: var(--dhl-yellow);
+        color: var(--dhl-gray);
+        border-color: var(--dhl-red);
+    }
+
+    /* Table of Contents */
+    .toc {
+        background: white;
+        border: 1px solid var(--dhl-border);
+        padding: 25px;
+        margin-bottom: 30px;
+    }
+
+    .toc h5 {
+        color: var(--dhl-gray);
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .toc ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .toc li a {
+        color: var(--dhl-red);
+        text-decoration: none;
+        font-size: 0.95rem;
+        display: block;
+        padding: 8px 12px;
+        background: var(--dhl-light-gray);
+        transition: all 0.3s ease;
+    }
+
+    .toc li a:hover {
+        background: var(--dhl-yellow);
+        color: var(--dhl-gray);
+        transform: translateX(5px);
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+        .toc ul {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .terms-nav {
+            position: relative;
+            top: 0;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .dhl-terms-header h1 {
+            font-size: 2rem;
+        }
+        
+        .terms-card {
+            padding: 20px;
+        }
+        
+        .toc ul {
+            grid-template-columns: 1fr;
+        }
+        
+        .terms-nav-links {
+            flex-direction: column;
+        }
+        
+        .terms-nav-link {
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="dhl-terms-hero">
+    <div class="container py-4">
+        <div class="dhl-terms-header">
+            <h1><i class="fas fa-file-contract me-3" style="color: var(--dhl-yellow);"></i>Terms of Use</h1>
+            <p class="lead">These Terms of Use govern your use of DHL online applications, websites, and digital services. By accessing or using our services, you agree to be bound by these terms. Please read them carefully. [citation:1][citation:6]</p>
+        </div>
+    </div>
+</div>
+
+<div class="container py-4">
+    <!-- Quick Navigation -->
+    <div class="terms-nav">
+        <h5><i class="fas fa-compass"></i> Quick Navigation</h5>
+        <div class="terms-nav-links">
+            <a href="#scope" class="terms-nav-link">Scope & Contractual Parties</a>
+            <a href="#registration" class="terms-nav-link">Registration</a>
+            <a href="#user-account" class="terms-nav-link">User Account</a>
+            <a href="#rights" class="terms-nav-link">Rights of Use</a>
+            <a href="#prohibited" class="terms-nav-link">Prohibited Conduct</a>
+            <a href="#availability" class="terms-nav-link">Availability</a>
+            <a href="#it-security" class="terms-nav-link">IT Security</a>
+            <a href="#suspension" class="terms-nav-link">Suspension</a>
+            <a href="#export" class="terms-nav-link">Export Controls</a>
+            <a href="#liability" class="terms-nav-link">Liability</a>
+            <a href="#ip" class="terms-nav-link">Intellectual Property</a>
+            <a href="#termination" class="terms-nav-link">Termination</a>
+        </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="toc">
+        <h5><i class="fas fa-list me-2" style="color: var(--dhl-red);"></i>On this page</h5>
+        <ul>
+            <li><a href="#scope">1. Scope, Object of Use and Contractual Parties</a></li>
+            <li><a href="#registration">2. Registration and Use of Online Applications</a></li>
+            <li><a href="#user-account">3. User Account Responsibilities</a></li>
+            <li><a href="#rights">4. Rights of Use</a></li>
+            <li><a href="#prohibited">5. Prohibited Conduct</a></li>
+            <li><a href="#availability">6. Availability</a></li>
+            <li><a href="#it-security">7. IT Security</a></li>
+            <li><a href="#suspension">8. Suspension of Account</a></li>
+            <li><a href="#export">9. Export Controls, Sanctions and Customs</a></li>
+            <li><a href="#liability">10. Liability and Claims</a></li>
+            <li><a href="#ip">11. Intellectual Property</a></li>
+            <li><a href="#termination">12. Duration and Termination</a></li>
+            <li><a href="#governing-law">13. Governing Law</a></li>
+        </ul>
+    </div>
+
+    <!-- 1. Scope, Object of Use and Contractual Parties -->
+    <section id="scope" class="terms-section">
+        <h2 class="section-title"><i class="fas fa-globe me-2" style="color: var(--dhl-red);"></i>1. Scope, Object of Use and Contractual Parties</h2>
+        
+        <div class="terms-card">
+            <p><strong>1.1</strong> The DHL Express Online Services platform, App, or website ("Online Application") is offered by DHL International GmbH, Charles-de-Gaulle-Str. 20, 53113, Bonn, Germany ("DHL"). Through the Online Application you will be able to use various DHL Express Online Services ("DHL Services"), e.g., picking up and sending of shipments. [citation:6]</p>
+            
+            <p><strong>1.2</strong> These Terms of Use ("Terms") apply to your use of the Online Application and the DHL Services. By accepting the Terms, you enter a contract with DHL on the Online Application and the DHL Services. However, the use of certain DHL Services may be subject to separate contractual terms, which will be subject to separate acceptance. All transportation services provided by DHL Express are governed by the DHL Express Terms and Conditions of Carriage. [citation:1][citation:7]</p>
+            
+            <div class="note">
+                <i class="fas fa-info-circle"></i>
+                <strong>Note:</strong> Different terms and conditions may apply in certain countries. Please check your local DHL website for country-specific terms. [citation:5]
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Registration and Use of Online Applications -->
+    <section id="registration" class="terms-section">
+        <h2 class="section-title"><i class="fas fa-user-plus me-2" style="color: var(--dhl-red);"></i>2. Registration and Use of Online Applications</h2>
+        
+        <div class="terms-card">
+            <p><strong>2.1</strong> To use all features of the Online Application and the DHL Services, you must have an active account ("Your Account") and accept the Terms. In case you do not want to accept the Terms, you can only use the Online Application and DHL Services as a guest user with limited capabilities. By sending an activation e-mail DHL confirms your registration and you may access the Online Application thereafter. DHL shall be free to accept or reject your registration request. [citation:1][citation:6]</p>
+            
+            <p><strong>2.2</strong> Registration in the Online Application is free of charge. However, certain DHL Services may require a fee. Before using a DHL Service, DHL will specify if a fee is required. [citation:7]</p>
+            
+            <p><strong>2.3</strong> The data and information you provide to DHL on the registration form or via your account shall be true, accurate and complete. You must maintain and update such information to keep it complete and accurate. [citation:1][citation:6]</p>
+            
+            <p><strong>2.4</strong> If the Online Application provides you the possibility to give another person authorization to act in your name, e.g., to pick up your shipment, you confirm by giving the authorization that (i) you have obtained the consent of the authorized person regarding their authorization and the storage of their necessary personal and address data in DHL's systems; and (ii) you cannot withdraw the authorization via the Online Application. [citation:1][citation:7]</p>
+            
+            <p><strong>2.5</strong> If the Online Application uses Bluetooth Low Energy technology to transfer security digital keys and data from logistics providers, you accept that the aforementioned is transmitted using this technology and process, both in terms of your own data as well as third party and logistics provider data. [citation:1]</p>
+            
+            <p><strong>2.6</strong> Unless otherwise specified within the DHL Services, all data, documents and other information ("Electronic Data") will be shared electronically within the Online Application. You authorize DHL to access, process and use all Electronic Data as necessary to perform and fulfil its obligations for the purposes specified in the Online Application and in the specific DHL Services. [citation:2][citation:7]</p>
+            
+            <p><strong>2.7</strong> By providing Electronic Data to DHL, you acknowledge that you are responsible for the completeness and accuracy of the Electronic Data which shall be timely submitted to DHL, including but not limited to a detailed description of the content of the shipment. DHL will rely on the Electronic Data submitted and DHL is not obliged to verify its completeness or accuracy by checking against any paper or scanned document. You will bear all responsibility in case of any discrepancy between such Electronic Data and any paper or scanned document. [citation:1][citation:6]</p>
+        </div>
+    </section>
+
+    <!-- 3. User Account Responsibilities -->
+    <section id="user-account" class="terms-section">
+        <h2 class="section-title"><i class="fas fa-user-shield me-2" style="color: var(--dhl-red);"></i>3. User Account Responsibilities</h2>
+        
+        <div class="terms-card">
+            <p><strong>3.1</strong> You are responsible for the management and use of Your Account and associated login credentials and passwords ("Login Credentials") to Your Account. You shall keep the Login Credentials secret and protect them from unauthorized use. [citation:1][citation:6]</p>
+            
+            <p><strong>3.2</strong> You acknowledge your own responsibility for the safekeeping, handling and use of Your Account, also in relation to DHL Services that may be requested by third parties by using Your Account. No claim may be brought against DHL if Your Account or Login Credentials are used by unauthorized third parties. [citation:7]</p>
+            
+            <p><strong>3.3</strong> You shall notify DHL immediately of any unauthorized use of Your Account. [citation:1]</p>
+            
+            <p><strong>3.4</strong> You are responsible for using the Online Application and the DHL Services in accordance with these Terms, lawfully and in good faith. You are not to cause any damage or harm of any kind (including reputational damage) to DHL or any third party. [citation:2][citation:6]</p>
+            
+            <p><strong>3.5</strong> You shall not use the Online Application or the DHL Services in a way that violates applicable law or these Terms. [citation:1]</p>
+        </div>
+    </section>
+
+    <!-- 4. Rights of Use -->
+    <section id="rights" class="terms-section">
+        <h2 class="section-title"><i class="fas fa-copyright me-2" style="color: var(--dhl-red);"></i>4. Rights of Use</h2>
+        
+        <div class="terms-card">
+            <p><strong>4.1</strong> Unless applicable law gives you more rights despite the limitations set out in this clause, DHL grants you the revocable, non-exclusive, non-transferable, limited right to download, install and to use the Online Application only for the purposes set out in clause 1.1 of these Terms. The right granted to you is solely for your personal, non-commercial purposes. [citation:1][citation:6]</p>
+            
+            <p><strong>4.2</strong> All texts, graphics, user interfaces, databases, trademarks, logos, and computer code ("Content") in the Online Application and the DHL Services are owned or licensed by DHL and are protected by copyright and trademark laws and other intellectual property rights. The Content includes but is not limited to the design, structure, selection, expression, "look and feel" and arrangement of the Content. [citation:7]</p>
+            
+            <p><strong>4.3</strong> Except as expressly provided in these Terms, no Content may be processed without DHL's prior written consent. Processing includes – in whole or in part – copying, scraping, modifying, caching, reproducing, republishing, uploading, transmitting, or distributing in any way to any other computer, server, website or other medium for publication or distribution. [citation:1][citation:6]</p>
+        </div>
+    </section>
+
+    <!-- 5. Prohibited Conduct -->
+    <section id="prohibited" class="terms-section">
+        <h2 class="section-title"><i class="fas fa-ban me-2" style="color: var(--dhl-red);"></i>5. Prohibited Conduct</h2>
+        
+        <div class="terms-card">
+            <p>By way of example and without limitations, you shall not or not attempt to and not authorize or permit others to: [citation:1][citation:7]</p>
+            
+            <ul>
+                <li><strong>5.1</strong> Reverse engineer, decompile, disassemble, or otherwise attempt to derive the source code form, underlying ideas, algorithms or structure of the Online Application and/or the DHL Services and/or the Content;</li>
+                <li><strong>5.2</strong> Repackage, replicate, copy or recreate the Online Application or the DHL Services or the Content;</li>
+                <li><strong>5.3</strong> Modify the Online Application or the DHL Services or the Content;</li>
+                <li><strong>5.4</strong> Publish any performance or benchmark tests or analyses relating to the software or the use thereof;</li>
+                <li><strong>5.5</strong> Offer for sale, market, distribute, sublicense, assign, share, timeshare, (re-)sell, rent, lease or grant a security interest in the Online Application or the DHL Services or Content in whole or in part;</li>
+                <li><strong>5.6</strong> Commercially exploit in any manner any of the Content or data obtained from the Online Application or from the DHL Services;</li>
+                <li><strong>5.7</strong> Gain unauthorized access to Electronic Data, which is not Your Data or intended for your use, or use Electronic Data of third parties without authorization;</li>
+                <li><strong>5.8</strong> Perform any security tests (e.g., pen-testing), performance tests (e.g., load-testing), stress tests or similar tests on the Online Application;</li>
+                <li><strong>5.9</strong> Use any automated systems and/or software (including crawlers, spiders, search-bots, browser plug-ins, extensions, add-ons or other technological means or processes), to access, scrape or modify the DHL Services or the Online Application or to copy, add, download or retrieve Content from the Online Application;</li>
+                <li><strong>5.10</strong> Interfere with, modify, disable, hinder or damage the accessibility and any features, functionality or security controls of the Online Application or the DHL Services;</li>
+                <li><strong>5.11</strong> Defeat, avoid, bypass, remove, deactivate or otherwise circumvent any protection mechanisms for the Online Application or the DHL Services;</li>
+                <li><strong>5.12</strong> Introduce viruses, trojans, worms, logic bombs or other technologically harmful or malicious materials or perform (distributed) denial-of-service attacks or other cyber-attacks;</li>
+                <li><strong>5.13</strong> Procure (e.g., by way of phishing or (social) pharming) and use or deploy user credentials, such as usernames, passwords, credit card information;</li>
+                <li><strong>5.14</strong> Engage in industrial espionage to retrieve Electronic Data (especially data and/or information representing trade or business secrets) by any of the above actions.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 6. Availability -->
+    <section id="availability" class="terms-section">
+        <h2 class="section-title"><i class="fas fa-clock me-2" style="color: var(--dhl-red);"></i>6. Availability</h2>
+        
+        <div class="terms-card">
+            <p><strong>6.1</strong> DHL will use reasonable efforts to ensure that the Online Application is available 365 days per year except during scheduled maintenance windows or during Force Majeure events. Scheduled maintenance windows will be pre-announced, to the best of our ability, on the Online Application or by email in advance. [citation:1][citation:7]</p>
+            
+            <p><strong>6.2</strong> The Online Application is deemed available as long as you can login to Your Account and access the DHL Services. DHL makes no specific warranties regarding the continued operation of the Online Application, nor in terms of service levels for identifying or resolving reported issues. [citation:6]</p>
+        </div>
+    </section>
+
+    <!-- 7. IT Security -->
+    <section id="it-security" class="terms-section">
+        <h2 class="section-title"><i class="fas fa-shield-alt me-2" style="color: var(--dhl-red);"></i>7. IT Security</h2>
+        
+        <div class="terms-card">
+            <p><strong>7.1</strong> DHL ensures that it maintains appropriate security measures in line with International Standard Organization ISO 27001/2013. This is DHL's entire obligation regarding the security of information and data and DHL's IT-systems in connection with your use of the Online Application and the DHL Services. [citation:1][citation:6]</p>
+            
+            <p><strong>7.2</strong> You are solely responsible for maintaining backup copies of Electronic Data provided by you, when using DHL Services or retrieved by you from the DHL Services ("Your Data"). Without prejudice to any existing contractual obligations between DHL and you, DHL shall not be required to hand over or provide access to Your Data, unless necessary to fulfil the purposes set out in clause 1.1 or otherwise agreed upon in writing. [citation:7]</p>
+            
+            <p><strong>7.3</strong> It is your responsibility to take appropriate precautions to ensure the security of your computer systems and networks, as well as the integrity and confidentiality of Your Data, e.g., without limitation, by activating the security features offered by DHL, currently eSecure, or by keeping backup copies of Your Data or by observing all IT-security related notifications (e.g., phishing alerts on the Online Application). [citation:1][citation:6]</p>
+            
+            <p><strong>7.4</strong> You shall not integrate the Online Application or the DHL Services into IT-systems or operate IT-systems in a way that third parties or automated systems/software can have direct or indirect unsecured or unauthorized access to DHL Services or the Online Application. In particular, you shall take all, and shall ensure that you always maintain, sufficient technical and (IT-)security measures (e.g., but not limited to up-to-date virus protection, anti-malware tools and/or up-to-date browser version) to prevent third parties or automated systems and/or software from accessing, downloading, retrieving and/or making available Electronic Data from the Online Application. The measures according to this clause shall particularly include the use of bot protection systems, CAPTCHA and/or the monitoring and investigation of traffic spikes. [citation:1]</p>
+        </div>
+    </section>
+
+    <!-- 8. Suspension of Account -->
+    <section id="suspension" class="terms-section">
+        <h2 class="section-title"><i class="fas fa-pause-circle me-2" style="color: var(--dhl-red);"></i>8. Suspension of Account</h2>
+        
+        <div class="terms-card">
+            <p><strong>8.1</strong> DHL may suspend or limit the use of Your Account and the access to DHL Services, immediately upon notice, if: [citation:1][citation:7]</p>
+            <ul>
+                <li>DHL determines at its own discretion that there is misuse, fraudulent, illegal and/or contrary to good faith use of the Online Application and the DHL Services; or</li>
+                <li>DHL determines at its own discretion that there is a material breach of your obligations according to these Terms; or</li>
+                <li>DHL determines at its own discretion that there is a reasonable suspicion of a security incident;</li>
+                <li>extraordinary maintenance work is required; or</li>
+                <li>suspension or limitation is required by law, a court decision, or a request from a governmental body.</li>
+            </ul>
+            
+            <p><strong>8.2</strong> DHL's failure to enforce the rights and/or entitlements of these Terms shall not be construed as a waiver nor prevent DHL from demanding, at any time thereafter, your strict compliance with the contractual provisions. [citation:1]</p>
+        </div>
+    </section>
+
+    <!-- 9. Export Controls, Sanctions and Customs -->
+    <section id="export" class="terms-section">
+        <h2 class="section-title"><i class="fas fa-globe-americas me-2" style="color: var(--dhl-red);"></i>9. Export Controls, Sanctions and Customs</h2>
+        
+        <div class="terms-card">
+            <p><strong>9.1</strong> Export control, economic sanctions, and customs laws and regulations apply to DHL Services and your access to Online Applications. [citation:1]</p>
+            
+            <p><strong>9.2</strong> You agree to comply fully with applicable trade regulations, including those of the United Nations, European Union, United States, United Kingdom, and other applicable export control and economic sanctions laws and regulations as well as applicable local customs laws (collectively "Trade Regulations"). [citation:1]</p>
+            
+            <p><strong>9.3</strong> You represent and warrant that: [citation:1]</p>
+            <ul>
+                <li>You (and the company, entity or third party you represent) are not listed on any applicable sanctions list or denied or restricted party;</li>
+                <li>You shall deny access to the Online Applications from any location subject to comprehensive sanctions or an embargo on goods under any applicable Trade Regulations;</li>
+                <li>You shall deny access to the Online Applications to any individual or entity that is a denied trade party or owned or controlled by a denied trade party;</li>
+                <li>You shall ensure that any software, technology or data owned or controlled by you or any third party acting on your behalf subject to Trade Regulations shall not be used, re-exported, transferred or accessed without required export license, authorization or approval from relevant government authorities;</li>
+                <li>If you cannot comply with any of the above requirements, you shall immediately notify DHL in writing.</li>
+            </ul>
+            
+            <p><strong>9.4</strong> With respect to the DHL Services, you agree to provide true, complete and accurate information in accordance with applicable local customs law or restrictions on prohibited and restricted commodities and to promptly notify DHL if you discover any error or inaccuracy. [citation:1]</p>
+        </div>
+    </section>
+
+    <!-- 10. Liability and Claims -->
+    <section id="liability" class="terms-section">
+        <h2 class="section-title"><i class="fas fa-gavel me-2" style="color: var(--dhl-red);"></i>10. Liability and Claims</h2>
+        
+        <div class="terms-card">
+            <p><strong>10.1 Disclaimer of Warranties</strong> - The services, the content and the information on this website are provided on an "as is" basis. DHL, to the fullest extent permitted by law, disclaims all warranties, whether express, implied, statutory or otherwise, including but not limited to the implied warranties of merchantability, non-infringement of third parties rights and fitness for a particular purpose. DHL, its affiliates and licensors make no representations or warranties about the accuracy, completeness, security or timeliness of the services, content or information provided on or through the DHL website or systems. No information obtained via the DHL systems or website shall create any warranty not expressly stated by DHL in these terms and conditions. [citation:5][citation:8]</p>
+            
+            <div class="note">
+                <i class="fas fa-balance-scale"></i>
+                <strong>Jurisdictional Note:</strong> Some jurisdictions do not allow limitations of implied warranties, so the limitations and exclusions in this section may not apply to you. If you are dealing as a consumer, these provisions do not affect your statutory rights that cannot be waived, if any. You agree and acknowledge that the limitations and exclusions of liability and warranty provided in these terms and conditions are fair and reasonable. [citation:5]
+            </div>
+            
+            <p><strong>10.2 Limitation of Liability</strong> - To the extent permitted by law, in no event shall DHL, its affiliates or licensors or any third parties mentioned at the DHL website be liable for any incidental, indirect, exemplary, punitive and consequential damages, lost profits, or damages resulting from lost data or business interruption resulting from the use of or inability to use the DHL website and DHL systems, services, content or information whether based on warranty, contract, tort, delict, or any other legal theory, and whether or not DHL is advised of the possibility of such damages. [citation:5]</p>
+            
+            <p><strong>10.3</strong> Without limiting the foregoing, to the extent permitted by applicable law, you agree that in no event shall DHL's total liability for any damages (direct or otherwise) or loss regardless of the form of action or claim, whether in contract, tort or otherwise, exceed EUR 100.00. [citation:4][citation:5]</p>
+            
+            <p><strong>10.4</strong> To the extent permitted by law, the remedies stated for you in these terms and conditions are exclusive and are limited to those expressly provided for in these terms and conditions. [citation:5]</p>
+            
+            <p><strong>10.5</strong> Any claim regarding the operation of the Site must be made in writing, within a period of 14 (fourteen) days after the occurrence of the anomaly and/or malfunctioning. [citation:4]</p>
+            
+            <p><strong>10.6 Circumstances not under DHL's control</strong> - DHL will not be liable for any damages caused by chance or circumstances beyond the reasonable control of DHL, including, without limitation, acts of God, compliance with any acts of any governmental or other authority, war or national emergency, riots, civil commotion, acts of terrorism, piracy, severe weather conditions (like storms or floods), explosion, fire, criminal acts, any information security-related threats or attacks (e.g. through computer viruses, bot attacks or other cyber-attacks), use by you of software tools or applications not downloaded from the Site (or other DHL-authorized sites) or not updated, power outages, configuration problems or malfunctions of your workstation or Internet connection, incorrect data or information entered by you, epidemic, pandemic, lock-outs, strikes and other industrial disputes (in each case whether or not affecting DHL's or subcontractors' workforce), shortage of labor, materials and services and inability or delay in obtaining supplies, the failure or a limitation of performance of communication networks and gateways of other operators. [citation:4]</p>
+        </div>
+    </section>
+
+    <!-- 11. Intellectual Property -->
+    <section id="ip" class="terms-section">
+        <h2 class="section-title"><i class="fas fa-trademark me-2" style="color: var(--dhl-red);"></i>11. Intellectual Property</h2>
+        
+        <div class="terms-card">
+            <h4>Copyright</h4>
+            <p>The copyright in this publication is owned by DHL International GmbH. All Rights Reserved. [citation:5]</p>
+            
+            <h4>Authorization to Reproduce</h4>
+            <p>Any person may reproduce any portion of the material in these web pages subject to the following conditions: [citation:5][citation:8]</p>
+            <ul>
+                <li>The material may be used for information and non-commercial purposes only;</li>
+                <li>It may not be modified in any way;</li>
+                <li>No unauthorized copy is made of any DHL trademark;</li>
+                <li>Any copy of any portion of the material must include the following copyright notice: "Copyright © DHL International GmbH. All Rights Reserved."</li>
+            </ul>
+            
+            <h4>DHL Trademarks</h4>
+            <p>The following are trademarks of DHL International GmbH or any other company of Deutsche Post DHL Group, registered in at least one jurisdiction: [citation:5][citation:8]</p>
+            <div class="legal-highlight">
+                "DHL", "DHL Worldwide Express", "DHL EXPRESS", "DHL Parcel", "DHL eCommerce", "DHL Freight", "DHL Supply Chain", "DHL Global Forwarding", "DHL Europlus", "Jumbo Box", "DHL Economy Select", "DHLJetline", "DHL Sprintline", "DHL Secureline", "DHL EXPRESS Easy", "DHL Easy Shop", "DHL Connect", "EasyShip"
+            </div>
+            <p>No license to use any of these trademarks is given or implied. These trademarks may not be copied, downloaded, reproduced, used, modified or distributed in any way without prior written permission. [citation:5]</p>
+            
+            <h4>Other Trademarks and Trade Names</h4>
+            <p>All other trademarks or trade names referred to in these materials are the property of their respective owners. [citation:5]</p>
+        </div>
+    </section>
+
+    <!-- 12. Duration and Termination -->
+    <section id="termination" class="terms-section">
+        <h2 class="section-title"><i class="fas fa-hourglass-end me-2" style="color: var(--dhl-red);"></i>12. Duration and Termination</h2>
+        
+        <div class="terms-card">
+            <p><strong>12.1</strong> The registration on the Site is granted for an indefinite period. You may close your account at any time. In addition to its right of suspension as per Clause 8, DHL may terminate your account with at least 14 (fourteen) days written notice and will do so if your account is inactive for 24 months. [citation:4]</p>
+            
+            <p><strong>12.2</strong> In case of a material breach of your contractual obligations, DHL's right to terminate and all other rights and remedies it may have, remain unaffected. [citation:1][citation:7]</p>
+        </div>
+    </section>
+
+    <!-- 13. Governing Law -->
+    <section id="governing-law" class="terms-section">
+        <h2 class="section-title"><i class="fas fa-scale-balanced me-2" style="color: var(--dhl-red);"></i>13. Governing Law</h2>
+        
+        <div class="terms-card">
+            <p>These Terms of Use and any disputes arising from or in connection with them shall be governed by the laws of the Federal Republic of Germany, excluding its conflict of laws provisions and the United Nations Convention on Contracts for the International Sale of Goods (CISG). [citation:4]</p>
+            
+            <h4>Dispute Resolution</h4>
+            <p>The European Commission has established an online dispute resolution platform (ODR platform) for consumers. The link is: <a href="https://webgate.ec.europa.eu/odr" target="_blank">webgate.ec.europa.eu/odr</a>. Consumers may submit complaints relating to the online purchase of goods or services via that platform. [citation:4]</p>
+        </div>
+    </section>
+
+    <!-- Your Comments -->
+    <section class="terms-section">
+        <div class="terms-card">
+            <h3><i class="fas fa-comment me-2" style="color: var(--dhl-yellow);"></i>Your Comments</h3>
+            <p>DHL wants your feedback and appreciates your ideas and suggestions but is unable to answer every comment individually. DHL will be free to use and act on any information you submit. [citation:5]</p>
+        </div>
+    </section>
+
+    <!-- Accuracy and Viruses -->
+    <section class="terms-section">
+        <div class="terms-card">
+            <h3><i class="fas fa-exclamation-triangle me-2" style="color: var(--dhl-yellow);"></i>Accuracy of this Site</h3>
+            <p>These web pages may contain inadvertent inaccuracies or typographical errors. These will be corrected at DHL's discretion, as they are found. The information on these web pages is updated regularly, but inaccuracies may remain or occur where changes occur between updates. The Internet is maintained independently at multiple sites around the world and some of the information accessed through these web pages may originate outside of DHL. DHL excludes any obligation or responsibility for this content. [citation:5][citation:8]</p>
+            
+            <h3 class="mt-4"><i class="fas fa-virus me-2" style="color: var(--dhl-yellow);"></i>Viruses</h3>
+            <p>DHL makes all reasonable attempts to exclude viruses from these web pages, but it cannot ensure this exclusion and no liability is accepted for viruses. Please take all appropriate safeguards before downloading information from these web pages. [citation:5][citation:8]</p>
+        </div>
+    </section>
+
+    <!-- Products and Services -->
+    <section class="terms-section">
+        <div class="terms-card">
+            <h3><i class="fas fa-box me-2" style="color: var(--dhl-yellow);"></i>Products and Services</h3>
+            <p>Unless otherwise agreed in writing, the transportation products and services mentioned in these web pages are subject to DHL's Terms and Conditions of Carriage. Since these may vary depending on location of the country of origin of the shipment, please contact the nearest DHL service center to obtain a copy of the local terms and conditions. Not all of DHL's products and services may be available in every country. [citation:5]</p>
+        </div>
+    </section>
+
+    <!-- Disclosure of Information -->
+    <section class="terms-section">
+        <div class="terms-card">
+            <h3><i class="fas fa-lock me-2" style="color: var(--dhl-yellow);"></i>Disclosure of Information</h3>
+            <p>All information provided to DHL by visitors to these web pages is considered to be confidential and will not be disclosed by DHL to any third party except as may be required for the provision of the services. [citation:5]</p>
+        </div>
+    </section>
+
+    <!-- Last Updated -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body text-center">
+                    <p class="text-muted mb-0"><i class="far fa-calendar-alt me-2"></i> Last Updated: March 2026</p>
+                    <p class="text-muted small mt-2">© 2024 DHL International GmbH. All Rights Reserved. [citation:5][citation:8]</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

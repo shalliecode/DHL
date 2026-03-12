@@ -1,0 +1,460 @@
+{% extends "base.html" %}
+
+{% block title %}DHL Express - Login{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* DHL Theme Styles */
+    :root {
+        --dhl-yellow: #FFCC00;
+        --dhl-red: #D40511;
+        --dhl-dark: #2D2D2D;
+        --dhl-gray: #666666;
+        --dhl-light-gray: #F5F5F5;
+        --dhl-border: #E5E5E5;
+    }
+
+    /* Override base styles */
+    .container {
+        max-width: 1400px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    body {
+        background: linear-gradient(135deg, #2D2D2D 0%, #1a1a1a 100%) !important;
+        min-height: 100vh;
+    }
+
+    /* Header */
+    .dhl-header {
+        background-color: var(--dhl-dark);
+        color: white;
+        margin-bottom: 2rem;
+    }
+
+    .dhl-top-bar {
+        height: 4px;
+        background-color: var(--dhl-yellow);
+    }
+
+    .dhl-nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .dhl-logo-section {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .dhl-logo {
+        height: 30px;
+        width: auto;
+    }
+
+    .dhl-divider {
+        color: var(--dhl-yellow);
+        font-size: 1.5rem;
+        font-weight: 300;
+    }
+
+    .dhl-section-title {
+        color: white;
+        font-size: 1.1rem;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+    }
+
+    .dhl-user-section {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .dhl-welcome {
+        color: var(--dhl-yellow);
+        font-size: 0.9rem;
+    }
+
+    /* Content */
+    .dhl-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+        min-height: calc(100vh - 200px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Card Override */
+    .card {
+        border: none !important;
+        border-radius: 12px !important;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4) !important;
+        overflow: hidden;
+        width: 100%;
+        animation: dhlSlideIn 0.6s ease-out;
+        background: white !important;
+        backdrop-filter: none !important;
+    }
+
+    @keyframes dhlSlideIn {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, var(--dhl-dark) 0%, #1a1a1a 100%) !important;
+        color: white !important;
+        padding: 2rem 1.5rem !important;
+        border-bottom: 4px solid var(--dhl-yellow) !important;
+        text-align: center !important;
+    }
+
+    .card-header h3 {
+        font-weight: 700 !important;
+        font-size: 1.8rem !important;
+        margin: 0 !important;
+        letter-spacing: 1px;
+    }
+
+    .card-header i {
+        color: var(--dhl-yellow);
+        margin-right: 10px;
+    }
+
+    .card-body {
+        padding: 2.5rem !important;
+    }
+
+    .card-footer {
+        background-color: var(--dhl-light-gray) !important;
+        border-top: 1px solid var(--dhl-border) !important;
+        padding: 1.25rem !important;
+    }
+
+    /* Form Elements */
+    .form-label {
+        color: var(--dhl-dark);
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .form-label i {
+        color: var(--dhl-yellow);
+        margin-right: 8px;
+        width: 16px;
+    }
+
+    .form-control {
+        border: 2px solid var(--dhl-border);
+        border-radius: 8px;
+        padding: 0.875rem 1.25rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background-color: #FAFAFA;
+    }
+
+    .form-control:focus {
+        border-color: var(--dhl-yellow);
+        box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.15);
+        outline: none;
+        background-color: white;
+    }
+
+    .form-control-lg {
+        font-size: 1rem !important;
+    }
+
+    /* Checkbox */
+    .form-check-input {
+        width: 1.2rem;
+        height: 1.2rem;
+        margin-top: 0.15rem;
+        border: 2px solid var(--dhl-border);
+    }
+
+    .form-check-input:checked {
+        background-color: var(--dhl-red);
+        border-color: var(--dhl-red);
+    }
+
+    .form-check-label {
+        color: var(--dhl-gray);
+        font-size: 0.95rem;
+        margin-left: 0.25rem;
+    }
+
+    /* Button Override */
+    .btn-primary {
+        background-color: var(--dhl-red) !important;
+        border-color: var(--dhl-red) !important;
+        padding: 1rem !important;
+        font-weight: 700 !important;
+        font-size: 1.1rem !important;
+        letter-spacing: 1px !important;
+        box-shadow: 0 4px 12px rgba(212, 5, 17, 0.3) !important;
+        border-radius: 8px !important;
+        text-transform: uppercase;
+        transition: all 0.3s ease !important;
+    }
+
+    .btn-primary:hover {
+        background-color: #b0040e !important;
+        border-color: #b0040e !important;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(212, 5, 17, 0.4) !important;
+    }
+
+    .btn-primary i {
+        margin-right: 8px;
+        color: var(--dhl-yellow);
+    }
+
+    /* Links */
+    a {
+        color: var(--dhl-red);
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    a:hover {
+        color: #b0040e;
+        text-decoration: underline;
+    }
+
+    /* Alerts */
+    .alert {
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        border: none;
+        font-weight: 500;
+    }
+
+    .alert-success {
+        background-color: #E8F5E9;
+        color: #2E7D32;
+        border-left: 4px solid #2E7D32;
+    }
+
+    .alert-danger {
+        background-color: #FFEBEE;
+        color: var(--dhl-red);
+        border-left: 4px solid var(--dhl-red);
+    }
+
+    .alert-info {
+        background-color: #FFF9E6;
+        color: var(--dhl-dark);
+        border-left: 4px solid var(--dhl-yellow);
+        border-radius: 8px;
+        margin-top: 1.5rem;
+        padding: 1.25rem;
+    }
+
+    .alert-info i {
+        color: var(--dhl-yellow);
+        margin-right: 10px;
+        font-size: 1.2rem;
+    }
+
+    /* Footer */
+    .dhl-footer {
+        background-color: var(--dhl-dark);
+        color: white;
+        margin-top: 3rem;
+        padding: 2rem 0;
+    }
+
+    .dhl-footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 2rem;
+    }
+
+    .dhl-footer-links {
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .dhl-footer-links a {
+        color: var(--dhl-yellow);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: normal;
+    }
+
+    .dhl-footer-links a:hover {
+        text-decoration: underline;
+        color: var(--dhl-yellow);
+    }
+
+    .dhl-copyright {
+        text-align: center;
+        color: #999;
+        font-size: 0.8rem;
+    }
+
+    /* Demo Credentials */
+    .demo-credentials {
+        background-color: white;
+        padding: 0.75rem;
+        border-radius: 6px;
+        border: 1px dashed var(--dhl-yellow);
+    }
+
+    .demo-credentials strong {
+        color: var(--dhl-red);
+    }
+
+    .text-muted {
+        color: var(--dhl-gray) !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .dhl-nav-container {
+            flex-direction: column;
+            gap: 1rem;
+            text-align: center;
+        }
+        
+        .dhl-content {
+            padding: 1rem;
+        }
+        
+        .card-body {
+            padding: 1.5rem !important;
+        }
+        
+        .card-header {
+            padding: 1.5rem !important;
+        }
+        
+        .card-header h3 {
+            font-size: 1.5rem !important;
+        }
+        
+        .dhl-footer-links {
+            gap: 1rem;
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+
+<!-- Main Content -->
+<div class="dhl-content">
+    <div class="row justify-content-center w-100">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-lg border-0 rounded-lg">
+                <div class="card-header">
+                    <h3 class="mb-0">
+                        <i class="fas fa-lock"></i> Login
+                    </h3>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Flash Messages -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                                    <i class="fas fa-{% if category == 'success' %}check-circle{% else %}exclamation-circle{% endif %}"></i>
+                                    {{ message }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+                    
+                    <form method="POST" action="{{ url_for('login') }}">
+                        <div class="mb-4">
+                            <label for="username" class="form-label">
+                                <i class="fas fa-user"></i> Username
+                            </label>
+                            <input type="text" class="form-control form-control-lg" 
+                                   id="username" name="username" required 
+                                   placeholder="Enter your username or email">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="password" class="form-label">
+                                <i class="fas fa-key"></i> Password
+                            </label>
+                            <input type="password" class="form-control form-control-lg" 
+                                id="password" name="password" required 
+                                placeholder="Enter your password">
+                        </div>
+                        
+                        <div class="mb-4 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe" name="remember">
+                            <label class="form-check-label" for="rememberMe">Remember me on this device</label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg w-100 mb-3">
+                            <i class="fas fa-sign-in-alt"></i> Log In
+                        </button>
+                        
+                        <div class="text-center">
+                            <a href="#" class="text-decoration-none">
+                                <i class="fas fa-question-circle"></i> Forgot Password?
+                            </a>
+                            <a href="register" class="text-decoration-none">
+                                <i class="fas fa-question-circle"></i> create account
+                            </a>
+                        </div>
+                    </form>
+                </div>
+                
+            </div>
+            
+            <!-- Security Notice -->
+            <div class="alert alert-info mt-4">
+                <i class="fas fa-shield-alt"></i>
+                <strong>Secure DHL Portal:</strong> This area is protected. All sessions are encrypted and monitored 24/7.
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DHL Footer -->
+<div class="dhl-footer">
+    <div class="dhl-footer-content">
+        <div class="dhl-footer-links">
+            <a href="#">Imprint</a>
+            <a href="#">Legal Notice</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Security</a>
+        </div>
+        <div class="dhl-copyright">
+            © 2024 DHL International GmbH. All rights reserved.
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,834 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account - DHL Express Registration{% endblock %}
+
+{% block content %}
+<style>
+    /* DHL Registration Page Specific Styles */
+    .dhl-register-hero {
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        padding: 60px 0;
+        position: relative;
+        overflow: hidden;
+        min-height: calc(100vh - 400px);
+        display: flex;
+        align-items: center;
+    }
+
+    .dhl-register-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: url('https://www.dhl.com/content/dam/dhl/global/core/images/backgrounds/dhl-bg-pattern.png');
+        background-size: 400px;
+        background-repeat: repeat;
+        opacity: 0.03;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .dhl-register-hero::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--dhl-yellow) 0%, var(--dhl-red) 100%);
+        z-index: 2;
+    }
+
+    /* DHL Logo Watermarks */
+    .dhl-bg-logos {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .dhl-bg-logos::before {
+        content: '';
+        position: absolute;
+        top: -100px;
+        right: -50px;
+        width: 400px;
+        height: 400px;
+        background-image: url('https://www.dhl.com/content/dam/dhl/global/core/images/logos/dhl-logo-symbol.svg');
+        background-size: contain;
+        background-repeat: no-repeat;
+        opacity: 0.02;
+        transform: rotate(15deg);
+    }
+
+    .dhl-bg-logos::after {
+        content: '';
+        position: absolute;
+        bottom: -50px;
+        left: -50px;
+        width: 300px;
+        height: 300px;
+        background-image: url('https://www.dhl.com/content/dam/dhl/global/core/images/logos/dhl-logo-symbol.svg');
+        background-size: contain;
+        background-repeat: no-repeat;
+        opacity: 0.02;
+        transform: rotate(-10deg);
+    }
+
+    /* World Map Background */
+    .world-map-bg {
+        position: absolute;
+        top: 10%;
+        left: 5%;
+        right: 5%;
+        bottom: 10%;
+        background-image: url('https://www.dhl.com/content/dam/dhl/global/core/images/backgrounds/world-map-dots.png');
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+        opacity: 0.02;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    /* Registration Card - DHL Style */
+    .dhl-register-card {
+        background: white;
+        border: 1px solid var(--dhl-border);
+        border-radius: 0;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        position: relative;
+        z-index: 10;
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+
+    .dhl-register-card:hover {
+        box-shadow: 0 30px 60px rgba(212, 5, 17, 0.1);
+    }
+
+    .dhl-register-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--dhl-yellow), var(--dhl-red));
+        z-index: 1;
+    }
+
+    /* Card Header */
+    .dhl-register-header {
+        padding: 35px 35px 20px 35px;
+        border-bottom: 1px solid var(--dhl-border);
+        position: relative;
+        background: linear-gradient(135deg, #ffffff 0%, #fafbfc 100%);
+    }
+
+    .dhl-register-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('https://www.dhl.com/content/dam/dhl/global/core/images/backgrounds/dots-pattern.png');
+        background-size: 200px;
+        opacity: 0.02;
+        pointer-events: none;
+    }
+
+    .dhl-register-header h2 {
+        color: var(--dhl-gray);
+        font-weight: 700;
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+        letter-spacing: -0.02em;
+        position: relative;
+        display: inline-block;
+    }
+
+    .dhl-register-header h2 i {
+        color: var(--dhl-red);
+        margin-right: 15px;
+        font-size: 2rem;
+    }
+
+    .dhl-register-header h2::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 60px;
+        height: 4px;
+        background: var(--dhl-yellow);
+        border-radius: 2px;
+    }
+
+    .dhl-register-header .subtitle {
+        color: var(--dhl-text-light);
+        font-size: 1rem;
+        margin-top: 20px;
+        line-height: 1.6;
+    }
+
+    .dhl-register-header .subtitle i {
+        color: var(--dhl-yellow);
+        margin-right: 8px;
+    }
+
+    /* Card Body */
+    .dhl-register-body {
+        padding: 35px;
+        background: rgba(255, 255, 255, 0.95);
+    }
+
+    /* Form Styles - DHL Official */
+    .dhl-form-group {
+        margin-bottom: 25px;
+        position: relative;
+    }
+
+    .dhl-form-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--dhl-gray);
+        font-weight: 600;
+        margin-bottom: 10px;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    .dhl-form-label i {
+        color: var(--dhl-red);
+        font-size: 1rem;
+        width: 20px;
+    }
+
+    .dhl-form-control {
+        border: 2px solid var(--dhl-border);
+        border-radius: 0;
+        padding: 14px 18px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        width: 100%;
+        font-family: 'DIN Next', sans-serif;
+        background: white;
+    }
+
+    .dhl-form-control:focus {
+        border-color: var(--dhl-red);
+        box-shadow: 0 0 0 4px rgba(212, 5, 17, 0.1);
+        outline: none;
+    }
+
+    .dhl-form-control::placeholder {
+        color: #adb5bd;
+        font-style: italic;
+        font-weight: 400;
+    }
+
+    /* Password Strength Meter */
+    .password-strength {
+        margin-top: 10px;
+        height: 4px;
+        background: var(--dhl-light-gray);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .password-strength-bar {
+        height: 100%;
+        width: 0;
+        transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    .password-strength-text {
+        font-size: 0.8rem;
+        margin-top: 5px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .password-strength-text i {
+        font-size: 0.7rem;
+    }
+
+    .strength-weak {
+        background: #dc3545;
+    }
+
+    .strength-medium {
+        background: #ffc107;
+    }
+
+    .strength-strong {
+        background: #28a745;
+    }
+
+    /* Form Check */
+    .dhl-form-check {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin: 25px 0;
+        padding: 15px;
+        background: var(--dhl-light-gray);
+        border-left: 3px solid var(--dhl-yellow);
+    }
+
+    .dhl-form-check input {
+        width: 20px;
+        height: 20px;
+        margin-top: 2px;
+        accent-color: var(--dhl-red);
+        cursor: pointer;
+    }
+
+    .dhl-form-check label {
+        color: var(--dhl-text);
+        font-size: 0.9rem;
+        line-height: 1.5;
+        cursor: pointer;
+    }
+
+    .dhl-form-check a {
+        color: var(--dhl-red);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .dhl-form-check a:hover {
+        text-decoration: underline;
+    }
+
+    /* Register Button */
+    .btn-dhl-register {
+        background: var(--dhl-red);
+        color: white;
+        border: none;
+        border-radius: 0;
+        padding: 16px 30px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        transition: all 0.3s ease;
+        width: 100%;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        border: 2px solid transparent;
+        margin: 10px 0;
+    }
+
+    .btn-dhl-register:hover {
+        background: var(--dhl-dark-red);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(212, 5, 17, 0.3);
+    }
+
+    .btn-dhl-register::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+    }
+
+    .btn-dhl-register:hover::after {
+        width: 300px;
+        height: 300px;
+    }
+
+    .btn-dhl-register i {
+        margin-right: 10px;
+        transition: transform 0.3s ease;
+    }
+
+    .btn-dhl-register:hover i {
+        transform: translateX(5px);
+    }
+
+    /* Login Link */
+    .dhl-login-link {
+        text-align: center;
+        margin-top: 25px;
+        padding: 20px;
+        background: var(--dhl-light-gray);
+        border: 1px solid var(--dhl-border);
+    }
+
+    .dhl-login-link p {
+        color: var(--dhl-text);
+        margin: 0;
+        font-size: 0.95rem;
+    }
+
+    .dhl-login-link a {
+        color: var(--dhl-red);
+        text-decoration: none;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-size: 0.9rem;
+        margin-left: 10px;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .dhl-login-link a:hover {
+        color: var(--dhl-dark-red);
+        gap: 10px;
+    }
+
+    .dhl-login-link a i {
+        font-size: 0.8rem;
+        transition: transform 0.3s ease;
+    }
+
+    .dhl-login-link a:hover i {
+        transform: translateX(5px);
+    }
+
+    /* Benefits Section */
+    .dhl-benefits {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .dhl-benefit-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid var(--dhl-border);
+        transition: all 0.3s ease;
+    }
+
+    .dhl-benefit-item:hover {
+        background: white;
+        border-color: var(--dhl-yellow);
+        transform: translateX(5px);
+    }
+
+    .dhl-benefit-item i {
+        font-size: 1.8rem;
+        color: var(--dhl-yellow);
+        transition: all 0.3s ease;
+    }
+
+    .dhl-benefit-item:hover i {
+        color: var(--dhl-red);
+        transform: scale(1.1);
+    }
+
+    .dhl-benefit-item div {
+        flex: 1;
+    }
+
+    .dhl-benefit-item strong {
+        color: var(--dhl-gray);
+        font-weight: 700;
+        display: block;
+        margin-bottom: 3px;
+    }
+
+    .dhl-benefit-item span {
+        color: var(--dhl-text-light);
+        font-size: 0.85rem;
+    }
+
+    /* Validation Icons */
+    .validation-icon {
+        position: absolute;
+        right: 15px;
+        top: 45px;
+        font-size: 1.2rem;
+        display: none;
+    }
+
+    .validation-icon.valid {
+        color: #28a745;
+        display: block;
+    }
+
+    .validation-icon.invalid {
+        color: #dc3545;
+        display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .dhl-register-header {
+            padding: 25px;
+        }
+
+        .dhl-register-header h2 {
+            font-size: 1.8rem;
+        }
+
+        .dhl-register-body {
+            padding: 25px;
+        }
+
+        .dhl-benefits {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .dhl-register-hero {
+            padding: 30px 0;
+        }
+        
+        .dhl-form-check {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+</style>
+
+<div class="dhl-register-hero">
+    <!-- Background Elements -->
+    <div class="dhl-bg-logos"></div>
+    <div class="world-map-bg"></div>
+
+    <div class="container position-relative" style="z-index: 10;">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <!-- Registration Card -->
+                <div class="dhl-register-card animate__animated animate__fadeInUp">
+                    <div class="dhl-register-header">
+                        <h2>
+                            <i class="fas fa-user-plus"></i>
+                            Create Account
+                        </h2>
+                        <div class="subtitle">
+                            <i class="fas fa-check-circle"></i>
+                            Join DHL ShipTrack Pro to track shipments, manage deliveries, and access exclusive services
+                        </div>
+                    </div>
+
+                    <div class="dhl-register-body">
+                        <form method="post" action="{{ url_for('register') }}" onsubmit="return validateForm()" id="registerForm">
+                            <!-- Full Name Field -->
+                            <div class="dhl-form-group">
+                                <label class="dhl-form-label">
+                                    <i class="fas fa-user"></i>
+                                    Full Name
+                                </label>
+                                <input type="text" 
+                                       name="full_name" 
+                                       class="dhl-form-control" 
+                                       placeholder="Enter your full name"
+                                       value="{{ request.form.full_name or '' }}"
+                                       autocomplete="name">
+                                <span class="validation-icon" id="nameValid"><i class="fas fa-check-circle"></i></span>
+                                <span class="validation-icon" id="nameInvalid"><i class="fas fa-exclamation-circle"></i></span>
+                            </div>
+
+                            <!-- Username Field -->
+                            <div class="dhl-form-group">
+                                <label class="dhl-form-label">
+                                    <i class="fas fa-at"></i>
+                                    Username
+                                </label>
+                                <input type="text" 
+                                       name="username" 
+                                       class="dhl-form-control" 
+                                       placeholder="Choose a username"
+                                       required
+                                       value="{{ request.form.username or '' }}"
+                                       autocomplete="username">
+                                <span class="validation-icon" id="usernameValid"><i class="fas fa-check-circle"></i></span>
+                                <span class="validation-icon" id="usernameInvalid"><i class="fas fa-exclamation-circle"></i></span>
+                                <small class="text-muted" style="font-size: 0.8rem; margin-top: 5px; display: block;">
+                                    <i class="fas fa-info-circle" style="color: var(--dhl-yellow);"></i>
+                                    Username must be at least 4 characters
+                                </small>
+                            </div>
+
+                            <!-- Email Field -->
+                            <div class="dhl-form-group">
+                                <label class="dhl-form-label">
+                                    <i class="fas fa-envelope"></i>
+                                    Email Address
+                                </label>
+                                <input type="email" 
+                                       name="email" 
+                                       class="dhl-form-control" 
+                                       placeholder="your@email.com"
+                                       required
+                                       value="{{ request.form.email or '' }}"
+                                       autocomplete="email">
+                                <span class="validation-icon" id="emailValid"><i class="fas fa-check-circle"></i></span>
+                                <span class="validation-icon" id="emailInvalid"><i class="fas fa-exclamation-circle"></i></span>
+                            </div>
+
+                            <!-- Password Field -->
+                            <div class="dhl-form-group">
+                                <label class="dhl-form-label">
+                                    <i class="fas fa-lock"></i>
+                                    Password
+                                </label>
+                                <input type="password" 
+                                       name="password" 
+                                       id="password"
+                                       class="dhl-form-control" 
+                                       placeholder="Create a strong password"
+                                       required
+                                       autocomplete="new-password">
+                                <span class="validation-icon" id="passwordValid"><i class="fas fa-check-circle"></i></span>
+                                <span class="validation-icon" id="passwordInvalid"><i class="fas fa-exclamation-circle"></i></span>
+                                
+                                <!-- Password Strength Meter -->
+                                <div class="password-strength">
+                                    <div class="password-strength-bar" id="passwordStrength"></div>
+                                </div>
+                                <div class="password-strength-text" id="passwordStrengthText">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Enter a password</span>
+                                </div>
+                                <small class="text-muted" style="font-size: 0.8rem; margin-top: 5px; display: block;">
+                                    <i class="fas fa-info-circle" style="color: var(--dhl-yellow);"></i>
+                                    Minimum 8 characters with letters and numbers
+                                </small>
+                            </div>
+
+                            <!-- Terms and Conditions -->
+                            <div class="dhl-form-check">
+                                <input type="checkbox" id="terms" name="terms" required>
+                                <label for="terms">
+                                    I agree to the <a href="#" target="_blank">Terms of Service</a> and 
+                                    <a href="#" target="_blank">Privacy Policy</a>. I understand that DHL will 
+                                    use my information to provide shipping and tracking services.
+                                </label>
+                            </div>
+
+                            <!-- Register Button -->
+                            <button type="submit" class="btn-dhl-register" id="registerBtn">
+                                <i class="fas fa-user-plus"></i>
+                                Create DHL Account
+                            </button>
+
+                            <!-- Login Link -->
+                            <div class="dhl-login-link">
+                                <p>
+                                    Already have an account?
+                                    <a href="{{ url_for('login') }}">
+                                        Sign In <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                </p>
+                            </div>
+                        </form>
+
+                        <!-- Benefits Grid -->
+                        <div class="dhl-benefits">
+                            <div class="dhl-benefit-item">
+                                <i class="fas fa-truck"></i>
+                                <div>
+                                    <strong>Real-time Tracking</strong>
+                                    <span>Live package updates</span>
+                                </div>
+                            </div>
+                            <div class="dhl-benefit-item">
+                                <i class="fas fa-bell"></i>
+                                <div>
+                                    <strong>Email Alerts</strong>
+                                    <span>Status notifications</span>
+                                </div>
+                            </div>
+                            <div class="dhl-benefit-item">
+                                <i class="fas fa-history"></i>
+                                <div>
+                                    <strong>Delivery History</strong>
+                                    <span>Access past shipments</span>
+                                </div>
+                            </div>
+                            <div class="dhl-benefit-item">
+                                <i class="fas fa-headset"></i>
+                                <div>
+                                    <strong>Priority Support</strong>
+                                    <span>24/7 customer service</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript for Form Validation -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('registerForm');
+        const password = document.getElementById('password');
+        const username = document.querySelector('input[name="username"]');
+        const email = document.querySelector('input[name="email"]');
+        const fullName = document.querySelector('input[name="full_name"]');
+        const terms = document.getElementById('terms');
+        const registerBtn = document.getElementById('registerBtn');
+
+        // Password strength checker
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            const strengthBar = document.getElementById('passwordStrength');
+            const strengthText = document.getElementById('passwordStrengthText');
+            
+            if (password.length >= 8) strength += 25;
+            if (password.match(/[a-z]+/)) strength += 25;
+            if (password.match(/[A-Z]+/)) strength += 25;
+            if (password.match(/[0-9]+/)) strength += 25;
+            
+            strengthBar.style.width = strength + '%';
+            
+            if (strength < 50) {
+                strengthBar.className = 'password-strength-bar strength-weak';
+                strengthText.innerHTML = '<i class="fas fa-exclamation-triangle" style="color: #dc3545;"></i> <span style="color: #dc3545;">Weak password</span>';
+            } else if (strength < 75) {
+                strengthBar.className = 'password-strength-bar strength-medium';
+                strengthText.innerHTML = '<i class="fas fa-shield-alt" style="color: #ffc107;"></i> <span style="color: #ffc107;">Medium password</span>';
+            } else {
+                strengthBar.className = 'password-strength-bar strength-strong';
+                strengthText.innerHTML = '<i class="fas fa-check-circle" style="color: #28a745;"></i> <span style="color: #28a745;">Strong password</span>';
+            }
+            
+            return strength;
+        }
+
+        // Real-time validation
+        password.addEventListener('input', function() {
+            checkPasswordStrength(this.value);
+        });
+
+        username.addEventListener('input', function() {
+            const validIcon = document.getElementById('usernameValid');
+            const invalidIcon = document.getElementById('usernameInvalid');
+            
+            if (this.value.length >= 4) {
+                validIcon.style.display = 'block';
+                invalidIcon.style.display = 'none';
+                this.style.borderColor = '#28a745';
+            } else {
+                validIcon.style.display = 'none';
+                invalidIcon.style.display = 'block';
+                this.style.borderColor = '#dc3545';
+            }
+        });
+
+        email.addEventListener('input', function() {
+            const validIcon = document.getElementById('emailValid');
+            const invalidIcon = document.getElementById('emailInvalid');
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (emailPattern.test(this.value)) {
+                validIcon.style.display = 'block';
+                invalidIcon.style.display = 'none';
+                this.style.borderColor = '#28a745';
+            } else {
+                validIcon.style.display = 'none';
+                invalidIcon.style.display = 'block';
+                this.style.borderColor = '#dc3545';
+            }
+        });
+
+        fullName.addEventListener('input', function() {
+            const validIcon = document.getElementById('nameValid');
+            const invalidIcon = document.getElementById('nameInvalid');
+            
+            if (this.value.length >= 2) {
+                validIcon.style.display = 'block';
+                invalidIcon.style.display = 'none';
+                this.style.borderColor = '#28a745';
+            } else {
+                validIcon.style.display = 'none';
+                invalidIcon.style.display = 'block';
+                this.style.borderColor = '#dc3545';
+            }
+        });
+
+        // Form submission validation
+        window.validateForm = function() {
+            let isValid = true;
+            let errorMessages = [];
+
+            // Validate username
+            if (username.value.length < 4) {
+                errorMessages.push('Username must be at least 4 characters');
+                username.style.borderColor = '#dc3545';
+                isValid = false;
+            }
+
+            // Validate email
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email.value)) {
+                errorMessages.push('Please enter a valid email address');
+                email.style.borderColor = '#dc3545';
+                isValid = false;
+            }
+
+            // Validate password strength
+            if (password.value.length < 8) {
+                errorMessages.push('Password must be at least 8 characters');
+                password.style.borderColor = '#dc3545';
+                isValid = false;
+            }
+
+            // Validate terms
+            if (!terms.checked) {
+                errorMessages.push('You must agree to the Terms of Service');
+                terms.parentElement.style.borderColor = '#dc3545';
+                isValid = false;
+            }
+
+            // Show errors if any
+            if (!isValid) {
+                const errorMessage = errorMessages.join('\n');
+                showNotification(errorMessage, 'danger');
+                return false;
+            }
+
+            // Show loading
+            registerBtn.disabled = true;
+            registerBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+            showLoading();
+            return true;
+        };
+
+        // Add animation on focus
+        const inputs = document.querySelectorAll('.dhl-form-control');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateX(5px)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'translateX(0)';
+            });
+        });
+    });
+</script>
+{% endblock %}

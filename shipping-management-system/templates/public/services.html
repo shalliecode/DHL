@@ -1,0 +1,827 @@
+{% extends "base.html" %}
+
+{% block title %}DHL Group - Global Logistics Services{% endblock %}
+
+{% block extra_css %}
+<style>
+/* DHL Services Page Styles - Corporate Version */
+:root {
+    --dhl-red: #D40511;
+    --dhl-yellow: #FFCC00;
+    --dhl-dark: #2D2D2D;
+    --dhl-gray: #666666;
+    --dhl-light-gray: #F5F5F5;
+    --dhl-border: #E5E5E5;
+}
+
+/* Hero Section */
+.dhl-services-hero {
+    background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+    padding: 60px 0 40px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 4px solid var(--dhl-yellow);
+}
+
+.dhl-services-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 70%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(212,5,17,0.03) 0%, transparent 70%);
+    animation: dhlFloat 20s ease-in-out infinite;
+}
+
+@keyframes dhlFloat {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-20px, 20px); }
+}
+
+.dhl-services-hero h1 {
+    color: var(--dhl-dark);
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.dhl-services-hero h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 80px;
+    height: 4px;
+    background: var(--dhl-red);
+    border-radius: 2px;
+}
+
+.dhl-services-hero .lead {
+    font-size: 1.3rem;
+    color: var(--dhl-gray);
+    max-width: 800px;
+    line-height: 1.6;
+}
+
+.dhl-services-hero .lead i {
+    color: var(--dhl-yellow);
+    margin-right: 8px;
+}
+
+/* Service Grid - DHL Five Divisions */
+.dhl-services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    padding: 40px 0;
+}
+
+.dhl-service-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid var(--dhl-border);
+    position: relative;
+    animation: dhlCardFadeIn 0.5s ease forwards;
+    opacity: 0;
+}
+
+@keyframes dhlCardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dhl-service-card:nth-child(1) { animation-delay: 0.1s; }
+.dhl-service-card:nth-child(2) { animation-delay: 0.2s; }
+.dhl-service-card:nth-child(3) { animation-delay: 0.3s; }
+.dhl-service-card:nth-child(4) { animation-delay: 0.4s; }
+.dhl-service-card:nth-child(5) { animation-delay: 0.5s; }
+.dhl-service-card:nth-child(6) { animation-delay: 0.6s; }
+
+.dhl-service-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 30px 40px rgba(212,5,17,0.15);
+    border-color: var(--dhl-red);
+}
+
+.dhl-service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--dhl-yellow), var(--dhl-red));
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+}
+
+.dhl-service-card:hover::before {
+    transform: scaleX(1);
+}
+
+.dhl-service-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--dhl-yellow) 0%, #ffe066 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    transition: all 0.3s ease;
+}
+
+.dhl-service-card:hover .dhl-service-icon {
+    transform: rotate(360deg) scale(1.1);
+    background: linear-gradient(135deg, var(--dhl-red) 0%, #ff4d4d 100%);
+}
+
+.dhl-service-icon i {
+    font-size: 2.5rem;
+    color: var(--dhl-dark);
+    transition: color 0.3s ease;
+}
+
+.dhl-service-card:hover .dhl-service-icon i {
+    color: white;
+}
+
+.dhl-service-content {
+    padding: 0 25px 25px;
+}
+
+.dhl-service-content h4 {
+    color: var(--dhl-dark);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.dhl-service-content h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: var(--dhl-yellow);
+    transition: width 0.3s ease;
+}
+
+.dhl-service-card:hover .dhl-service-content h4::after {
+    width: 60px;
+    background: var(--dhl-red);
+}
+
+.dhl-service-content p {
+    color: var(--dhl-gray);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-size: 1rem;
+}
+
+.dhl-service-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 25px;
+    background: transparent;
+    border: 2px solid var(--dhl-red);
+    color: var(--dhl-red);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 40px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.dhl-service-btn:hover {
+    background: var(--dhl-red);
+    color: white;
+    transform: translateX(5px);
+    text-decoration: none;
+}
+
+.dhl-service-btn i {
+    margin-left: 8px;
+    transition: transform 0.3s ease;
+}
+
+.dhl-service-btn:hover i {
+    transform: translateX(5px);
+}
+
+/* Features Section */
+.dhl-features-section {
+    background: linear-gradient(135deg, var(--dhl-light-gray) 0%, white 100%);
+    padding: 60px 0;
+    border-radius: 40px 40px 0 0;
+    margin-top: 40px;
+}
+
+.dhl-feature-item {
+    text-align: center;
+    padding: 30px 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+    transition: all 0.3s ease;
+    height: 100%;
+    border: 1px solid var(--dhl-border);
+}
+
+.dhl-feature-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(212,5,17,0.1);
+    border-color: var(--dhl-red);
+}
+
+.dhl-feature-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--dhl-yellow) 0%, #ffe066 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.dhl-feature-icon i {
+    font-size: 2rem;
+    color: var(--dhl-dark);
+}
+
+.dhl-feature-item h5 {
+    color: var(--dhl-dark);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.dhl-feature-item p {
+    color: var(--dhl-gray);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Service Highlights - DHL Key Figures */
+.dhl-highlights-section {
+    padding: 40px 0;
+}
+
+.dhl-highlight-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    border: 1px solid var(--dhl-border);
+    transition: all 0.3s ease;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.dhl-highlight-card:hover {
+    border-color: var(--dhl-red);
+    box-shadow: 0 10px 30px rgba(212,5,17,0.1);
+}
+
+.dhl-highlight-number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--dhl-red);
+    line-height: 1;
+    margin-bottom: 15px;
+}
+
+.dhl-highlight-card h5 {
+    color: var(--dhl-dark);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.dhl-highlight-card p {
+    color: var(--dhl-gray);
+    margin-bottom: 0;
+}
+
+/* CTA Section */
+.dhl-cta-section {
+    background: linear-gradient(135deg, var(--dhl-dark) 0%, #1a1a1a 100%);
+    border-radius: 30px;
+    padding: 60px;
+    margin: 60px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.dhl-cta-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 70%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,204,0,0.1) 0%, transparent 70%);
+    animation: dhlRotate 30s linear infinite;
+}
+
+@keyframes dhlRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.dhl-cta-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+}
+
+.dhl-cta-content h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.dhl-cta-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.dhl-cta-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.dhl-cta-btn-primary {
+    background: var(--dhl-yellow);
+    color: var(--dhl-dark);
+    padding: 15px 35px;
+    border-radius: 40px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dhl-cta-btn-primary:hover {
+    background: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255,204,0,0.3);
+    color: var(--dhl-dark);
+    text-decoration: none;
+}
+
+.dhl-cta-btn-secondary {
+    background: transparent;
+    color: white;
+    padding: 15px 35px;
+    border-radius: 40px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dhl-cta-btn-secondary:hover {
+    border-color: var(--dhl-yellow);
+    color: var(--dhl-yellow);
+    transform: translateY(-3px);
+    text-decoration: none;
+}
+
+/* DHL Trust Badge */
+.dhl-trust-badge {
+    background: rgba(255,255,255,0.05);
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.dhl-trust-badge i {
+    color: var(--dhl-yellow);
+    font-size: 1.5rem;
+}
+
+.dhl-trust-badge span {
+    color: white;
+    font-size: 0.95rem;
+}
+
+.dhl-trust-badge strong {
+    color: var(--dhl-yellow);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .dhl-services-hero h1 {
+        font-size: 2.8rem;
+    }
+    
+    .dhl-services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+    
+    .dhl-cta-section {
+        padding: 40px 20px;
+    }
+    
+    .dhl-cta-content h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .dhl-services-hero {
+        padding: 40px 0;
+    }
+    
+    .dhl-services-hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    .dhl-services-hero .lead {
+        font-size: 1.1rem;
+    }
+    
+    .dhl-service-icon {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .dhl-service-icon i {
+        font-size: 2rem;
+    }
+    
+    .dhl-service-content h4 {
+        font-size: 1.3rem;
+    }
+    
+    .dhl-cta-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .dhl-cta-btn-primary,
+    .dhl-cta-btn-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .dhl-services-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .dhl-feature-item {
+        padding: 20px;
+    }
+    
+    .dhl-highlight-card {
+        padding: 20px;
+    }
+    
+    .dhl-highlight-number {
+        font-size: 2.5rem;
+    }
+}
+
+/* Additional Animations */
+@keyframes dhlPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.dhl-service-card .badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--dhl-yellow);
+    color: var(--dhl-dark);
+    padding: 5px 15px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="dhl-services-hero">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-10">
+                <h1>DHL Services</h1>
+                <p class="lead">
+                    <i class="fas fa-check-circle"></i>
+                    DHL offers an unrivalled portfolio of logistics services ranging from national and international 
+                    parcel delivery to international express, road, air and ocean transport to industrial supply chain management.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Services Grid - DHL Five Divisions -->
+<div class="container">
+    <div class="dhl-services-grid">
+        <!-- DHL Express -->
+        <div id="express-shipping" class="dhl-service-card">
+            <div class="dhl-service-content">
+                <div class="dhl-service-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h4>DHL Express</h4>
+                <p>
+                    International express shipping with time-definite deliveries to more than 220 countries and territories. 
+                    Next possible business day delivery and flexible import/export options for urgent shipments.
+                </p>
+                <span class="badge">Global Leader</span>
+                <a href="{{ url_for('track_input') }}" class="dhl-service-btn">
+                    Track Shipment <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- DHL Global Forwarding -->
+        <div id="freight-services" class="dhl-service-card">
+            <div class="dhl-service-content">
+                <div class="dhl-service-icon">
+                    <i class="fas fa-ship"></i>
+                </div>
+                <h4>DHL Global Forwarding</h4>
+                <p>
+                    Comprehensive air, ocean, road and rail freight services with customs clearance expertise. 
+                    Tailored solutions for full container loads, less-than-container loads, and project logistics.
+                </p>
+                <a href="#" class="dhl-service-btn">
+                    Get Quote <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- DHL Supply Chain -->
+        <div id="supply-chain" class="dhl-service-card">
+            <div class="dhl-service-content">
+                <div class="dhl-service-icon">
+                    <i class="fas fa-chain"></i>
+                </div>
+                <h4>DHL Supply Chain</h4>
+                <p>
+                    End-to-end supply chain management including warehousing, distribution, value-added services, 
+                    and integrated solutions. Optimize your logistics operations with data-driven insights.
+                </p>
+                <a href="#" class="dhl-service-btn">
+                    Contact Sales <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- DHL eCommerce -->
+        <div id="international-delivery" class="dhl-service-card">
+            <div class="dhl-service-content">
+                <div class="dhl-service-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h4>DHL eCommerce</h4>
+                <p>
+                    Parcel delivery and cross-border e-commerce solutions for online retailers. 
+                    Affordable, reliable shipping with tracking and returns management for B2C shipments.
+                </p>
+                <a href="#" class="dhl-service-btn">
+                    Learn More <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- DHL Freight -->
+        <div class="dhl-service-card">
+            <div class="dhl-service-content">
+                <div class="dhl-service-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h4>DHL Freight</h4>
+                <p>
+                    National and international road freight services across Europe and beyond. 
+                    Full truckload, less-than-truckload, and groupage services with real-time tracking.
+                </p>
+                <a href="#" class="dhl-service-btn">
+                    Learn More <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Post & Parcel Germany -->
+        <div class="dhl-service-card">
+            <div class="dhl-service-content">
+                <div class="dhl-service-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h4>Post & Parcel Germany</h4>
+                <p>
+                    Domestic mail and parcel services within the German market. Religious delivery network 
+                    serving millions of households and businesses daily.
+                </p>
+                <a href="#" class="dhl-service-btn">
+                    Learn More <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Highlights - DHL Key Figures -->
+    <div class="dhl-highlights-section">
+        <h3 class="text-center mb-5" style="color: var(--dhl-dark); font-weight: 700;">
+            <i class="fas fa-star me-2" style="color: var(--dhl-yellow);"></i>
+            DHL By The Numbers
+        </h3>
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="dhl-highlight-card">
+                    <div class="dhl-highlight-number">600,000+</div>
+                    <h5>Employees Worldwide</h5>
+                    <p class="text-muted">Dedicated logistics professionals</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="dhl-highlight-card">
+                    <div class="dhl-highlight-number">220+</div>
+                    <h5>Countries & Territories</h5>
+                    <p class="text-muted">Global network coverage</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="dhl-highlight-card">
+                    <div class="dhl-highlight-number">€82B</div>
+                    <h5>Annual Revenue</h5>
+                    <p class="text-muted">2025 fiscal year</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="dhl-highlight-card">
+                    <div class="dhl-highlight-number">55+</div>
+                    <h5>Years Experience</h5>
+                    <p class="text-muted">Since 1969</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section - Service Features -->
+    <div class="dhl-features-section">
+        <h3 class="text-center mb-5" style="color: var(--dhl-dark); font-weight: 700;">
+            <i class="fas fa-cog me-2" style="color: var(--dhl-red);"></i>
+            Service Features
+        </h3>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="dhl-feature-item">
+                    <div class="dhl-feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h5>Time-Definite Delivery</h5>
+                    <p>Guaranteed delivery times with express options including 9:00, 10:30, and 12:00 services.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dhl-feature-item">
+                    <div class="dhl-feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h5>Secure Transport</h5>
+                    <p>High-value shipment protection with tamper-evident packaging and security protocols.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dhl-feature-item">
+                    <div class="dhl-feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h5>Real-Time Alerts</h5>
+                    <p>Proactive notifications via SMS and email at every shipment milestone.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dhl-feature-item">
+                    <div class="dhl-feature-icon">
+                        <i class="fas fa-file-signature"></i>
+                    </div>
+                    <h5>Electronic Customs</h5>
+                    <p>Paperless trade with digital documentation for faster border clearance.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dhl-feature-item">
+                    <div class="dhl-feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h5>GoGreen Solutions</h5>
+                    <p>Carbon-neutral shipping options and sustainable logistics practices.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dhl-feature-item">
+                    <div class="dhl-feature-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h5>QR Code Tracking</h5>
+                    <p>Instant access to shipment status by scanning QR codes on labels.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="dhl-cta-section">
+        <div class="dhl-cta-content">
+            <h2>Partner with DHL</h2>
+            <p>Join the world's leading logistics provider. Whether you're shipping one package or managing a global supply chain, DHL has the solution for you.</p>
+            <div class="dhl-cta-buttons">
+                <a href="{{ url_for('register') }}" class="dhl-cta-btn-primary">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </a>
+                <a href="#" class="dhl-cta-btn-secondary" onclick="contactSales()">
+                    <i class="fas fa-headset"></i> Contact Sales
+                </a>
+            </div>
+            <div class="dhl-trust-badge">
+                <i class="fas fa-shield-alt"></i>
+                <span><strong>DHL Trust</strong> • 600,000+ employees • 220+ countries • 55+ years of excellence</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Contact sales function
+function contactSales() {
+    window.location.href = 'mailto:sales@dhl.com?subject=Sales%20Inquiry';
+}
+
+// Track service clicks
+document.querySelectorAll('.dhl-service-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        const service = this.closest('.dhl-service-card').querySelector('h4').textContent;
+        console.log(`Service clicked: ${service}`);
+        // You could send this to analytics
+    });
+});
+
+// Add animation on scroll
+document.addEventListener('DOMContentLoaded', function() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.dhl-feature-item, .dhl-highlight-card').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'all 0.6s ease';
+        observer.observe(el);
+    });
+});
+</script>
+{% endblock %}

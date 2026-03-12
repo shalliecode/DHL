@@ -1,0 +1,675 @@
+{% extends "base.html" %}
+
+{% block title %}Legal Notice - DHL Group{% endblock %}
+
+{% block content %}
+<style>
+    /* DHL Legal Notice Styles */
+    .dhl-legal-hero {
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        padding: 60px 0;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 4px solid var(--dhl-yellow);
+    }
+
+    .dhl-legal-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: url('https://www.dhl.com/content/dam/dhl/global/core/images/backgrounds/dhl-bg-pattern.png');
+        background-size: 400px;
+        background-repeat: repeat;
+        opacity: 0.03;
+        pointer-events: none;
+    }
+
+    .dhl-legal-header h1 {
+        color: var(--dhl-red);
+        font-weight: 700;
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .dhl-legal-header h1::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 80px;
+        height: 4px;
+        background: var(--dhl-yellow);
+    }
+
+    .dhl-legal-header .lead {
+        color: var(--dhl-gray);
+        font-size: 1.2rem;
+        max-width: 800px;
+    }
+
+    /* Legal Sections */
+    .legal-section {
+        margin: 40px 0;
+        scroll-margin-top: 80px;
+    }
+
+    .section-title {
+        color: var(--dhl-gray);
+        font-weight: 700;
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: var(--dhl-yellow);
+    }
+
+    .legal-card {
+        background: white;
+        border: 1px solid var(--dhl-border);
+        padding: 30px;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+        border-left: 4px solid transparent;
+    }
+
+    .legal-card:hover {
+        border-left-color: var(--dhl-yellow);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+
+    .legal-card h3 {
+        color: var(--dhl-red);
+        font-weight: 600;
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+    }
+
+    .legal-card h4 {
+        color: var(--dhl-gray);
+        font-weight: 600;
+        font-size: 1.1rem;
+        margin: 20px 0 10px;
+    }
+
+    .legal-card p {
+        color: var(--dhl-text);
+        line-height: 1.6;
+        margin-bottom: 15px;
+    }
+
+    .legal-card ul, .legal-card ol {
+        color: var(--dhl-text);
+        line-height: 1.6;
+        margin-bottom: 15px;
+        padding-left: 20px;
+    }
+
+    .legal-card li {
+        margin-bottom: 8px;
+    }
+
+    .legal-card hr {
+        margin: 30px 0;
+        border-color: var(--dhl-border);
+    }
+
+    .legal-card .note {
+        background: #FFF8E1;
+        border-left: 4px solid var(--dhl-yellow);
+        padding: 15px;
+        margin: 20px 0;
+        font-size: 0.95rem;
+    }
+
+    .legal-card .note i {
+        color: var(--dhl-yellow);
+        margin-right: 10px;
+    }
+
+    /* Contact Grid */
+    .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        margin: 20px 0;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 15px;
+        background: var(--dhl-light-gray);
+        border: 1px solid var(--dhl-border);
+        transition: all 0.3s ease;
+    }
+
+    .contact-item:hover {
+        border-color: var(--dhl-yellow);
+        transform: translateX(5px);
+    }
+
+    .contact-item i {
+        font-size: 1.5rem;
+        color: var(--dhl-red);
+        min-width: 30px;
+    }
+
+    .contact-item div {
+        flex: 1;
+    }
+
+    .contact-item h6 {
+        color: var(--dhl-gray);
+        font-weight: 600;
+        margin-bottom: 5px;
+        font-size: 1rem;
+    }
+
+    .contact-item p {
+        color: var(--dhl-text-light);
+        margin: 0;
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .contact-item a {
+        color: var(--dhl-red);
+        text-decoration: none;
+    }
+
+    .contact-item a:hover {
+        text-decoration: underline;
+    }
+
+    /* Quick Navigation */
+    .legal-nav {
+        background: white;
+        border: 1px solid var(--dhl-border);
+        padding: 20px;
+        margin-bottom: 30px;
+        position: sticky;
+        top: 80px;
+        z-index: 100;
+    }
+
+    .legal-nav h5 {
+        color: var(--dhl-gray);
+        font-weight: 600;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .legal-nav h5 i {
+        color: var(--dhl-yellow);
+    }
+
+    .legal-nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .legal-nav-link {
+        padding: 8px 15px;
+        background: var(--dhl-light-gray);
+        color: var(--dhl-text);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+    }
+
+    .legal-nav-link:hover {
+        background: var(--dhl-yellow);
+        color: var(--dhl-gray);
+        border-color: var(--dhl-red);
+    }
+
+    /* Table of Contents */
+    .toc {
+        background: white;
+        border: 1px solid var(--dhl-border);
+        padding: 25px;
+        margin-bottom: 30px;
+    }
+
+    .toc h5 {
+        color: var(--dhl-gray);
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .toc ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .toc li a {
+        color: var(--dhl-red);
+        text-decoration: none;
+        font-size: 0.95rem;
+        display: block;
+        padding: 8px 12px;
+        background: var(--dhl-light-gray);
+        transition: all 0.3s ease;
+    }
+
+    .toc li a:hover {
+        background: var(--dhl-yellow);
+        color: var(--dhl-gray);
+        transform: translateX(5px);
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+        .contact-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .toc ul {
+            grid-template-columns: 1fr;
+        }
+        
+        .legal-nav {
+            position: relative;
+            top: 0;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .dhl-legal-header h1 {
+            font-size: 2rem;
+        }
+        
+        .legal-card {
+            padding: 20px;
+        }
+        
+        .legal-nav-links {
+            flex-direction: column;
+        }
+        
+        .legal-nav-link {
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="dhl-legal-hero">
+    <div class="container py-4">
+        <div class="dhl-legal-header">
+            <h1><i class="fas fa-gavel me-3" style="color: var(--dhl-yellow);"></i>Legal Notice</h1>
+            <p class="lead">Important legal information regarding DHL Group, our services, websites, and the use of our online platforms. This page contains the legal framework governing your relationship with DHL. [citation:1][citation:3]</p>
+        </div>
+    </div>
+</div>
+
+<div class="container py-4">
+    <!-- Quick Navigation -->
+    <div class="legal-nav">
+        <h5><i class="fas fa-compass"></i> Quick Navigation</h5>
+        <div class="legal-nav-links">
+            <a href="#company-info" class="legal-nav-link">Company Information</a>
+            a<a href="#terms-of-use" class="legal-nav-link">Terms of Use</a>
+            <a href="#copyright" class="legal-nav-link">Copyright & Trademarks</a>
+            <a href="#disclaimer" class="legal-nav-link">Disclaimer</a>
+            <a href="#data-protection" class="legal-nav-link">Data Protection</a>
+            <a href="#export-control" class="legal-nav-link">Export Control</a>
+            <a href="#dispute-resolution" class="legal-nav-link">Dispute Resolution</a>
+            <a href="#contact" class="legal-nav-link">Contact</a>
+        </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="toc">
+        <h5><i class="fas fa-list me-2" style="color: var(--dhl-red);"></i>On this page</h5>
+        <ul>
+            <li><a href="#company-info">» Company Information</a></li>
+            <li><a href="#terms-of-use">» Terms of Use</a></li>
+            <li><a href="#copyright">» Copyright and Trademarks</a></li>
+            <li><a href="#disclaimer">» Disclaimer of Warranties</a></li>
+            <li><a href="#liability">» Limitation of Liability</a></li>
+            <li><a href="#data-protection">» Data Protection Overview</a></li>
+            <li><a href="#export-control">» Export Control and Sanctions</a></li>
+            <li><a href="#dispute-resolution">» Dispute Resolution</a></li>
+            <li><a href="#contact">» Contact Information</a></li>
+            <li><a href="#supervisory">» Supervisory Authorities</a></li>
+        </ul>
+    </div>
+
+    <!-- Company Information -->
+    <section id="company-info" class="legal-section">
+        <h2 class="section-title"><i class="fas fa-building me-2" style="color: var(--dhl-red);"></i>Company Information</h2>
+        
+        <div class="legal-card">
+            <h3>DHL International GmbH</h3>
+            <p><strong>Registered Office:</strong> Charles-de-Gaulle-Str. 20, 53113 Bonn, Germany [citation:5]</p>
+            <p><strong>Commercial Register:</strong> Local Court of Bonn, HRB 14120</p>
+            <p><strong>VAT ID No.:</strong> DE 164 899 706</p>
+            <p><strong>Phone:</strong> +49 228 429-0</p>
+            <p><strong>Email:</strong> info@dhl.com</p>
+            
+            <hr>
+            
+            <h4>Legal Representatives</h4>
+            <p>The company is represented by its Managing Directors, authorized to represent the company jointly.</p>
+            
+            <h4>Responsible for Content</h4>
+            <p>Pursuant to § 5 TMG (German Telemedia Act) and § 55 RStV (German Interstate Broadcasting Treaty): DHL International GmbH, Charles-de-Gaulle-Str. 20, 53113 Bonn, Germany [citation:2]</p>
+        </div>
+    </section>
+
+    <!-- Terms of Use -->
+    <section id="terms-of-use" class="legal-section">
+        <h2 class="section-title"><i class="fas fa-file-contract me-2" style="color: var(--dhl-red);"></i>Terms of Use</h2>
+        
+        <div class="legal-card">
+            <h3>1. Scope and Acceptance</h3>
+            <p>These Terms of Use govern your use of DHL online applications, websites, and services ("Online Applications"). By using our Online Applications, you enter into a contract with DHL regarding these services. If you do not accept these Terms, you may only use the Online Applications as a guest user with limited capabilities. [citation:1][citation:3]</p>
+            
+            <div class="note">
+                <i class="fas fa-info-circle"></i>
+                <strong>Note:</strong> All transportation services provided by DHL Express are governed by the DHL Express Terms and Conditions of Carriage, which may be subject to separate acceptance.
+            </div>
+            
+            <h3>2. Registration and Account</h3>
+            <p>To use all features, you must have an active account and accept these Terms. You are responsible for:</p>
+            <ul>
+                <li>Maintaining the confidentiality of your login credentials [citation:1]</li>
+                <li>All activities that occur under your account</li>
+                <li>Providing accurate and complete registration information [citation:3]</li>
+                <li>Updating your information to keep it current</li>
+            </ul>
+            
+            <h3>3. Acceptable Use</h3>
+            <p>You agree to use our Online Applications lawfully and in good faith. You shall not:</p>
+            <ul>
+                <li>Cause any damage or harm to DHL or third parties [citation:1]</li>
+                <li>Violate applicable laws or these Terms [citation:3]</li>
+                <li>Attempt to gain unauthorized access to our systems</li>
+                <li>Use automated systems to access or scrape our content [citation:1]</li>
+                <li>Reverse engineer or decompile our software [citation:3]</li>
+            </ul>
+            
+            <h3>4. Suspension and Termination</h3>
+            <p>DHL may suspend or limit your account access immediately upon notice if:</p>
+            <ul>
+                <li>There is misuse, fraudulent, or illegal activity [citation:1]</li>
+                <li>You materially breach these Terms [citation:3]</li>
+                <li>There is reasonable suspicion of a security incident</li>
+                <li>Required by law or governmental request [citation:1]</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Copyright and Trademarks -->
+    <section id="copyright" class="legal-section">
+        <h2 class="section-title"><i class="fas fa-copyright me-2" style="color: var(--dhl-red);"></i>Copyright and Trademarks</h2>
+        
+        <div class="legal-card">
+            <h3>Copyright</h3>
+            <p>The copyright in all content on DHL websites and applications is owned by DHL International GmbH. All rights reserved. [citation:6]</p>
+            
+            <h4>Authorization to Reproduce</h4>
+            <p>Any person may reproduce material from these web pages subject to the following conditions: [citation:6]</p>
+            <ul>
+                <li>The material may be used for information and non-commercial purposes only</li>
+                <li>It may not be modified in any way</li>
+                <li>No unauthorized copy is made of any DHL trademark</li>
+                <li>Any copy must include the copyright notice: "Copyright © DHL International GmbH. All Rights Reserved." [citation:6]</li>
+            </ul>
+            
+            <h3>Trademarks</h3>
+            <p>The following are trademarks of DHL International GmbH or other companies of Deutsche Post DHL Group, registered in at least one jurisdiction: [citation:6]</p>
+            <p style="font-weight: 600; color: var(--dhl-red);">'DHL', 'DHL Worldwide Express', 'DHL Express', 'DHL Parcel', 'DHL eCommerce', 'DHL Freight', 'DHL Supply Chain', 'DHL Global Forwarding', 'DHL Europlus', 'Jumbo Box', 'DHL Economy Select', 'DHLJetline', 'DHL Sprintline', 'DHL Secureline', 'DHL Express Easy', 'DHL Easy Shop', 'DHL Connect', 'EasyShip'</p>
+            <p>No license to use any of these trademarks is given or implied. These trademarks may not be copied, downloaded, reproduced, used, modified or distributed in any way without prior written permission. [citation:6]</p>
+            
+            <h4>Other Trademarks</h4>
+            <p>All other trademarks or trade names referred to in these materials are the property of their respective owners. [citation:6]</p>
+        </div>
+    </section>
+
+    <!-- Disclaimer of Warranties -->
+    <section id="disclaimer" class="legal-section">
+        <h2 class="section-title"><i class="fas fa-exclamation-triangle me-2" style="color: var(--dhl-red);"></i>Disclaimer of Warranties</h2>
+        
+        <div class="legal-card">
+            <p>The services, content, and information on DHL websites are provided on an "as is" basis. To the fullest extent permitted by law, DHL disclaims all warranties, whether express, implied, statutory or otherwise, including but not limited to the implied warranties of merchantability, non-infringement of third parties rights, and fitness for a particular purpose. [citation:6]</p>
+            
+            <p>DHL, its affiliates and licensors make no representations or warranties about the accuracy, completeness, security or timeliness of the services, content or information provided on or through DHL websites or systems. No information obtained via DHL systems or websites shall create any warranty not expressly stated in these terms and conditions. [citation:6]</p>
+            
+            <div class="note">
+                <i class="fas fa-balance-scale"></i>
+                <strong>Jurisdictional Note:</strong> Some jurisdictions do not allow limitations of implied warranties, so the limitations and exclusions in this section may not apply to you. If you are dealing as a consumer, these provisions do not affect your statutory rights that cannot be waived.
+            </div>
+            
+            <h4>Accuracy of Information</h4>
+            <p>These web pages may contain inadvertent inaccuracies or typographical errors. These will be corrected at DHL's discretion, as they are found. The information on these web pages is updated regularly, but inaccuracies may remain or occur where changes occur between updates. The Internet is maintained independently at multiple sites around the world and some of the information accessed through these web pages may originate outside of DHL. DHL excludes any obligation or responsibility for this content. [citation:6]</p>
+            
+            <h4>Viruses</h4>
+            <p>DHL makes all reasonable attempts to exclude viruses from these web pages, but it cannot ensure this exclusion and no liability is accepted for viruses. Please take all appropriate safeguards before downloading information from these web pages. [citation:6]</p>
+        </div>
+    </section>
+
+    <!-- Limitation of Liability -->
+    <section id="liability" class="legal-section">
+        <h2 class="section-title"><i class="fas fa-ban me-2" style="color: var(--dhl-red);"></i>Limitation of Liability</h2>
+        
+        <div class="legal-card">
+            <p>To the extent permitted by law, in no event shall DHL, its affiliates or licensors or any third parties mentioned at the DHL website be liable for any incidental, indirect, exemplary, punitive and consequential damages, lost profits, or damages resulting from lost data or business interruption resulting from the use of or inability to use the DHL website and DHL systems, services, content or information whether based on warranty, contract, tort, delict, or any other legal theory, and whether or not DHL is advised of the possibility of such damages. [citation:6]</p>
+            
+            <p>Without limiting the foregoing, to the extent permitted by applicable law, you agree that in no event shall DHL's total liability for any damages (direct or otherwise) or loss regardless of the form of action or claim, whether in contract, tort or otherwise, exceed EUR 100.00. [citation:6]</p>
+            
+            <p>To the extent permitted by law, the remedies stated for you in these terms and conditions are exclusive and are limited to those expressly provided for in these terms and conditions. [citation:6]</p>
+        </div>
+    </section>
+
+    <!-- Data Protection Overview -->
+    <section id="data-protection" class="legal-section">
+        <h2 class="section-title"><i class="fas fa-shield-alt me-2" style="color: var(--dhl-red);"></i>Data Protection Overview</h2>
+        
+        <div class="legal-card">
+            <p>Strict data protection standards are an integral part of the DHL Group's brand and, like the security of our IT systems, is of the utmost importance for our business. As a global company whose business model entails connecting people and exchanging sensitive data, we believe that we have a special responsibility in this regard. [citation:2]</p>
+            
+            <h4>Data Controller</h4>
+            <p>The competent controller within the meaning of the General Data Protection Regulation (GDPR) is DHL International GmbH, Charles-de-Gaulle-Str. 20, 53113 Bonn, Germany. [citation:2][citation:5]</p>
+            
+            <h4>Data Protection Officer</h4>
+            <p>DHL International GmbH<br>Gabriela Krader, LL.M<br>53250 Bonn, Germany<br>Email: datenschutz@dhl.com [citation:2][citation:9]</p>
+            
+            <h4>Categories of Data Processed</h4>
+            <p>We process various categories of personal data depending on your relationship with us: [citation:4][citation:7]</p>
+            <ul>
+                <li><strong>Contact Data:</strong> Name, address, phone number, email address</li>
+                <li><strong>Shipment Data:</strong> Shipment details, tracking information, delivery preferences</li>
+                <li><strong>Identification Data:</strong> ID details where required for customs or delivery</li>
+                <li><strong>Financial Information:</strong> Payment details, billing information</li>
+                <li><strong>Profile Data:</strong> Account preferences, order history</li>
+                <li><strong>Telecommunications Data:</strong> Chat transcripts, call recordings where applicable</li>
+            </ul>
+            
+            <h4>Purposes of Processing</h4>
+            <p>We process your data for purposes including: [citation:2][citation:9]</p>
+            <ul>
+                <li>Fulfilling contracts and providing services</li>
+                <li>Ensuring website functionality and security</li>
+                <li>Sending tailored advertising (where permitted)</li>
+                <li>Customer service and support</li>
+                <li>Complying with legal obligations</li>
+                <li>Security requirements and crime prevention</li>
+                <li>Statistical analysis and quality assurance</li>
+            </ul>
+            
+            <h4>Your Rights as a Data Subject</h4>
+            <p>Under applicable data protection law, you have the right to: [citation:2][citation:9]</p>
+            <ul>
+                <li>Access information about your stored data</li>
+                <li>Rectify inaccurate data</li>
+                <li>Erasure of data no longer required</li>
+                <li>Restrict processing where applicable</li>
+                <li>Data portability</li>
+                <li>Object to processing based on legitimate interests</li>
+                <li>Withdraw consent at any time</li>
+                <li>Lodge a complaint with supervisory authorities</li>
+            </ul>
+            
+            <p>To exercise your rights, please contact us at the address provided in the Contact section. [citation:2]</p>
+            
+            <h4>Duration of Storage</h4>
+            <p>Data is stored as long as necessary, considering statutory retention periods (e.g., German Commercial Code, Fiscal Code). In the absence of statutory periods, data is stored for contract fulfillment and evidence purposes until applicable liability periods expire. [citation:2]</p>
+            
+            <h4>Cookies and Web Tracking</h4>
+            <p>Our websites use cookies and similar technologies. When you access our website, a Privacy Preference Center informs you about technically necessary cookies and requests your consent for analytical cookies. [citation:4]</p>
+            <p>Technically necessary cookies are based on our legitimate interest (Art. 6(1)(f) GDPR). Other technologies are used only with your prior consent (Art. 6(1)(a) GDPR). [citation:4]</p>
+        </div>
+    </section>
+
+    <!-- Export Control and Sanctions -->
+    <section id="export-control" class="legal-section">
+        <h2 class="section-title"><i class="fas fa-globe me-2" style="color: var(--dhl-red);"></i>Export Control and Sanctions</h2>
+        
+        <div class="legal-card">
+            <p>Export control, economic sanctions, and customs laws and regulations apply to DHL services and your use of online applications. [citation:1]</p>
+            
+            <p>You agree to comply fully with applicable trade regulations, including those of the United Nations, European Union, United States, United Kingdom, and local customs laws. [citation:1][citation:8]</p>
+            
+            <h4>Your Obligations</h4>
+            <p>By using DHL services, you represent and warrant that: [citation:1]</p>
+            <ul>
+                <li>You are not listed on any applicable sanctions lists</li>
+                <li>You are not a denied or restricted party</li>
+                <li>You will refuse access to users from comprehensively sanctioned locations</li>
+                <li>You will deny access to denied parties or those owned/controlled by them</li>
+                <li>You will obtain required export licenses for controlled technology or data</li>
+            </ul>
+            
+            <p>If you cannot meet these requirements, you must immediately notify DHL in writing. [citation:1]</p>
+        </div>
+    </section>
+
+    <!-- Dispute Resolution -->
+    <section id="dispute-resolution" class="legal-section">
+        <h2 class="section-title"><i class="fas fa-gavel me-2" style="color: var(--dhl-red);"></i>Dispute Resolution</h2>
+        
+        <div class="legal-card">
+            <h3>Governing Law</h3>
+            <p>These Terms of Use and any disputes arising from or in connection with them shall be governed by the laws of the Federal Republic of Germany, excluding its conflict of laws provisions and the United Nations Convention on Contracts for the International Sale of Goods (CISG).</p>
+            
+            <h3>ODR Platform</h3>
+            <p>The European Commission has established an online dispute resolution platform (ODR platform) for consumers. The link is: <a href="https://webgate.ec.europa.eu/odr" target="_blank">webgate.ec.europa.eu/odr</a> [citation:6]</p>
+            <p>Consumers may submit complaints relating to the online purchase of goods or services via that platform. [citation:6]</p>
+        </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section id="contact" class="legal-section">
+        <h2 class="section-title"><i class="fas fa-address-card me-2" style="color: var(--dhl-red);"></i>Contact Information</h2>
+        
+        <div class="legal-card">
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <i class="fas fa-building"></i>
+                    <div>
+                        <h6>DHL International GmbH</h6>
+                        <p>Charles-de-Gaulle-Str. 20<br>53113 Bonn, Germany</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <h6>Phone</h6>
+                        <p><a href="tel:+492284290">+49 228 429-0</a></p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h6>General Inquiries</h6>
+                        <p><a href="mailto:info@dhl.com">info@dhl.com</a></p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <h6>Data Protection Officer</h6>
+                        <p><a href="mailto:datenschutz@dhl.com">datenschutz@dhl.com</a></p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-legal"></i>
+                    <div>
+                        <h6>Legal Inquiries</h6>
+                        <p><a href="mailto:legal@dhl.com">legal@dhl.com</a></p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-globe"></i>
+                    <div>
+                        <h6>Website</h6>
+                        <p><a href="https://www.dhl.com" target="_blank">www.dhl.com</a></p>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="mt-3">To exercise your data protection rights, please use our <a href="#">contact form</a> or write to us at the address above. [citation:2]</p>
+        </div>
+    </section>
+
+    <!-- Supervisory Authorities -->
+    <section id="supervisory" class="legal-section">
+        <h2 class="section-title"><i class="fas fa-university me-2" style="color: var(--dhl-red);"></i>Supervisory Authorities</h2>
+        
+        <div class="legal-card">
+            <h4>Federal Commissioner for Data Protection and Freedom of Information</h4>
+            <p>Die Bundesbeauftragte für den Datenschutz und die Informationsfreiheit<br>
+            Graurheindorfer Straße 153<br>
+            53117 Bonn, Germany [citation:2]</p>
+            
+            <h4 class="mt-3">State Commissioner for Data Protection of North Rhine-Westphalia</h4>
+            <p>Landesbeauftragte für den Datenschutz Nordrhein-Westfalen<br>
+            Kavalleriestraße 2-4<br>
+            40213 Düsseldorf, Germany [citation:2]</p>
+            
+            <p class="note mt-3"><i class="fas fa-info-circle"></i> The Federal Commissioner is the competent supervisory authority for data processing in connection with mail and telecommunications services. [citation:2]</p>
+        </div>
+    </section>
+
+    <!-- Last Updated -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body text-center">
+                    <p class="text-muted mb-0"><i class="far fa-calendar-alt me-2"></i> Last Updated: March 2026</p>
+                    <p class="text-muted small mt-2">© 2024 DHL International GmbH. All Rights Reserved. [citation:6]</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

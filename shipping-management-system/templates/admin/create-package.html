@@ -1,0 +1,1191 @@
+{% extends "base.html" %}
+
+{% block title %}Create New DHL Package - DHL ShipTrack Pro{% endblock %}
+
+{% block extra_css %}
+<style>
+/* ===== DHL Create Package Styles ===== */
+:root {
+    --dhl-red: #D40511;
+    --dhl-dark-red: #AA0000;
+    --dhl-yellow: #FFCC00;
+    --dhl-dark-yellow: #E6B800;
+    --dhl-gray: #2D2D2D;
+    --dhl-light-gray: #F5F5F5;
+    --dhl-border: #E5E5E5;
+    --dhl-success: #2E7D32;
+    --dhl-info: #0066CC;
+    --dhl-warning: #ED6C02;
+}
+
+/* Page Header */
+.page-header {
+    background: linear-gradient(135deg, var(--dhl-red) 0%, var(--dhl-dark-red) 100%);
+    color: white;
+    padding: 25px 0;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23FFCC00" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+    background-size: cover;
+    opacity: 0.15;
+    animation: dhlWave 20s linear infinite;
+}
+
+@keyframes dhlWave {
+    0% { transform: translateX(0) translateY(0); }
+    50% { transform: translateX(-25%) translateY(10px); }
+    100% { transform: translateX(0) translateY(0); }
+}
+
+.page-header h2 {
+    position: relative;
+    z-index: 2;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    margin-bottom: 5px;
+}
+
+.page-header h2 i {
+    color: var(--dhl-yellow);
+    margin-right: 10px;
+}
+
+.page-header p {
+    position: relative;
+    z-index: 2;
+    opacity: 0.9;
+    margin-bottom: 0;
+}
+
+.page-header p i {
+    color: var(--dhl-yellow);
+    margin-right: 5px;
+}
+
+/* DHL Breadcrumb */
+.dhl-breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.dhl-breadcrumb .breadcrumb-item a {
+    color: var(--dhl-yellow);
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.dhl-breadcrumb .breadcrumb-item a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.dhl-breadcrumb .breadcrumb-item.active {
+    color: rgba(255,255,255,0.8);
+}
+
+.dhl-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+    color: rgba(255,255,255,0.5);
+}
+
+/* DHL Form Card */
+.dhl-form-card {
+    border: none;
+    border-radius: 0;
+    border-top: 4px solid var(--dhl-yellow);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+}
+
+.dhl-form-card .card-body {
+    padding: 30px;
+}
+
+/* DHL Progress Bar */
+.dhl-progress {
+    height: 40px;
+    background: var(--dhl-light-gray);
+    border: 1px solid var(--dhl-border);
+    border-radius: 0;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.dhl-progress-bar {
+    background: linear-gradient(90deg, var(--dhl-red), var(--dhl-yellow));
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+    line-height: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.dhl-progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: dhlShimmer 2s infinite;
+}
+
+@keyframes dhlShimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* DHL Step Headers */
+.dhl-step-header {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--dhl-border);
+}
+
+.dhl-step-header h4 {
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--dhl-gray);
+    margin: 0;
+}
+
+.dhl-step-header .badge {
+    background: var(--dhl-red);
+    color: white;
+    border-radius: 0;
+    font-size: 1rem;
+    padding: 8px 15px;
+    margin-right: 15px;
+}
+
+/* DHL Form Labels */
+.dhl-form-label {
+    font-weight: 600;
+    color: var(--dhl-gray);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.3px;
+    margin-bottom: 8px;
+}
+
+.dhl-form-label .required {
+    color: var(--dhl-red);
+    margin-left: 3px;
+}
+
+/* DHL Form Controls */
+.dhl-form-control {
+    border-radius: 0;
+    border: 2px solid var(--dhl-border);
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.dhl-form-control:focus {
+    border-color: var(--dhl-red);
+    box-shadow: 0 0 0 3px rgba(212, 5, 17, 0.1);
+    outline: none;
+}
+
+.dhl-form-control::placeholder {
+    color: #999;
+    font-size: 0.9rem;
+}
+
+.dhl-form-select {
+    border-radius: 0;
+    border: 2px solid var(--dhl-border);
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23D40511' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+}
+
+.dhl-form-select:focus {
+    border-color: var(--dhl-red);
+    box-shadow: 0 0 0 3px rgba(212, 5, 17, 0.1);
+    outline: none;
+}
+
+.dhl-form-textarea {
+    border-radius: 0;
+    border: 2px solid var(--dhl-border);
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    resize: vertical;
+    min-height: 80px;
+}
+
+.dhl-form-textarea:focus {
+    border-color: var(--dhl-red);
+    box-shadow: 0 0 0 3px rgba(212, 5, 17, 0.1);
+    outline: none;
+}
+
+/* DHL Form Check */
+.dhl-form-check {
+    margin-bottom: 10px;
+}
+
+.dhl-form-check .form-check-input {
+    border-radius: 0;
+    border: 2px solid var(--dhl-border);
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    transition: all 0.3s ease;
+}
+
+.dhl-form-check .form-check-input:checked {
+    background-color: var(--dhl-red);
+    border-color: var(--dhl-red);
+}
+
+.dhl-form-check .form-check-label {
+    color: var(--dhl-gray);
+    font-weight: 500;
+    margin-left: 8px;
+}
+
+/* DHL Cost Calculator Card */
+.dhl-calculator-card {
+    background: var(--dhl-light-gray);
+    border: 2px solid var(--dhl-border);
+    border-left: 4px solid var(--dhl-yellow);
+    border-radius: 0;
+    margin: 20px 0;
+}
+
+.dhl-calculator-card .card-title {
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--dhl-red);
+    margin-bottom: 15px;
+}
+
+.dhl-calculator-card .card-title i {
+    color: var(--dhl-yellow);
+    margin-right: 10px;
+}
+
+.dhl-calculator-card .table {
+    margin-bottom: 0;
+}
+
+.dhl-calculator-card .table tr {
+    border-color: var(--dhl-border);
+}
+
+.dhl-calculator-card .table td {
+    padding: 8px 0;
+    color: var(--dhl-gray);
+    font-size: 0.95rem;
+}
+
+.dhl-calculator-card .table td.text-end {
+    font-weight: 600;
+}
+
+.dhl-calculator-card .table tr.fw-bold {
+    border-top: 2px solid var(--dhl-border);
+}
+
+.dhl-calculator-card .table tr.fw-bold td {
+    font-size: 1.1rem;
+    color: var(--dhl-red);
+}
+
+/* DHL Additional Services Card */
+.dhl-services-card {
+    border: 2px solid var(--dhl-border);
+    border-top: 4px solid var(--dhl-yellow);
+    border-radius: 0;
+    margin: 20px 0;
+}
+
+.dhl-services-card .card-header {
+    background: white;
+    border-bottom: 1px solid var(--dhl-border);
+    padding: 15px 20px;
+}
+
+.dhl-services-card .card-header h5 {
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--dhl-red);
+    margin: 0;
+}
+
+.dhl-services-card .card-body {
+    padding: 20px;
+}
+
+/* DHL Summary Card */
+.dhl-summary-card {
+    background: var(--dhl-light-gray);
+    border: 2px solid var(--dhl-border);
+    border-left: 4px solid var(--dhl-yellow);
+    border-radius: 0;
+    margin: 20px 0;
+}
+
+.dhl-summary-card .card-title {
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--dhl-red);
+    margin-bottom: 15px;
+}
+
+.dhl-summary-card .card-title i {
+    color: var(--dhl-yellow);
+    margin-right: 10px;
+}
+
+.dhl-summary-card p {
+    margin-bottom: 8px;
+    color: var(--dhl-gray);
+}
+
+.dhl-summary-card p strong {
+    color: var(--dhl-red);
+    min-width: 80px;
+    display: inline-block;
+}
+
+.dhl-summary-card .fw-bold {
+    color: var(--dhl-red);
+    font-size: 1.2rem;
+    margin-top: 10px;
+}
+
+/* DHL Buttons */
+.dhl-btn-primary {
+    background: var(--dhl-red);
+    color: white;
+    border: none;
+    border-radius: 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 12px 30px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.dhl-btn-primary:hover {
+    background: var(--dhl-dark-red);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(212, 5, 17, 0.3);
+}
+
+.dhl-btn-primary i {
+    margin-left: 8px;
+}
+
+.dhl-btn-secondary {
+    background: #6C757D;
+    color: white;
+    border: none;
+    border-radius: 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 12px 30px;
+    transition: all 0.3s ease;
+}
+
+.dhl-btn-secondary:hover {
+    background: #5A6268;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(108, 117, 125, 0.3);
+}
+
+.dhl-btn-secondary i {
+    margin-right: 8px;
+}
+
+.dhl-btn-success {
+    background: var(--dhl-success);
+    color: white;
+    border: none;
+    border-radius: 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 12px 30px;
+    transition: all 0.3s ease;
+}
+
+.dhl-btn-success:hover {
+    background: #1B5E20;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(46, 125, 50, 0.3);
+}
+
+.dhl-btn-success i {
+    margin-right: 8px;
+}
+
+/* DHL Validation */
+.dhl-invalid {
+    border-color: var(--dhl-red) !important;
+    background-color: #FFF5F5;
+}
+
+.dhl-valid {
+    border-color: var(--dhl-success) !important;
+    background-color: #F0F9F0;
+}
+
+/* DHL Tooltips */
+.tooltip-inner {
+    background: var(--dhl-gray);
+    border-radius: 0;
+    padding: 8px 15px;
+    font-weight: 500;
+    font-size: 0.85rem;
+}
+
+.tooltip.bs-tooltip-top .tooltip-arrow::before {
+    border-top-color: var(--dhl-gray);
+}
+
+/* DHL Notifications */
+.dhl-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    background: white;
+    border-left: 4px solid var(--dhl-red);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    z-index: 9999;
+    animation: dhlSlideInRight 0.3s ease;
+    min-width: 300px;
+    border-radius: 0;
+}
+
+.dhl-notification.success {
+    border-left-color: var(--dhl-success);
+}
+
+.dhl-notification.error {
+    border-left-color: var(--dhl-red);
+}
+
+@keyframes dhlSlideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .page-header {
+        padding: 20px 0;
+    }
+    
+    .page-header h2 {
+        font-size: 1.8rem;
+    }
+    
+    .dhl-form-card .card-body {
+        padding: 20px;
+    }
+    
+    .dhl-progress {
+        height: 35px;
+    }
+    
+    .dhl-progress-bar {
+        line-height: 35px;
+        font-size: 0.8rem;
+    }
+    
+    .dhl-step-header .badge {
+        font-size: 0.9rem;
+        padding: 5px 10px;
+    }
+    
+    .dhl-btn-primary, .dhl-btn-secondary, .dhl-btn-success {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .dhl-notification {
+        left: 20px;
+        right: 20px;
+        min-width: auto;
+    }
+}
+
+/* DHL Input Group */
+.dhl-input-group {
+    border-radius: 0;
+    overflow: hidden;
+}
+
+.dhl-input-group .input-group-text {
+    background: var(--dhl-yellow);
+    color: var(--dhl-red);
+    border: 2px solid var(--dhl-border);
+    border-right: none;
+    border-radius: 0;
+    font-weight: 600;
+}
+
+/* DHL Date Input */
+input[type="date"].dhl-form-control {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 11px 15px;
+}
+
+/* DHL Loading State */
+.dhl-loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.dhl-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid var(--dhl-border);
+    border-top-color: var(--dhl-red);
+    border-right-color: var(--dhl-yellow);
+    border-radius: 50%;
+    animation: dhlSpin 0.6s linear infinite;
+}
+
+@keyframes dhlSpin {
+    to { transform: rotate(360deg); }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- DHL Page Header -->
+<div class="page-header">
+    <div class="container">
+        <!-- DHL Breadcrumb -->
+        <nav aria-label="breadcrumb" class="dhl-breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ url_for('admin_dashboard') }}">DHL Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('manage_packages') }}">DHL Packages</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Create DHL Package</li>
+            </ol>
+        </nav>
+        
+        <h2>
+            <i class="fas fa-plus-circle"></i> Create New DHL Package
+        </h2>
+        <p class="text-muted">Fill in the details below to create a new DHL shipping package</p>
+    </div>
+</div>
+
+<div class="container py-4">
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <div class="card dhl-form-card shadow">
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('create_package') }}" id="createPackageForm">
+                        <!-- DHL Progress Bar -->
+                        <div class="progress dhl-progress">
+                            <div class="progress-bar dhl-progress-bar progress-bar-striped progress-bar-animated" 
+                                 role="progressbar" style="width: 25%" id="formProgress">DHL Step 1 of 4</div>
+                        </div>
+
+                        <!-- Step 1: Sender Information -->
+                        <div class="form-step" id="step1">
+                            <div class="dhl-step-header">
+                                <h4>
+                                    <span class="badge">1</span>
+                                    DHL Sender Information
+                                </h4>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="sender_name" class="form-label dhl-form-label">
+                                        Full Name <span class="required">*</span>
+                                    </label>
+                                    <input type="text" class="form-control dhl-form-control" id="sender_name" 
+                                           name="sender_name" required placeholder="Enter sender's full name">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="sender_company" class="form-label dhl-form-label">
+                                        Company <span class="text-muted">(Optional)</span>
+                                    </label>
+                                    <input type="text" class="form-control dhl-form-control" id="sender_company" 
+                                           name="sender_company" placeholder="Enter company name">
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label for="sender_address" class="form-label dhl-form-label">
+                                        Address <span class="required">*</span>
+                                    </label>
+                                    <textarea class="form-control dhl-form-textarea" id="sender_address" 
+                                              name="sender_address" rows="2" required placeholder="Enter complete address"></textarea>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="sender_phone" class="form-label dhl-form-label">
+                                        Phone Number <span class="required">*</span>
+                                    </label>
+                                    <input type="tel" class="form-control dhl-form-control" id="sender_phone" 
+                                           name="sender_phone" required placeholder="e.g., +1 234 567 8900">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="sender_email" class="form-label dhl-form-label">
+                                        Email Address <span class="required">*</span>
+                                    </label>
+                                    <input type="email" class="form-control dhl-form-control" id="sender_email" 
+                                           name="sender_email" required placeholder="sender@example.com">
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <button type="button" class="btn dhl-btn-primary" onclick="nextStep(2)">
+                                    Next Step <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Recipient Information -->
+                        <div class="form-step" id="step2" style="display: none;">
+                            <div class="dhl-step-header">
+                                <h4>
+                                    <span class="badge">2</span>
+                                    DHL Recipient Information
+                                </h4>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="recipient_name" class="form-label dhl-form-label">
+                                        Full Name <span class="required">*</span>
+                                    </label>
+                                    <input type="text" class="form-control dhl-form-control" id="recipient_name" 
+                                           name="recipient_name" required placeholder="Enter recipient's full name">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="recipient_company" class="form-label dhl-form-label">
+                                        Company <span class="text-muted">(Optional)</span>
+                                    </label>
+                                    <input type="text" class="form-control dhl-form-control" id="recipient_company" 
+                                           name="recipient_company" placeholder="Enter company name">
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label for="recipient_address" class="form-label dhl-form-label">
+                                        Delivery Address <span class="required">*</span>
+                                    </label>
+                                    <textarea class="form-control dhl-form-textarea" id="recipient_address" 
+                                              name="recipient_address" rows="2" required placeholder="Enter complete delivery address"></textarea>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="recipient_phone" class="form-label dhl-form-label">
+                                        Phone Number <span class="required">*</span>
+                                    </label>
+                                    <input type="tel" class="form-control dhl-form-control" id="recipient_phone" 
+                                           name="recipient_phone" required placeholder="e.g., +1 234 567 8900">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="recipient_email" class="form-label dhl-form-label">
+                                        Email Address <span class="required">*</span>
+                                    </label>
+                                    <input type="email" class="form-control dhl-form-control" id="recipient_email" 
+                                           name="recipient_email" required placeholder="recipient@example.com">
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <button type="button" class="btn dhl-btn-secondary" onclick="prevStep(1)">
+                                    <i class="fas fa-arrow-left"></i> Previous
+                                </button>
+                                <button type="button" class="btn dhl-btn-primary" onclick="nextStep(3)">
+                                    Next Step <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Package Details -->
+                        <div class="form-step" id="step3" style="display: none;">
+                            <div class="dhl-step-header">
+                                <h4>
+                                    <span class="badge">3</span>
+                                    DHL Package Details
+                                </h4>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label for="weight" class="form-label dhl-form-label">
+                                        Weight (kg) <span class="required">*</span>
+                                    </label>
+                                    <input type="number" step="0.01" class="form-control dhl-form-control" 
+                                           id="weight" name="weight" required placeholder="0.00">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="dimensions" class="form-label dhl-form-label">
+                                        Dimensions (LxWxH cm)
+                                    </label>
+                                    <input type="text" class="form-control dhl-form-control" id="dimensions" name="dimensions" 
+                                           placeholder="e.g., 30x20x15"
+                                           title="Enter dimensions separated by x, *, comma, or space">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="declared_value" class="form-label dhl-form-label">
+                                        Declared Value ($)
+                                    </label>
+                                    <div class="dhl-input-group">
+                                        <span class="input-group-text">$</span>
+                                        <input type="number" step="0.01" class="form-control dhl-form-control" 
+                                               id="declared_value" name="declared_value" placeholder="0.00">
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="package_type" class="form-label dhl-form-label">
+                                        Package Type <span class="required">*</span>
+                                    </label>
+                                    <select class="form-select dhl-form-select" id="package_type" name="package_type" required>
+                                        <option value="documents">DHL Documents</option>
+                                        <option value="electronics">DHL Electronics</option>
+                                        <option value="fragile">DHL Fragile</option>
+                                        <option value="general">DHL General</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="shipping_type" class="form-label dhl-form-label">
+                                        Shipping Type <span class="required">*</span>
+                                    </label>
+                                    <select class="form-select dhl-form-select" id="shipping_type" name="shipping_type" required>
+                                        <option value="express">DHL Express</option>
+                                        <option value="standard">DHL Standard</option>
+                                        <option value="freight">DHL Freight</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="shipping_method" class="form-label dhl-form-label">
+                                        Shipping Method <span class="required">*</span>
+                                    </label>
+                                    <select class="form-select dhl-form-select" id="shipping_method" name="shipping_method" required>
+                                        <option value="air">DHL Air</option>
+                                        <option value="ground">DHL Ground</option>
+                                        <option value="sea">DHL Sea</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- DHL Shipping Cost Calculator -->
+                            <div class="card dhl-calculator-card mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-calculator"></i> DHL Estimated Shipping Cost
+                                    </h5>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <table class="table table-sm">
+                                                <tr>
+                                                    <td>DHL Base Rate:</td>
+                                                    <td class="text-end" id="baseRate">$0.00</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>DHL Weight Charge:</td>
+                                                    <td class="text-end" id="weightCharge">$0.00</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>DHL Type Multiplier:</td>
+                                                    <td class="text-end" id="typeMultiplier">1.0x</td>
+                                                </tr>
+                                                <tr class="fw-bold">
+                                                    <td>DHL Total:</td>
+                                                    <td class="text-end" id="totalCost">$0.00</td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <button type="button" class="btn dhl-btn-secondary" onclick="prevStep(2)">
+                                    <i class="fas fa-arrow-left"></i> Previous
+                                </button>
+                                <button type="button" class="btn dhl-btn-primary" onclick="nextStep(4)">
+                                    Next Step <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Pickup & Delivery -->
+                        <div class="form-step" id="step4" style="display: none;">
+                            <div class="dhl-step-header">
+                                <h4>
+                                    <span class="badge">4</span>
+                                    DHL Pickup & Delivery
+                                </h4>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 mb-3">
+                                    <label for="pickup_address" class="form-label dhl-form-label">
+                                        DHL Pickup Address <span class="required">*</span>
+                                    </label>
+                                    <textarea class="form-control dhl-form-textarea" id="pickup_address" 
+                                              name="pickup_address" rows="2" required placeholder="Enter pickup address"></textarea>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label for="destination_address" class="form-label dhl-form-label">
+                                        DHL Destination Address <span class="required">*</span>
+                                    </label>
+                                    <textarea class="form-control dhl-form-textarea" id="destination_address" 
+                                              name="destination_address" rows="2" required placeholder="Enter destination address"></textarea>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="pickup_date" class="form-label dhl-form-label">
+                                        DHL Pickup Date
+                                    </label>
+                                    <input type="date" class="form-control dhl-form-control" id="pickup_date" name="pickup_date">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="estimated_delivery" class="form-label dhl-form-label">
+                                        DHL Estimated Delivery
+                                    </label>
+                                    <input type="date" class="form-control dhl-form-control" id="estimated_delivery" name="estimated_delivery" readonly>
+                                </div>
+                            </div>
+
+                            <!-- DHL Additional Services -->
+                            <div class="card dhl-services-card mb-3">
+                                <div class="card-header">
+                                    <h5 class="mb-0">DHL Additional Services</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="form-check dhl-form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="insurance" name="insurance">
+                                        <label class="form-check-label" for="insurance">
+                                            DHL Insurance (Recommended for high-value items)
+                                        </label>
+                                    </div>
+                                    <div class="form-check dhl-form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="signature_required" name="signature_required">
+                                        <label class="form-check-label" for="signature_required">
+                                            DHL Signature Required on Delivery
+                                        </label>
+                                    </div>
+                                    <div class="form-check dhl-form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="email_notifications" name="email_notifications" checked>
+                                        <label class="form-check-label" for="email_notifications">
+                                            DHL Email Notifications to Recipient
+                                        </label>
+                                    </div>
+                                    <div class="form-check dhl-form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="sms_notifications" name="sms_notifications">
+                                        <label class="form-check-label" for="sms_notifications">
+                                            DHL SMS Notifications (Additional charges apply)
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- DHL Order Summary -->
+                            <div class="card dhl-summary-card mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-clipboard-list"></i> DHL Order Summary
+                                    </h5>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <p class="mb-1"><strong>From:</strong> <span id="summary_sender"></span></p>
+                                            <p class="mb-1"><strong>To:</strong> <span id="summary_recipient"></span></p>
+                                            <p class="mb-1"><strong>DHL Package:</strong> <span id="summary_package"></span></p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <p class="mb-1"><strong>DHL Shipping:</strong> <span id="summary_shipping"></span></p>
+                                            <p class="mb-1"><strong>Est. Delivery:</strong> <span id="summary_delivery"></span></p>
+                                            <p class="mb-1 fw-bold">DHL Total Cost: <span id="summary_cost">$0.00</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <button type="button" class="btn dhl-btn-secondary" onclick="prevStep(3)">
+                                    <i class="fas fa-arrow-left"></i> Previous
+                                </button>
+                                <button type="submit" class="btn dhl-btn-success">
+                                    <i class="fas fa-check"></i> Create DHL Package
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentStep = 1;
+
+function nextStep(step) {
+    // Validate current step before proceeding
+    if (!validateStep(currentStep)) {
+        return;
+    }
+    
+    // Hide all steps
+    document.querySelectorAll('.form-step').forEach(el => el.style.display = 'none');
+    
+    // Show next step
+    document.getElementById('step' + step).style.display = 'block';
+    
+    // Update progress bar
+    const progress = (step / 4) * 100;
+    document.getElementById('formProgress').style.width = progress + '%';
+    document.getElementById('formProgress').textContent = 'DHL Step ' + step + ' of 4';
+    
+    // If moving to step 4, update summary
+    if (step === 4) {
+        updateSummary();
+    }
+    
+    currentStep = step;
+}
+
+function prevStep(step) {
+    // Hide all steps
+    document.querySelectorAll('.form-step').forEach(el => el.style.display = 'none');
+    
+    // Show previous step
+    document.getElementById('step' + step).style.display = 'block';
+    
+    // Update progress bar
+    const progress = (step / 4) * 100;
+    document.getElementById('formProgress').style.width = progress + '%';
+    document.getElementById('formProgress').textContent = 'DHL Step ' + step + ' of 4';
+    
+    currentStep = step;
+}
+
+function validateStep(step) {
+    // Add validation logic for each step
+    if (step === 1) {
+        const required = ['sender_name', 'sender_address', 'sender_phone', 'sender_email'];
+        for (let field of required) {
+            const el = document.getElementById(field);
+            if (!el.value) {
+                showNotification('Please fill in all required fields in DHL Sender Information', 'error');
+                el.classList.add('dhl-invalid');
+                el.focus();
+                return false;
+            } else {
+                el.classList.remove('dhl-invalid');
+                el.classList.add('dhl-valid');
+            }
+        }
+    } else if (step === 2) {
+        const required = ['recipient_name', 'recipient_address', 'recipient_phone', 'recipient_email'];
+        for (let field of required) {
+            const el = document.getElementById(field);
+            if (!el.value) {
+                showNotification('Please fill in all required fields in DHL Recipient Information', 'error');
+                el.classList.add('dhl-invalid');
+                el.focus();
+                return false;
+            } else {
+                el.classList.remove('dhl-invalid');
+                el.classList.add('dhl-valid');
+            }
+        }
+    } else if (step === 3) {
+        const required = ['weight', 'package_type', 'shipping_type', 'shipping_method'];
+        for (let field of required) {
+            const el = document.getElementById(field);
+            if (!el.value) {
+                showNotification('Please fill in all required fields in DHL Package Details', 'error');
+                el.classList.add('dhl-invalid');
+                el.focus();
+                return false;
+            } else {
+                el.classList.remove('dhl-invalid');
+                el.classList.add('dhl-valid');
+            }
+        }
+    }
+    return true;
+}
+
+// Auto-calculate shipping cost
+document.getElementById('weight').addEventListener('input', calculateCost);
+document.getElementById('package_type').addEventListener('change', calculateCost);
+document.getElementById('shipping_type').addEventListener('change', calculateCost);
+document.getElementById('shipping_method').addEventListener('change', calculateCost);
+
+function calculateCost() {
+    const weight = parseFloat(document.getElementById('weight').value) || 0;
+    const packageType = document.getElementById('package_type').value;
+    const shippingType = document.getElementById('shipping_type').value;
+    const shippingMethod = document.getElementById('shipping_method').value;
+    
+    // DHL base rates (simplified calculation)
+    const baseRates = {
+        'air': {'express': 15, 'standard': 10, 'freight': 8},
+        'ground': {'express': 8, 'standard': 5, 'freight': 3},
+        'sea': {'express': 5, 'standard': 3, 'freight': 1.5}
+    };
+    
+    const typeMultipliers = {
+        'documents': 1,
+        'electronics': 2.5,
+        'fragile': 2,
+        'general': 1.5
+    };
+    
+    const baseRate = baseRates[shippingMethod][shippingType] || 5;
+    const typeMultiplier = typeMultipliers[packageType] || 1.5;
+    
+    const weightCharge = weight * 0.5;
+    const total = (baseRate + weightCharge) * typeMultiplier;
+    
+    document.getElementById('baseRate').textContent = '$' + baseRate.toFixed(2);
+    document.getElementById('weightCharge').textContent = '$' + weightCharge.toFixed(2);
+    document.getElementById('typeMultiplier').textContent = typeMultiplier.toFixed(1) + 'x';
+    document.getElementById('totalCost').textContent = '$' + total.toFixed(2);
+}
+
+function updateSummary() {
+    document.getElementById('summary_sender').textContent = 
+        document.getElementById('sender_name').value || 'Not provided';
+    document.getElementById('summary_recipient').textContent = 
+        document.getElementById('recipient_name').value || 'Not provided';
+    document.getElementById('summary_package').textContent = 
+        (document.getElementById('weight').value || '0') + 'kg ' + 
+        (document.getElementById('package_type').value || 'general');
+    document.getElementById('summary_shipping').textContent = 
+        'DHL ' + (document.getElementById('shipping_method').value || 'ground') + ' - ' + 
+        (document.getElementById('shipping_type').value || 'standard');
+    document.getElementById('summary_cost').textContent = 
+        document.getElementById('totalCost').textContent;
+    
+    // Calculate estimated delivery
+    const today = new Date();
+    const daysMap = {
+        'air': {'express': 1, 'standard': 3, 'freight': 5},
+        'ground': {'express': 2, 'standard': 5, 'freight': 10},
+        'sea': {'express': 7, 'standard': 14, 'freight': 21}
+    };
+    
+    const method = document.getElementById('shipping_method').value;
+    const type = document.getElementById('shipping_type').value;
+    const days = (daysMap[method] && daysMap[method][type]) || 5;
+    
+    const deliveryDate = new Date(today);
+    deliveryDate.setDate(today.getDate() + days);
+    
+    document.getElementById('estimated_delivery').value = 
+        deliveryDate.toISOString().split('T')[0];
+    document.getElementById('summary_delivery').textContent = 
+        deliveryDate.toLocaleDateString();
+}
+
+function showNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.className = `dhl-notification ${type}`;
+    notification.innerHTML = `
+        <div class="d-flex align-items-center">
+            <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'} me-3"></i>
+            <span>${message}</span>
+        </div>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'fadeOutRight 0.3s ease forwards';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+
+// Initialize first step
+document.addEventListener('DOMContentLoaded', function() {
+    calculateCost();
+    
+    // Add input validation styling
+    document.querySelectorAll('.dhl-form-control, .dhl-form-select, .dhl-form-textarea').forEach(el => {
+        el.addEventListener('blur', function() {
+            if (this.hasAttribute('required') && !this.value) {
+                this.classList.add('dhl-invalid');
+                this.classList.remove('dhl-valid');
+            } else if (this.value) {
+                this.classList.remove('dhl-invalid');
+                this.classList.add('dhl-valid');
+            }
+        });
+    });
+});
+
+// Normalize dimensions and validate before form submit
+document.getElementById('createPackageForm').addEventListener('submit', function(e) {
+    const dimEl = document.getElementById('dimensions');
+    if (!dimEl) return true;
+    const raw = dimEl.value.trim();
+    if (!raw) return true;
+
+    // normalize separators to lower-case 'x'
+    let normalized = raw.replace(/[×,*\s]+/g, 'x');
+    normalized = normalized.replace(/x+/g, 'x');
+    normalized = normalized.replace(/^x|x$/g, '');
+    dimEl.value = normalized;
+
+    // Validate pattern: number x number x number (allow decimals)
+    const re = /^\d+(?:\.\d+)?x\d+(?:\.\d+)?x\d+(?:\.\d+)?$/;
+    if (normalized && !re.test(normalized)) {
+        e.preventDefault();
+        showNotification('Invalid DHL dimensions format. Use LxWxH (e.g., 30x20x15).', 'error');
+        dimEl.classList.add('dhl-invalid');
+        dimEl.focus();
+        return false;
+    }
+    
+    // Validate all steps before final submission
+    if (!validateStep(1) || !validateStep(2) || !validateStep(3)) {
+        e.preventDefault();
+        showNotification('Please complete all required DHL fields before submitting', 'error');
+        nextStep(1);
+        return false;
+    }
+    
+    showNotification('Creating DHL package...', 'info');
+    return true;
+});
+</script>
+{% endblock %}

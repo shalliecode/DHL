@@ -1,0 +1,1289 @@
+{% extends "base.html" %}
+
+{% block title %}DHL Analytics Dashboard - DHL ShipTrack Pro{% endblock %}
+
+{% block extra_css %}
+<style>
+/* ===== DHL Analytics Dashboard Styles ===== */
+:root {
+    --dhl-red: #D40511;
+    --dhl-dark-red: #AA0000;
+    --dhl-yellow: #FFCC00;
+    --dhl-dark-yellow: #E6B800;
+    --dhl-gray: #2D2D2D;
+    --dhl-light-gray: #F5F5F5;
+    --dhl-border: #E5E5E5;
+    --dhl-success: #2E7D32;
+    --dhl-info: #0066CC;
+    --dhl-warning: #ED6C02;
+    --dhl-purple: #6f42c1;
+    --dhl-teal: #20c997;
+}
+
+/* Page Header */
+.analytics-header {
+    background: linear-gradient(135deg, var(--dhl-red) 0%, var(--dhl-dark-red) 100%);
+    color: white;
+    padding: 25px 0;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.analytics-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23FFCC00" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+    background-size: cover;
+    opacity: 0.15;
+    animation: dhlWave 20s linear infinite;
+}
+
+@keyframes dhlWave {
+    0% { transform: translateX(0) translateY(0); }
+    50% { transform: translateX(-25%) translateY(10px); }
+    100% { transform: translateX(0) translateY(0); }
+}
+
+.analytics-header h2 {
+    position: relative;
+    z-index: 2;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    margin-bottom: 5px;
+}
+
+.analytics-header h2 i {
+    color: var(--dhl-yellow);
+    margin-right: 10px;
+}
+
+.analytics-header p {
+    position: relative;
+    z-index: 2;
+    opacity: 0.9;
+    margin-bottom: 0;
+}
+
+.analytics-header p i {
+    color: var(--dhl-yellow);
+    margin-right: 5px;
+}
+
+.analytics-header .badge {
+    background: var(--dhl-yellow);
+    color: var(--dhl-red);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    padding: 5px 10px;
+    border-radius: 0;
+}
+
+/* Period Selector */
+.period-card {
+    border: none;
+    border-left: 4px solid var(--dhl-yellow);
+    border-radius: 0;
+    background: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.period-card .card-body {
+    padding: 15px;
+}
+
+.period-card .form-label {
+    font-weight: 600;
+    color: var(--dhl-gray);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.3px;
+    margin-bottom: 0;
+}
+
+.period-card .form-select {
+    border-radius: 0;
+    border: 2px solid var(--dhl-border);
+    padding: 8px 15px;
+    font-weight: 500;
+    color: var(--dhl-gray);
+    transition: all 0.3s ease;
+}
+
+.period-card .form-select:focus {
+    border-color: var(--dhl-red);
+    box-shadow: none;
+}
+
+/* DHL Analytics Cards */
+.analytics-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+    position: relative;
+    border-left: 4px solid;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.analytics-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 204, 0, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.analytics-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(212, 5, 17, 0.1);
+}
+
+.analytics-card:hover::before {
+    opacity: 1;
+}
+
+.analytics-card.bg-primary {
+    background: linear-gradient(135deg, var(--dhl-red), var(--dhl-dark-red)) !important;
+    border-left-color: var(--dhl-yellow);
+}
+
+.analytics-card.bg-success {
+    background: linear-gradient(135deg, var(--dhl-success), #1B5E20) !important;
+    border-left-color: var(--dhl-yellow);
+}
+
+.analytics-card.bg-info {
+    background: linear-gradient(135deg, var(--dhl-info), #0052A3) !important;
+    border-left-color: var(--dhl-yellow);
+}
+
+.analytics-card.bg-warning {
+    background: linear-gradient(135deg, var(--dhl-warning), #C45C00) !important;
+    border-left-color: var(--dhl-yellow);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    background: rgba(255, 204, 0, 0.2) !important;
+    color: var(--dhl-yellow) !important;
+}
+
+.kpi-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 600;
+}
+
+.kpi-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: white;
+    margin: 5px 0;
+}
+
+.badge.bg-white {
+    background: rgba(255,255,255,0.2) !important;
+    color: white !important;
+    border-radius: 0;
+    font-weight: 600;
+    padding: 5px 10px;
+}
+
+.badge.bg-white i {
+    color: var(--dhl-yellow);
+    margin-right: 3px;
+}
+
+/* DHL Chart Cards */
+.chart-card {
+    border: none;
+    border-radius: 0;
+    border-top: 4px solid var(--dhl-yellow);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+}
+
+.chart-card .card-header {
+    background: white;
+    border-bottom: 1px solid var(--dhl-border);
+    padding: 15px 20px;
+}
+
+.chart-card .card-header h6 {
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--dhl-red);
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.chart-card .card-header h6 i {
+    color: var(--dhl-yellow);
+    margin-right: 10px;
+}
+
+.chart-card .btn-outline-primary {
+    border: 2px solid var(--dhl-red);
+    color: var(--dhl-red);
+    border-radius: 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.3px;
+    padding: 5px 15px;
+    transition: all 0.3s ease;
+}
+
+.chart-card .btn-outline-primary:hover {
+    background: var(--dhl-red);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 10px rgba(212, 5, 17, 0.3);
+}
+
+.chart-card .card-body {
+    padding: 20px;
+}
+
+.chart-container {
+    position: relative;
+    height: 350px;
+    width: 100%;
+    margin: 10px 0;
+}
+
+/* DHL Status Legend */
+#statusLegend .badge {
+    width: 12px;
+    height: 12px;
+    border-radius: 0;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+#statusLegend .small {
+    font-weight: 500;
+    color: var(--dhl-gray);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+#statusLegend strong {
+    color: var(--dhl-red);
+    font-weight: 700;
+}
+
+#statusLegend .text-muted {
+    color: #999 !important;
+    font-size: 0.8rem;
+}
+
+/* DHL Progress Bar */
+.progress {
+    border-radius: 0;
+    height: 25px;
+    background: var(--dhl-light-gray);
+    border: 1px solid var(--dhl-border);
+}
+
+.progress-bar {
+    font-weight: 600;
+    font-size: 0.85rem;
+    line-height: 25px;
+    text-transform: uppercase;
+}
+
+.progress-bar.bg-success {
+    background: linear-gradient(135deg, var(--dhl-success), #1B5E20) !important;
+}
+
+.progress-bar.bg-warning {
+    background: linear-gradient(135deg, var(--dhl-warning), #C45C00) !important;
+}
+
+.progress-bar.bg-info {
+    background: linear-gradient(135deg, var(--dhl-info), #0052A3) !important;
+}
+
+/* DHL Data Table */
+.dhl-data-table {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+.dhl-data-table thead th {
+    background: var(--dhl-light-gray);
+    color: var(--dhl-gray);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    border-bottom: 3px solid var(--dhl-yellow);
+    padding: 12px 15px;
+}
+
+.dhl-data-table tbody tr {
+    transition: all 0.3s ease;
+    border-bottom: 1px solid var(--dhl-border);
+}
+
+.dhl-data-table tbody tr:hover {
+    background: #FFF9E6;
+}
+
+.dhl-data-table tbody td {
+    padding: 12px 15px;
+    vertical-align: middle;
+    color: var(--dhl-gray);
+}
+
+.dhl-data-table tbody td code {
+    color: var(--dhl-red);
+    background: #FFF5F5;
+    padding: 3px 6px;
+    border: 1px solid #FFE5E5;
+    font-size: 0.85rem;
+}
+
+.dhl-data-table tbody td a {
+    color: var(--dhl-yellow);
+    transition: all 0.3s ease;
+}
+
+.dhl-data-table tbody td a:hover {
+    color: var(--dhl-red);
+}
+
+/* DHL Badges for Table */
+.dhl-data-table .badge {
+    border-radius: 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    padding: 5px 10px;
+}
+
+.dhl-data-table .badge.bg-success {
+    background: linear-gradient(135deg, var(--dhl-success), #1B5E20) !important;
+}
+
+.dhl-data-table .badge.bg-warning {
+    background: linear-gradient(135deg, var(--dhl-warning), #C45C00) !important;
+    color: white;
+}
+
+.dhl-data-table .badge.bg-info {
+    background: linear-gradient(135deg, var(--dhl-info), #0052A3) !important;
+}
+
+.dhl-data-table .badge.bg-secondary {
+    background: linear-gradient(135deg, #6C757D, #868E96) !important;
+}
+
+/* DHL Value Display */
+.display-4 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--dhl-success);
+    margin-bottom: 10px;
+}
+
+.display-6 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--dhl-gray);
+}
+
+/* DHL Notifications */
+.dhl-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    background: white;
+    border-left: 4px solid var(--dhl-red);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    z-index: 9999;
+    animation: dhlSlideInRight 0.3s ease;
+    min-width: 300px;
+    border-radius: 0;
+}
+
+.dhl-notification.success {
+    border-left-color: var(--dhl-success);
+}
+
+.dhl-notification.error {
+    border-left-color: var(--dhl-red);
+}
+
+.dhl-notification.info {
+    border-left-color: var(--dhl-info);
+}
+
+@keyframes dhlSlideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* DHL Chart Colors */
+.chart-color-1 { color: #D40511; }
+.chart-color-2 { color: #2E7D32; }
+.chart-color-3 { color: #ED6C02; }
+.chart-color-4 { color: #0066CC; }
+.chart-color-5 { color: #6f42c1; }
+.chart-color-6 { color: #20c997; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .analytics-header .text-md-end {
+        text-align: left !important;
+        margin-top: 15px;
+    }
+    
+    .period-card {
+        margin-top: 15px;
+    }
+    
+    .kpi-value {
+        font-size: 1.8rem;
+    }
+    
+    .display-4 {
+        font-size: 2.2rem;
+    }
+    
+    .display-6 {
+        font-size: 1.4rem;
+    }
+    
+    .dhl-data-table thead {
+        display: none;
+    }
+    
+    .dhl-data-table tbody tr {
+        display: block;
+        margin-bottom: 15px;
+        border: 1px solid var(--dhl-border);
+    }
+    
+    .dhl-data-table tbody td {
+        display: block;
+        text-align: right;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--dhl-border);
+    }
+    
+    .dhl-data-table tbody td:before {
+        content: attr(data-label);
+        float: left;
+        font-weight: 600;
+        color: var(--dhl-gray);
+        text-transform: uppercase;
+        font-size: 0.8rem;
+    }
+    
+    .dhl-notification {
+        left: 20px;
+        right: 20px;
+        min-width: auto;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- DHL Analytics Header -->
+<div class="analytics-header">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h2 class="mb-2">
+                    <i class="fas fa-chart-line"></i> DHL Analytics Dashboard
+                </h2>
+                <p class="mb-0">
+                    <i class="fas fa-database"></i> Real-time data from your DHL shipping operations
+                    <span class="badge ms-2" id="lastUpdated"></span>
+                </p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <div class="period-card">
+                    <div class="card-body py-2">
+                        <div class="row align-items-center">
+                            <div class="col">
+                                <label class="form-label mb-0">DHL Period</label>
+                            </div>
+                            <div class="col">
+                                <select class="form-select form-select-sm" id="periodSelector" onchange="changePeriod(this.value)">
+                                    <option value="today">Today</option>
+                                    <option value="week" selected>This Week</option>
+                                    <option value="month">This Month</option>
+                                    <option value="quarter">This Quarter</option>
+                                    <option value="year">This Year</option>
+                                    <option value="all">All Time</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid py-4">
+    <!-- DHL Key Performance Indicators -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card analytics-card bg-primary text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="kpi-label">DHL Total Packages</div>
+                            <div class="kpi-value" id="totalPackages">{{ total_packages }}</div>
+                            <div class="mt-2">
+                                <span class="badge bg-white" id="totalPackagesTrend">
+                                    <i class="fas fa-arrow-up" style="color: var(--dhl-yellow);"></i> {{ total_packages_trend }}%
+                                </span>
+                                <span class="text-white-50 ms-2">vs last period</span>
+                            </div>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card analytics-card bg-success text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="kpi-label">DHL On-Time Delivery</div>
+                            <div class="kpi-value" id="onTimeRate">{{ on_time_rate }}%</div>
+                            <div class="mt-2">
+                                <span class="badge bg-white" id="onTimeTrend">
+                                    <i class="fas fa-arrow-up" style="color: var(--dhl-yellow);"></i> {{ on_time_trend }}%
+                                </span>
+                                <span class="text-white-50 ms-2">vs target</span>
+                            </div>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card analytics-card bg-info text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="kpi-label">DHL Avg Delivery Time</div>
+                            <div class="kpi-value" id="avgDeliveryTime">{{ avg_delivery_time }} days</div>
+                            <div class="mt-2">
+                                <span class="badge bg-white" id="avgTimeTrend">
+                                    <i class="fas fa-arrow-down" style="color: var(--dhl-yellow);"></i> {{ avg_time_trend }}%
+                                </span>
+                                <span class="text-white-50 ms-2">improvement</span>
+                            </div>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card analytics-card bg-warning text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="kpi-label">DHL Active Shipments</div>
+                            <div class="kpi-value" id="activeShipments">{{ active_shipments }}</div>
+                            <div class="mt-2">
+                                <span class="badge bg-white" id="activeTrend">
+                                    <i class="fas fa-minus" style="color: var(--dhl-yellow);"></i> {{ active_trend }}%
+                                </span>
+                                <span class="text-white-50 ms-2">of total</span>
+                            </div>
+                        </div>
+                        <div class="stat-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DHL Charts Row 1 - Main Overview -->
+    <div class="row mb-4">
+        <div class="col-xl-8 col-lg-7">
+            <div class="chart-card h-100">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h6 class="m-0 font-weight-bold">
+                            <i class="fas fa-chart-line"></i> DHL Daily Shipments Trend
+                        </h6>
+                        <div>
+                            <button class="btn btn-sm btn-outline-primary" onclick="exportChart('daily')">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container">
+                        <canvas id="dailyShipmentsChart"></canvas>
+                    </div>
+                    <div class="mt-3 text-center small">
+                        <span class="me-3"><i class="fas fa-circle" style="color: #D40511;"></i> DHL Shipments</span>
+                        <span class="me-3"><i class="fas fa-circle" style="color: #2E7D32;"></i> DHL Deliveries</span>
+                        <span><i class="fas fa-circle" style="color: #ED6C02;"></i> DHL Holds</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 col-lg-5">
+            <div class="chart-card h-100">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold">
+                        <i class="fas fa-chart-pie"></i> DHL Package Status Distribution
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container" style="height: 250px;">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                    <div class="mt-3" id="statusLegend">
+                        {% for status, count in packages_by_status %}
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div>
+                                <span class="badge" style="background-color: {{ status_colors[loop.index0] }}; width: 12px; height: 12px;"></span>
+                                <span class="small">DHL {{ status|title }}</span>
+                            </div>
+                            <div>
+                                <strong style="color: #D40511;">{{ count }}</strong>
+                                <span class="text-muted ms-2">({{ "%.1f"|format(count / total_packages * 100) }}%)</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DHL Charts Row 2 - Shipping Methods & Package Types -->
+    <div class="row mb-4">
+        <div class="col-xl-6 col-lg-6">
+            <div class="chart-card h-100">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold">
+                        <i class="fas fa-truck"></i> DHL Shipments by Method
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="methodChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-6 col-lg-6">
+            <div class="chart-card h-100">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold">
+                        <i class="fas fa-box"></i> DHL Package Types Distribution
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="typeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DHL Charts Row 3 - Hold Analysis & Performance -->
+    <div class="row mb-4">
+        <div class="col-xl-6 col-lg-6">
+            <div class="chart-card h-100">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold">
+                        <i class="fas fa-pause-circle"></i> DHL Hold Reasons Analysis
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="holdReasonsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-6 col-lg-6">
+            <div class="chart-card h-100">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold">
+                        <i class="fas fa-tachometer-alt"></i> DHL Performance Metrics
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center mb-4">
+                        <div class="col-4">
+                            <div class="display-6" style="color: #2E7D32;" id="onTimeCount">{{ on_time_count }}</div>
+                            <small class="text-muted">DHL On Time</small>
+                        </div>
+                        <div class="col-4">
+                            <div class="display-6" style="color: #ED6C02;" id="delayedCount">{{ delayed_count }}</div>
+                            <small class="text-muted">DHL Delayed</small>
+                        </div>
+                        <div class="col-4">
+                            <div class="display-6" style="color: #0066CC;" id="earlyCount">{{ early_count }}</div>
+                            <small class="text-muted">DHL Early</small>
+                        </div>
+                    </div>
+                    <div class="progress mb-3">
+                        <div class="progress-bar bg-success" style="width: {{ on_time_rate }}%">{{ on_time_rate }}%</div>
+                        <div class="progress-bar bg-warning" style="width: {{ delay_rate }}%">{{ delay_rate }}%</div>
+                        <div class="progress-bar bg-info" style="width: {{ early_rate }}%">{{ early_rate }}%</div>
+                    </div>
+                    <div class="chart-container" style="height: 150px;">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DHL Revenue & Value Analysis -->
+    <div class="row mb-4">
+        <div class="col-xl-4 col-lg-4">
+            <div class="chart-card h-100">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold">
+                        <i class="fas fa-dollar-sign"></i> DHL Total Declared Value
+                    </h6>
+                </div>
+                <div class="card-body text-center">
+                    <div class="display-4" style="color: #2E7D32; font-size: 2.5rem;" id="totalValue">${{ "%.2f"|format(total_value) }}</div>
+                    <p class="text-muted">Average per DHL package: <strong style="color: #D40511;">${{ "%.2f"|format(avg_value) }}</strong></p>
+                    <div class="row mt-3">
+                        <div class="col-6">
+                            <small class="text-muted">Highest DHL Value</small>
+                            <div class="h6" style="color: #0066CC;">${{ "%.2f"|format(max_value) }}</div>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted">DHL Insured Packages</small>
+                            <div class="h6" style="color: #ED6C02;">{{ insured_count }} ({{ "%.1f"|format(insured_count / total_packages * 100) }}%)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 col-lg-4">
+            <div class="chart-card h-100">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold">
+                        <i class="fas fa-weight"></i> DHL Weight Distribution
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container" style="height: 200px;">
+                        <canvas id="weightChart"></canvas>
+                    </div>
+                    <div class="row text-center mt-3">
+                        <div class="col-4">
+                            <small class="text-muted">DHL Light</small>
+                            <div class="h6" style="color: #D40511;" id="lightCount">{{ light_count }}</div>
+                        </div>
+                        <div class="col-4">
+                            <small class="text-muted">DHL Medium</small>
+                            <div class="h6" style="color: #2E7D32;" id="mediumCount">{{ medium_count }}</div>
+                        </div>
+                        <div class="col-4">
+                            <small class="text-muted">DHL Heavy</small>
+                            <div class="h6" style="color: #0066CC;" id="heavyCount">{{ heavy_count }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 col-lg-4">
+            <div class="chart-card h-100">
+                <div class="card-header">
+                    <h6 class="m-0 font-weight-bold">
+                        <i class="fas fa-globe"></i> DHL Geographic Distribution
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="chart-container" style="height: 200px;">
+                        <canvas id="geoChart"></canvas>
+                    </div>
+                    <div class="mt-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span>DHL Domestic</span>
+                            <span class="badge" style="background: #D40511; color: white; border-radius: 0; padding: 5px 15px;" id="domesticCount">{{ domestic_count }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span>DHL International</span>
+                            <span class="badge" style="background: #0066CC; color: white; border-radius: 0; padding: 5px 15px;" id="internationalCount">{{ international_count }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DHL Recent Packages Table -->
+    <div class="chart-card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h6 class="m-0 font-weight-bold">
+                <i class="fas fa-history"></i> Recent DHL Packages
+            </h6>
+            <a href="{{ url_for('manage_packages') }}" class="btn btn-sm btn-outline-primary">
+                View All <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table dhl-data-table">
+                    <thead>
+                        <tr>
+                            <th>DHL Tracking Code</th>
+                            <th>Recipient</th>
+                            <th>DHL Status</th>
+                            <th>DHL Method</th>
+                            <th>Created</th>
+                            <th>Est. Delivery</th>
+                            <th>DHL Value</th>
+                            <th>Days in DHL Transit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for package in recent_packages %}
+                        <tr>
+                            <td data-label="DHL Tracking Code">
+                                <code>{{ package.tracking_code }}</code>
+                                <a href="{{ url_for('view_package', package_id=package.id) }}" class="ms-2" style="color: #FFCC00;">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </td>
+                            <td data-label="Recipient">{{ package.recipient_name }}</td>
+                            <td data-label="DHL Status">
+                                {% if package.status == 'in_transit' %}
+                                    <span class="badge bg-success">DHL In Transit</span>
+                                {% elif package.status == 'on_hold' %}
+                                    <span class="badge bg-warning">DHL On Hold</span>
+                                {% elif package.status == 'delivered' %}
+                                    <span class="badge bg-info">DHL Delivered</span>
+                                {% elif package.status == 'pending' %}
+                                    <span class="badge bg-secondary">DHL Pending</span>
+                                {% endif %}
+                            </td>
+                            <td data-label="DHL Method">
+                                <i class="fas fa-{{ 'plane' if package.shipping_method == 'air' else 'truck' if package.shipping_method == 'ground' else 'ship' }}" style="color: #FFCC00;"></i>
+                                DHL {{ package.shipping_method|upper }}
+                            </td>
+                            <td data-label="Created"><span class="local-time" data-iso="{{ package.created_at.strftime('%Y-%m-%dT%H:%M:%SZ') }}" data-format="date">{{ package.created_at.strftime('%Y-%m-%d') }}</span></td>
+                            <td data-label="Est. Delivery">
+                                {% if package.estimated_delivery %}
+                                    <span class="local-time" data-iso="{{ package.estimated_delivery.strftime('%Y-%m-%dT%H:%M:%SZ') }}" data-format="date">{{ package.estimated_delivery.strftime('%Y-%m-%d') }}</span>
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                            </td>
+                            <td data-label="DHL Value">${{ "%.2f"|format(package.declared_value or 0) }}</td>
+                            <td data-label="Days in DHL Transit">
+                                {% if package.status == 'delivered' and package.actual_delivery %}
+                                    {{ ((package.actual_delivery - package.created_at).days) }} days
+                                {% elif package.status != 'delivered' %}
+                                    {{ ((now - package.created_at).days) }} days
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Initialize charts with database data
+document.addEventListener('DOMContentLoaded', function() {
+    updateLastUpdated();
+    initializeAllCharts();
+    setupAutoRefresh();
+});
+
+function updateLastUpdated() {
+    const now = new Date();
+    document.getElementById('lastUpdated').textContent = 
+        `DHL Updated: ${now.toLocaleTimeString()}`;
+}
+
+function initializeAllCharts() {
+    // DHL Daily Shipments Chart
+    const dailyCtx = document.getElementById('dailyShipmentsChart').getContext('2d');
+    new Chart(dailyCtx, {
+        type: 'line',
+        data: {
+            labels: [{% for date, count, deliveries, holds in daily_data %}'{{ date }}',{% endfor %}],
+            datasets: [
+                {
+                    label: 'DHL Shipments',
+                    data: [{% for date, count, deliveries, holds in daily_data %}{{ count }},{% endfor %}],
+                    borderColor: '#D40511',
+                    backgroundColor: 'rgba(212, 5, 17, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                },
+                {
+                    label: 'DHL Deliveries',
+                    data: [{% for date, count, deliveries, holds in daily_data %}{{ deliveries }},{% endfor %}],
+                    borderColor: '#2E7D32',
+                    backgroundColor: 'rgba(46, 125, 50, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                },
+                {
+                    label: 'DHL Holds',
+                    data: [{% for date, count, deliveries, holds in daily_data %}{{ holds }},{% endfor %}],
+                    borderColor: '#ED6C02',
+                    backgroundColor: 'rgba(237, 108, 2, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    },
+                    grid: {
+                        color: 'rgba(0,0,0,0.05)'
+                    }
+                }
+            }
+        }
+    });
+
+    // DHL Status Distribution Chart
+    const statusCtx = document.getElementById('statusChart').getContext('2d');
+    new Chart(statusCtx, {
+        type: 'doughnut',
+        data: {
+            labels: [{% for status, count in packages_by_status %}'DHL {{ status|title }}',{% endfor %}],
+            datasets: [{
+                data: [{% for status, count in packages_by_status %}{{ count }},{% endfor %}],
+                backgroundColor: [
+                    '#D40511', '#2E7D32', '#ED6C02', '#0066CC', '#6f42c1', '#20c997'
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            cutout: '70%'
+        }
+    });
+
+    // DHL Shipping Method Chart
+    const methodCtx = document.getElementById('methodChart').getContext('2d');
+    new Chart(methodCtx, {
+        type: 'bar',
+        data: {
+            labels: [{% for method, count in packages_by_method %}'DHL {{ method|upper }}',{% endfor %}],
+            datasets: [{
+                label: 'DHL Shipments',
+                data: [{% for method, count in packages_by_method %}{{ count }},{% endfor %}],
+                backgroundColor: 'rgba(212, 5, 17, 0.7)',
+                borderColor: '#D40511',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    },
+                    grid: {
+                        color: 'rgba(0,0,0,0.05)'
+                    }
+                }
+            }
+        }
+    });
+
+    // DHL Package Type Chart
+    const typeCtx = document.getElementById('typeChart').getContext('2d');
+    new Chart(typeCtx, {
+        type: 'pie',
+        data: {
+            labels: [{% for type, count in packages_by_type %}'DHL {{ type|title }}',{% endfor %}],
+            datasets: [{
+                data: [{% for type, count in packages_by_type %}{{ count }},{% endfor %}],
+                backgroundColor: [
+                    '#D40511', '#2E7D32', '#ED6C02', '#0066CC', '#6f42c1', '#20c997'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        color: '#2D2D2D',
+                        font: {
+                            family: 'DIN Next',
+                            size: 11
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    // DHL Hold Reasons Chart
+    const holdCtx = document.getElementById('holdReasonsChart').getContext('2d');
+    new Chart(holdCtx, {
+        type: 'bar',
+        data: {
+            labels: [{% for reason, count in hold_reasons %}'DHL {{ reason|title }}',{% endfor %}],
+            datasets: [{
+                label: 'DHL Holds',
+                data: [{% for reason, count in hold_reasons %}{{ count }},{% endfor %}],
+                backgroundColor: 'rgba(237, 108, 2, 0.7)',
+                borderColor: '#ED6C02',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: 'y',
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 1
+                    },
+                    grid: {
+                        color: 'rgba(0,0,0,0.05)'
+                    }
+                }
+            }
+        }
+    });
+
+    // DHL Performance Chart
+    const perfCtx = document.getElementById('performanceChart').getContext('2d');
+    new Chart(perfCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['DHL On Time', 'DHL Delayed', 'DHL Early'],
+            datasets: [{
+                data: [{{ on_time_count }}, {{ delayed_count }}, {{ early_count }}],
+                backgroundColor: ['#2E7D32', '#ED6C02', '#0066CC'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            cutout: '60%'
+        }
+    });
+
+    // DHL Weight Distribution Chart
+    const weightCtx = document.getElementById('weightChart').getContext('2d');
+    new Chart(weightCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['DHL Light (<2kg)', 'DHL Medium (2-10kg)', 'DHL Heavy (>10kg)'],
+            datasets: [{
+                data: [{{ light_count }}, {{ medium_count }}, {{ heavy_count }}],
+                backgroundColor: ['#D40511', '#2E7D32', '#0066CC']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        color: '#2D2D2D',
+                        font: {
+                            family: 'DIN Next',
+                            size: 11
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    // DHL Geographic Distribution Chart
+    const geoCtx = document.getElementById('geoChart').getContext('2d');
+    new Chart(geoCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['DHL Domestic', 'DHL International'],
+            datasets: [{
+                data: [{{ domestic_count }}, {{ international_count }}],
+                backgroundColor: ['#D40511', '#0066CC']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        color: '#2D2D2D',
+                        font: {
+                            family: 'DIN Next',
+                            size: 11
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+function changePeriod(period) {
+    // Show loading state
+    showNotification(`Loading DHL ${period} data...`, 'info');
+    
+    // Fetch new data from server
+    fetch(`/admin/analytics/data?period=${period}`)
+        .then(response => response.json())
+        .then(data => {
+            // Update all charts with new data
+            updateChartsWithData(data);
+            showNotification('DHL data updated successfully', 'success');
+        })
+        .catch(error => {
+            showNotification('Error loading DHL data', 'error');
+        });
+}
+
+function exportChart(chartType) {
+    const canvas = document.getElementById(chartType + 'Chart');
+    const link = document.createElement('a');
+    link.download = `dhl-analytics-${chartType}-${Date.now()}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showNotification('DHL chart exported successfully', 'success');
+}
+
+function setupAutoRefresh() {
+    // Auto refresh every 5 minutes
+    setInterval(() => {
+        changePeriod(document.getElementById('periodSelector').value);
+    }, 300000);
+}
+
+function showNotification(message, type) {
+    const notification = document.createElement('div');
+    notification.className = `dhl-notification ${type}`;
+    notification.innerHTML = `
+        <div class="d-flex align-items-center">
+            <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} me-3"></i>
+            <span>${message}</span>
+        </div>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'fadeOutRight 0.3s ease forwards';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+</script>
+{% endblock %}

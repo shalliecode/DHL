@@ -1,0 +1,1411 @@
+{% extends "base.html" %}
+
+{% block title %}Manage DHL Packages - DHL ShipTrack Pro{% endblock %}
+
+{% block extra_css %}
+<style>
+/* ===== DHL Manage Packages Styles ===== */
+:root {
+    --dhl-red: #D40511;
+    --dhl-dark-red: #AA0000;
+    --dhl-yellow: #FFCC00;
+    --dhl-dark-yellow: #E6B800;
+    --dhl-gray: #2D2D2D;
+    --dhl-light-gray: #F5F5F5;
+    --dhl-border: #E5E5E5;
+}
+
+/* Header Section */
+.page-header {
+    background: linear-gradient(135deg, var(--dhl-red) 0%, var(--dhl-dark-red) 100%);
+    color: white;
+    padding: 30px 0;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23FFCC00" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+    background-size: cover;
+    opacity: 0.15;
+    animation: dhlWave 20s linear infinite;
+}
+
+@keyframes dhlWave {
+    0% { transform: translateX(0) translateY(0); }
+    50% { transform: translateX(-25%) translateY(10px); }
+    100% { transform: translateX(0) translateY(0); }
+}
+
+.page-header h2 {
+    position: relative;
+    z-index: 2;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+}
+
+.page-header h2 i {
+    color: var(--dhl-yellow);
+    margin-right: 10px;
+}
+
+.page-header p {
+    position: relative;
+    z-index: 2;
+    opacity: 0.9;
+}
+
+/* DHL Action Buttons */
+.btn-dhl-primary {
+    background: var(--dhl-red);
+    color: white;
+    border: none;
+    border-radius: 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 10px 25px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-dhl-primary:hover {
+    background: var(--dhl-dark-red);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(212, 5, 17, 0.3);
+}
+
+.btn-dhl-success {
+    background: #2E7D32;
+    color: white;
+    border: none;
+    border-radius: 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 10px 25px;
+    transition: all 0.3s ease;
+}
+
+.btn-dhl-success:hover {
+    background: #1B5E20;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(46, 125, 50, 0.3);
+}
+
+/* DHL Filter Card */
+.filter-card {
+    border: none;
+    border-radius: 0;
+    border-left: 4px solid var(--dhl-yellow);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+}
+
+.filter-card .card-body {
+    padding: 20px;
+}
+
+/* DHL Status Buttons */
+.btn-status {
+    border-radius: 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.3px;
+    padding: 8px 16px;
+    margin: 0 2px;
+    transition: all 0.3s ease;
+}
+
+.btn-status i {
+    margin-right: 5px;
+}
+
+.btn-status .badge {
+    background: rgba(255, 255, 255, 0.2) !important;
+    color: white;
+    margin-left: 8px;
+    border-radius: 0;
+}
+
+.btn-status.btn-primary {
+    background: var(--dhl-red);
+    border: none;
+}
+
+.btn-status.btn-primary:hover {
+    background: var(--dhl-dark-red);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 5, 17, 0.3);
+}
+
+.btn-status.btn-outline-secondary {
+    border: 2px solid var(--dhl-border);
+    color: var(--dhl-gray);
+    background: transparent;
+}
+
+.btn-status.btn-outline-secondary:hover {
+    border-color: var(--dhl-red);
+    color: var(--dhl-red);
+    background: transparent;
+    transform: translateY(-2px);
+}
+
+.btn-status.btn-outline-secondary .badge {
+    background: var(--dhl-light-gray) !important;
+    color: var(--dhl-gray);
+}
+
+/* DHL Search Input */
+.dhl-search {
+    border-radius: 0;
+    border: 2px solid var(--dhl-border);
+    padding: 10px 15px;
+    font-weight: 500;
+}
+
+.dhl-search:focus {
+    border-color: var(--dhl-red);
+    box-shadow: none;
+}
+
+.dhl-search-btn {
+    background: var(--dhl-red);
+    color: white;
+    border: none;
+    border-radius: 0;
+    padding: 10px 20px;
+    transition: all 0.3s ease;
+}
+
+.dhl-search-btn:hover {
+    background: var(--dhl-dark-red);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 5, 17, 0.3);
+}
+
+/* DHL Table Card */
+.dhl-table-card {
+    border: none;
+    border-radius: 0;
+    border-top: 4px solid var(--dhl-yellow);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.dhl-table-card .card-body {
+    padding: 0;
+}
+
+/* DHL Table */
+.dhl-table {
+    margin-bottom: 0;
+}
+
+.dhl-table thead th {
+    background: var(--dhl-light-gray);
+    color: var(--dhl-gray);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    border-bottom: 3px solid var(--dhl-yellow);
+    padding: 15px;
+}
+
+.dhl-table tbody tr {
+    transition: all 0.3s ease;
+    border-bottom: 1px solid var(--dhl-border);
+}
+
+.dhl-table tbody tr:hover {
+    background: #FFF9E6;
+    transform: scale(1.001);
+    box-shadow: 0 2px 10px rgba(212, 5, 17, 0.05);
+}
+
+.dhl-table tbody td {
+    padding: 15px;
+    vertical-align: middle;
+}
+
+/* Tracking Code */
+.tracking-code {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: var(--dhl-red);
+    background: #FFF5F5;
+    padding: 5px 8px;
+    border: 1px solid #FFE5E5;
+    font-size: 0.9rem;
+}
+
+.btn-copy {
+    color: var(--dhl-yellow);
+    transition: all 0.3s ease;
+}
+
+.btn-copy:hover {
+    color: var(--dhl-red);
+    transform: scale(1.1);
+}
+
+/* DHL Badges */
+.dhl-badge {
+    padding: 8px 15px;
+    border-radius: 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.dhl-badge i {
+    font-size: 1rem;
+}
+
+.dhl-badge.bg-success {
+    background: linear-gradient(135deg, #2E7D32, #4CAF50) !important;
+    border: none;
+}
+
+.dhl-badge.bg-warning {
+    background: linear-gradient(135deg, #ED6C02, #FF9800) !important;
+    border: none;
+    color: white;
+}
+
+.dhl-badge.bg-info {
+    background: linear-gradient(135deg, #0066CC, #2196F3) !important;
+    border: none;
+}
+
+.dhl-badge.bg-secondary {
+    background: linear-gradient(135deg, #6C757D, #868E96) !important;
+    border: none;
+}
+
+.dhl-badge.bg-danger {
+    background: linear-gradient(135deg, var(--dhl-red), #FF5252) !important;
+    border: none;
+}
+
+.dhl-badge.bg-primary {
+    background: linear-gradient(135deg, var(--dhl-red), var(--dhl-dark-red)) !important;
+    border: none;
+}
+
+/* Shipping Method Icons */
+.shipping-method {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.shipping-method i {
+    color: var(--dhl-yellow);
+    font-size: 1.2rem;
+}
+
+.shipping-method .method-text {
+    font-weight: 600;
+    color: var(--dhl-gray);
+}
+
+.shipping-method .type-text {
+    font-size: 0.75rem;
+    color: #999;
+    display: block;
+}
+
+/* Overdue Badge */
+.overdue-badge {
+    background: var(--dhl-red);
+    color: white;
+    padding: 3px 8px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-left: 5px;
+    border-radius: 0;
+}
+
+/* DHL Action Buttons Group */
+.dhl-action-group {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+}
+
+.dhl-action-btn {
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.dhl-action-btn.btn-primary {
+    background: var(--dhl-red);
+    color: white;
+}
+
+.dhl-action-btn.btn-primary:hover {
+    background: var(--dhl-dark-red);
+    transform: translateY(-2px);
+    box-shadow: 0 3px 10px rgba(212, 5, 17, 0.3);
+}
+
+.dhl-action-btn.btn-success {
+    background: #2E7D32;
+    color: white;
+}
+
+.dhl-action-btn.btn-success:hover {
+    background: #1B5E20;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 10px rgba(46, 125, 50, 0.3);
+}
+
+.dhl-action-btn.btn-warning {
+    background: #ED6C02;
+    color: white;
+}
+
+.dhl-action-btn.btn-warning:hover {
+    background: #C45C00;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 10px rgba(237, 108, 2, 0.3);
+}
+
+.dhl-action-btn.btn-info {
+    background: #0066CC;
+    color: white;
+}
+
+.dhl-action-btn.btn-info:hover {
+    background: #0052A3;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 10px rgba(0, 102, 204, 0.3);
+}
+
+.dhl-action-btn.btn-secondary {
+    background: #6C757D;
+    color: white;
+}
+
+.dhl-action-btn.btn-secondary:hover {
+    background: #5A6268;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 10px rgba(108, 117, 125, 0.3);
+}
+
+.dhl-action-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Empty State */
+.dhl-empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.dhl-empty-state i {
+    font-size: 4rem;
+    color: var(--dhl-yellow);
+    margin-bottom: 20px;
+}
+
+.dhl-empty-state h4 {
+    color: var(--dhl-gray);
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.dhl-empty-state p {
+    color: #999;
+    margin-bottom: 25px;
+}
+
+/* DHL Modals */
+.dhl-modal .modal-content {
+    border-radius: 0;
+    border: none;
+    border-top: 4px solid var(--dhl-yellow);
+}
+
+.dhl-modal .modal-header {
+    background: var(--dhl-light-gray);
+    border-bottom: 1px solid var(--dhl-border);
+    padding: 20px;
+}
+
+.dhl-modal .modal-header .modal-title {
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--dhl-gray);
+}
+
+.dhl-modal .modal-header .modal-title i {
+    color: var(--dhl-red);
+    margin-right: 10px;
+}
+
+.dhl-modal .modal-header.bg-warning {
+    background: linear-gradient(135deg, #ED6C02, #FF9800) !important;
+}
+
+.dhl-modal .modal-header.bg-warning .modal-title {
+    color: white;
+}
+
+.dhl-modal .modal-header.bg-warning .modal-title i {
+    color: white;
+}
+
+.dhl-modal .modal-header.bg-success {
+    background: linear-gradient(135deg, #2E7D32, #4CAF50) !important;
+}
+
+.dhl-modal .modal-header.bg-success .modal-title {
+    color: white;
+}
+
+.dhl-modal .modal-header.bg-success .modal-title i {
+    color: white;
+}
+
+.dhl-modal .modal-body {
+    padding: 25px;
+}
+
+.dhl-modal .modal-footer {
+    border-top: 1px solid var(--dhl-border);
+    padding: 20px;
+}
+
+/* DHL Form Elements */
+.dhl-form-label {
+    font-weight: 600;
+    color: var(--dhl-gray);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.3px;
+    margin-bottom: 8px;
+}
+
+.dhl-form-control {
+    border-radius: 0;
+    border: 2px solid var(--dhl-border);
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+}
+
+.dhl-form-control:focus {
+    border-color: var(--dhl-red);
+    box-shadow: none;
+}
+
+.dhl-form-select {
+    border-radius: 0;
+    border: 2px solid var(--dhl-border);
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+}
+
+.dhl-form-select:focus {
+    border-color: var(--dhl-red);
+    box-shadow: none;
+}
+
+.dhl-form-check {
+    margin-top: 10px;
+}
+
+.dhl-form-check .form-check-input {
+    border-radius: 0;
+    border: 2px solid var(--dhl-border);
+}
+
+.dhl-form-check .form-check-input:checked {
+    background-color: var(--dhl-red);
+    border-color: var(--dhl-red);
+}
+
+.dhl-form-check .form-check-label {
+    color: var(--dhl-gray);
+    font-weight: 500;
+}
+
+/* DHL Map Container */
+.dhl-map {
+    border: 3px solid var(--dhl-yellow);
+    border-radius: 0;
+}
+
+/* DHL Notifications */
+.dhl-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    background: white;
+    border-left: 4px solid var(--dhl-red);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    z-index: 9999;
+    animation: dhlSlideInRight 0.3s ease;
+    min-width: 300px;
+}
+
+.dhl-notification.success {
+    border-left-color: #2E7D32;
+}
+
+.dhl-notification.error {
+    border-left-color: var(--dhl-red);
+}
+
+.dhl-notification.warning {
+    border-left-color: #ED6C02;
+}
+
+.dhl-notification.info {
+    border-left-color: #0066CC;
+}
+
+@keyframes dhlSlideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* DHL Tooltips */
+.tooltip-inner {
+    background: var(--dhl-gray);
+    border-radius: 0;
+    padding: 8px 15px;
+    font-weight: 500;
+}
+
+.tooltip.bs-tooltip-top .tooltip-arrow::before {
+    border-top-color: var(--dhl-gray);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .btn-status {
+        margin-bottom: 5px;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        padding: 20px 0;
+    }
+    
+    .page-header h2 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+    }
+    
+    .page-header .text-end {
+        text-align: left !important;
+        margin-top: 15px;
+    }
+    
+    .btn-status {
+        width: 100%;
+        margin: 2px 0;
+    }
+    
+    .dhl-table thead {
+        display: none;
+    }
+    
+    .dhl-table tbody tr {
+        display: block;
+        margin-bottom: 20px;
+        border: 1px solid var(--dhl-border);
+    }
+    
+    .dhl-table tbody td {
+        display: block;
+        text-align: right;
+        padding: 10px 15px;
+        border-bottom: 1px solid var(--dhl-border);
+    }
+    
+    .dhl-table tbody td:before {
+        content: attr(data-label);
+        float: left;
+        font-weight: 600;
+        color: var(--dhl-gray);
+        text-transform: uppercase;
+        font-size: 0.8rem;
+    }
+    
+    .dhl-action-group {
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 576px) {
+    .dhl-notification {
+        left: 20px;
+        right: 20px;
+        min-width: auto;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- DHL Page Header -->
+<div class="page-header">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h2>
+                    <i class="fas fa-boxes"></i> Manage DHL Packages
+                </h2>
+                <p class="mb-0">View and manage all DHL shipping packages</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <a href="{{ url_for('create_package') }}" class="btn btn-dhl-primary me-2">
+                    <i class="fas fa-plus"></i> Create New DHL Package
+                </a>
+                <button class="btn btn-dhl-success" onclick="bulkImport()">
+                    <i class="fas fa-upload"></i> Bulk Import
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid py-4">
+    <!-- DHL Filter Card -->
+    <div class="filter-card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{{ url_for('manage_packages') }}?status=all" 
+                           class="btn btn-status {{ 'btn-primary' if current_status == 'all' else 'btn-outline-secondary' }}">
+                            <i class="fas fa-boxes"></i> All 
+                            <span class="badge">{{ status_counts.all }}</span>
+                        </a>
+                        <a href="{{ url_for('manage_packages') }}?status=pending" 
+                           class="btn btn-status {{ 'btn-primary' if current_status == 'pending' else 'btn-outline-secondary' }}">
+                            <i class="fas fa-clock"></i> Pending 
+                            <span class="badge">{{ status_counts.pending }}</span>
+                        </a>
+                        <a href="{{ url_for('manage_packages') }}?status=in_transit" 
+                           class="btn btn-status {{ 'btn-primary' if current_status == 'in_transit' else 'btn-outline-secondary' }}">
+                            <i class="fas fa-truck"></i> In Transit 
+                            <span class="badge">{{ status_counts.in_transit }}</span>
+                        </a>
+                        <a href="{{ url_for('manage_packages') }}?status=on_hold" 
+                           class="btn btn-status {{ 'btn-primary' if current_status == 'on_hold' else 'btn-outline-secondary' }}">
+                            <i class="fas fa-pause-circle"></i> On Hold 
+                            <span class="badge">{{ status_counts.on_hold }}</span>
+                        </a>
+                        <a href="{{ url_for('manage_packages') }}?status=delivered" 
+                           class="btn btn-status {{ 'btn-primary' if current_status == 'delivered' else 'btn-outline-secondary' }}">
+                            <i class="fas fa-check-circle"></i> Delivered 
+                            <span class="badge">{{ status_counts.delivered }}</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <form method="GET" action="{{ url_for('manage_packages') }}" class="d-flex">
+                        <input type="hidden" name="status" value="{{ current_status }}">
+                        <input type="text" class="form-control dhl-search me-2" name="search" 
+                               placeholder="Search DHL tracking #, name..." value="{{ search }}">
+                        <button type="submit" class="btn dhl-search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DHL Packages Table Card -->
+    <div class="card dhl-table-card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table dhl-table" id="packagesTable">
+                    <thead>
+                        <tr>
+                            <th>DHL Tracking Code</th>
+                            <th>Recipient</th>
+                            <th>Status</th>
+                            <th>DHL Service</th>
+                            <th>Created</th>
+                            <th>Est. Delivery</th>
+                            <th>Last Update</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for package in packages %}
+                        <tr>
+                            <td data-label="DHL Tracking Code">
+                                <span class="tracking-code">{{ package.tracking_code }}</span>
+                                <button class="btn btn-sm btn-copy" onclick="copyToClipboard('{{ package.tracking_code }}')" title="Copy DHL tracking code">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </td>
+                            <td data-label="Recipient">
+                                <strong>{{ package.recipient_name }}</strong><br>
+                                <small class="text-muted">{{ package.recipient_email }}</small>
+                            </td>
+                            <td data-label="Status">
+                                {% if package.status == 'in_transit' %}
+                                    <span class="dhl-badge bg-success"><i class="fas fa-truck"></i> DHL In Transit</span>
+                                {% elif package.status == 'on_hold' %}
+                                    <span class="dhl-badge bg-warning"><i class="fas fa-pause-circle"></i> DHL On Hold</span>
+                                {% elif package.status == 'delivered' %}
+                                    <span class="dhl-badge bg-info"><i class="fas fa-check-circle"></i> DHL Delivered</span>
+                                {% elif package.status == 'pending' %}
+                                    <span class="dhl-badge bg-secondary"><i class="fas fa-clock"></i> DHL Pending</span>
+                                {% elif package.status == 'cancelled' %}
+                                    <span class="dhl-badge bg-danger"><i class="fas fa-times-circle"></i> DHL Cancelled</span>
+                                {% endif %}
+                            </td>
+                            <td data-label="DHL Service">
+                                <div class="shipping-method">
+                                    <i class="fas fa-{{ 'plane' if package.shipping_method == 'air' else 'truck' if package.shipping_method == 'ground' else 'ship' }}"></i>
+                                    <div>
+                                        <span class="method-text">DHL {{ package.shipping_method|upper }}</span>
+                                        <span class="type-text">{{ package.shipping_type|title }}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td data-label="Created">
+                                <span class="local-time" data-iso="{{ package.created_at.strftime('%Y-%m-%dT%H:%M:%SZ') }}" data-format="date">{{ package.created_at|format_dt('%Y-%m-%d') }}</span>
+                            </td>
+                            <td data-label="Est. Delivery">
+                                {% if package.estimated_delivery %}
+                                    <span class="local-time" data-iso="{{ package.estimated_delivery.strftime('%Y-%m-%dT%H:%M:%SZ') }}" data-format="date">{{ package.estimated_delivery|format_dt('%Y-%m-%d') }}</span>
+                                    {% if parse_dt(package.estimated_delivery) and parse_dt(package.estimated_delivery).date() < now.date() and package.status != 'delivered' %}
+                                        <span class="overdue-badge">Overdue</span>
+                                    {% endif %}
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                            </td>
+                            <td data-label="Last Update">
+                                {% if package.updated_at %}
+                                    <span class="local-time" data-iso="{{ package.updated_at.strftime('%Y-%m-%dT%H:%M:%SZ') }}" data-format="time">{{ package.updated_at|format_dt('%H:%M %p') }}</span>
+                                {% else %}
+                                    Never
+                                {% endif %}
+                            </td>
+                            <td data-label="Actions">
+                                <div class="dhl-action-group">
+                                    <a href="{{ url_for('view_package', package_id=package.id) }}" 
+                                       class="dhl-action-btn btn-primary" title="View DHL Details">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <button class="dhl-action-btn btn-success" 
+                                            onclick="updateLocation({{ package.id }}, '{{ package.tracking_code }}')"
+                                            title="Update DHL Location"
+                                            {% if package.status == 'delivered' or package.status == 'cancelled' %}disabled{% endif %}>
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </button>
+                                    {% if package.status == 'in_transit' %}
+                                    <button class="dhl-action-btn btn-warning" 
+                                            onclick="placeOnHold({{ package.id }})"
+                                            title="Place DHL Package on Hold">
+                                        <i class="fas fa-pause"></i>
+                                    </button>
+                                    {% elif package.status == 'on_hold' %}
+                                    <button class="dhl-action-btn btn-info" 
+                                            onclick="releaseHold({{ package.id }})"
+                                            title="Release DHL Package from Hold">
+                                        <i class="fas fa-play"></i>
+                                    </button>
+                                    {% endif %}
+                                    {% if package.status != 'delivered' and package.status != 'cancelled' %}
+                                    <button class="dhl-action-btn btn-success" 
+                                            onclick="markDelivered({{ package.id }})"
+                                            title="Mark DHL Package as Delivered">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                    {% endif %}
+                                    <a href="{{ url_for('generate_label', package_id=package.id) }}" 
+                                       class="dhl-action-btn btn-secondary" title="Generate DHL Label">
+                                        <i class="fas fa-tag"></i>
+                                    </a>
+                                    <a href="{{ url_for('generate_receipt', package_id=package.id) }}" 
+                                       class="dhl-action-btn btn-info" title="Generate DHL Receipt">
+                                        <i class="fas fa-receipt"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="8" class="text-center py-5">
+                                <div class="dhl-empty-state">
+                                    <i class="fas fa-box-open"></i>
+                                    <h4>No DHL Packages Found</h4>
+                                    <p class="text-muted">Start by creating your first DHL shipping package</p>
+                                    <a href="{{ url_for('create_package') }}" class="btn btn-dhl-primary">
+                                        <i class="fas fa-plus"></i> Create Your First DHL Package
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DHL Location Update Modal -->
+<div class="modal fade dhl-modal" id="locationModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-map-marker-alt"></i> Update DHL Package Location
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="updateMap" class="dhl-map mb-3" style="height: 250px;"></div>
+                <div class="form-text mb-2" id="selectedCoords">No coordinates selected (optional)</div>
+                
+                <form id="locationForm">
+                    <input type="hidden" id="packageId">
+                    <input type="hidden" id="trackingCode">
+                    
+                    <div class="mb-3">
+                        <label for="locationName" class="form-label dhl-form-label">DHL Location Name</label>
+                        <input type="text" class="form-control dhl-form-control" id="locationName" 
+                               placeholder="e.g., DHL New York Sorting Center" required>
+                        <div class="form-text">Provide a location name and choose a status. Click map to set coordinates (optional).</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="locationStatus" class="form-label dhl-form-label">DHL Status</label>
+                        <select class="form-select dhl-form-select" id="locationStatus">
+                            <option value="in_transit">DHL In Transit</option>
+                            <option value="in_transit">DHL Arrived at Facility</option>
+                            <option value="departed">DHL Departed Facility</option>
+                            <option value="out_for_delivery">DHL Out for Delivery</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="locationDescription" class="form-label dhl-form-label">Description (Optional)</label>
+                        <textarea class="form-control dhl-form-control" id="locationDescription" rows="2"></textarea>
+                    </div>
+                    
+                    <div class="mb-3 form-check dhl-form-check">
+                        <input type="checkbox" class="form-check-input" id="notifyRecipient">
+                        <label class="form-check-label" for="notifyRecipient">
+                            Notify recipient via DHL
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-dhl-primary" onclick="saveLocation()">
+                    <i class="fas fa-save"></i> Update DHL Location
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DHL Hold Modal -->
+<div class="modal fade dhl-modal" id="holdModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-warning">
+                <h5 class="modal-title text-white">
+                    <i class="fas fa-pause-circle"></i> Place DHL Package on Hold
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="holdForm">
+                    <input type="hidden" id="holdPackageId">
+                    
+                    <div class="mb-3">
+                        <label for="holdReason" class="form-label dhl-form-label">Reason for DHL Hold</label>
+                        <select class="form-select dhl-form-select" id="holdReason" required>
+                            <option value="">Select a reason</option>
+                            <option value="Customs Inspection">DHL Customs Inspection</option>
+                            <option value="Weather Delay">Weather Delay</option>
+                            <option value="Address Issue">Address Issue</option>
+                            <option value="Recipient Not Available">Recipient Not Available</option>
+                            <option value="Payment Pending">Payment Pending</option>
+                            <option value="Documentation Required">DHL Documentation Required</option>
+                            <option value="Operational Delay">DHL Operational Delay</option>
+                            <option value="Security Check">DHL Security Check</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3" id="customReasonDiv" style="display: none;">
+                        <label for="customReason" class="form-label dhl-form-label">Custom Reason</label>
+                        <input type="text" class="form-control dhl-form-control" id="customReason" 
+                               placeholder="Enter custom reason">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="holdDescription" class="form-label dhl-form-label">Additional Details</label>
+                        <textarea class="form-control dhl-form-control" id="holdDescription" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="mb-3 form-check dhl-form-check">
+                        <input type="checkbox" class="form-check-input" id="notifyHold" checked>
+                        <label class="form-check-label" for="notifyHold">
+                            Notify recipient about DHL hold
+                        </label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-warning" onclick="confirmHold()">
+                    <i class="fas fa-pause"></i> Place on DHL Hold
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DHL Delivery Modal -->
+<div class="modal fade dhl-modal" id="deliveryModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">
+                    <i class="fas fa-check-circle"></i> Confirm DHL Delivery
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="deliveryForm">
+                    <input type="hidden" id="deliveryPackageId">
+                    
+                    <div class="mb-3">
+                        <label for="receivedBy" class="form-label dhl-form-label">Received By</label>
+                        <input type="text" class="form-control dhl-form-control" id="receivedBy" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="relationship" class="form-label dhl-form-label">Relationship</label>
+                        <select class="form-select dhl-form-select" id="relationship">
+                            <option value="Recipient">Recipient</option>
+                            <option value="Family Member">Family Member</option>
+                            <option value="Neighbor">Neighbor</option>
+                            <option value="Receptionist">Receptionist</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="deliveryNotes" class="form-label dhl-form-label">DHL Delivery Notes</label>
+                        <textarea class="form-control dhl-form-control" id="deliveryNotes" rows="2"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label dhl-form-label">Delivery Location</label>
+                        <div id="deliveryMap" class="dhl-map" style="height: 200px;"></div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-success" onclick="confirmDelivery()">
+                    <i class="fas fa-check"></i> Confirm DHL Delivery
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let map;
+let marker;
+let currentPackageId;
+let currentTrackingCode;
+
+function updateLocation(packageId, trackingCode) {
+    currentPackageId = packageId;
+    currentTrackingCode = trackingCode;
+    document.getElementById('packageId').value = packageId;
+    document.getElementById('trackingCode').value = trackingCode;
+    
+    // Initialize map if not already done (Google Maps)
+    setTimeout(() => {
+        if (!map) {
+            const center = [-98.5795, 39.8283];
+            map = initializeMap('updateMap', center, 3);
+            // expose modal map for updates
+            window.locationModalMap = map;
+            let localMarker = null;
+
+            if (map && map.addListener) {
+                map.addListener('click', function(e) {
+                    const lat = e.latLng.lat();
+                    const lng = e.latLng.lng();
+                    if (localMarker) {
+                        localMarker.setPosition({ lat: lat, lng: lng });
+                    } else {
+                        localMarker = addMarker(map, [lng, lat], '#D40511');
+                        window.locationModalMarker = localMarker;
+                    }
+                    // Show selected coordinates in the modal (optional)
+                    const coordsEl = document.getElementById('selectedCoords');
+                    if (coordsEl) coordsEl.innerHTML = `<strong>DHL Coordinates:</strong> ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+                });
+            }
+        }
+    }, 500);
+    
+    var modal = new bootstrap.Modal(document.getElementById('locationModal'));
+    modal.show();
+}
+
+function saveLocation() {
+    const data = {
+        location_name: document.getElementById('locationName').value,
+        status: document.getElementById('locationStatus').value,
+        description: document.getElementById('locationDescription').value,
+        notify_recipient: document.getElementById('notifyRecipient').checked
+    };
+    
+    if (!data.location_name) {
+        showNotification('Please enter a DHL location name', 'warning');
+        return;
+    }
+    // If admin selected coordinates on the modal map, include them (optional)
+    try {
+        if (window.locationModalMarker && typeof window.locationModalMarker.getPosition === 'function') {
+            const pos = window.locationModalMarker.getPosition();
+            if (pos) {
+                data.lat = parseFloat(pos.lat());
+                data.lng = parseFloat(pos.lng());
+            }
+        }
+    } catch (e) {
+        // ignore
+    }
+    
+    fetch('/admin/package/' + currentPackageId + '/update-location', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: JSON.stringify(data)
+    })
+    .then(async (response) => {
+        const contentType = response.headers.get('content-type') || '';
+        if (!response.ok) {
+            if (contentType.includes('application/json')) {
+                const err = await response.json();
+                throw new Error(err.error || JSON.stringify(err));
+            }
+            const text = await response.text();
+            throw new Error(text.split('\n')[0] || 'Server error');
+        }
+
+        if (contentType.includes('application/json')) return response.json();
+        const text = await response.text();
+        try { return JSON.parse(text); } catch (e) { throw new Error(text.split('\n')[0] || 'Invalid server response'); }
+    })
+    .then(data => {
+        if (data && data.success) {
+            // If server returned new coordinates, update marker; otherwise just close modal
+            const newLat = typeof data.lat !== 'undefined' ? parseFloat(data.lat) : null;
+            const newLng = typeof data.lng !== 'undefined' ? parseFloat(data.lng) : null;
+
+            if (window.locationModalMap && newLat !== null && newLng !== null) {
+                if (window.locationModalMarker && window.locationModalMarker.setPosition) {
+                    window.locationModalMarker.setPosition({ lat: newLat, lng: newLng });
+                } else {
+                    window.locationModalMarker = addMarker(window.locationModalMap, [newLng, newLat], '#D40511');
+                }
+                window.locationModalMap.setCenter && window.locationModalMap.setCenter({ lat: newLat, lng: newLng });
+            }
+            var modal = bootstrap.Modal.getInstance(document.getElementById('locationModal'));
+            if (modal) modal.hide();
+            showNotification('DHL location updated successfully', 'success');
+
+            // Emit a client-side location_update so the server can broadcast if configured
+            try {
+                if (typeof window.socket === 'undefined' && typeof io !== 'undefined') {
+                    window.socket = io();
+                }
+                if (window.socket && window.socket.emit) {
+                    window.socket.emit('location_update', {
+                        tracking_code: currentTrackingCode || document.getElementById('trackingCode') && document.getElementById('trackingCode').value || null,
+                        package_id: currentPackageId,
+                        lat: newLat,
+                        lng: newLng,
+                        location_name: data.location_name || document.getElementById('locationName').value,
+                        status: data.status || document.getElementById('locationStatus').value
+                    });
+                }
+            } catch (e) { console.warn('DHL socket emit failed', e); }
+            
+            // Reload after a short delay
+            setTimeout(() => location.reload(), 1500);
+        } else {
+            showNotification('Error: ' + (data && data.error ? data.error : 'Unknown error'), 'error');
+        }
+    })
+    .catch(err => {
+        showNotification('Error updating DHL location: ' + (err.message || err), 'error');
+    });
+}
+
+function placeOnHold(packageId) {
+    currentPackageId = packageId;
+    document.getElementById('holdPackageId').value = packageId;
+    
+    // Show/hide custom reason
+    document.getElementById('holdReason').addEventListener('change', function() {
+        document.getElementById('customReasonDiv').style.display = 
+            this.value === 'Other' ? 'block' : 'none';
+    });
+    
+    var modal = new bootstrap.Modal(document.getElementById('holdModal'));
+    modal.show();
+}
+
+function confirmHold() {
+    const reason = document.getElementById('holdReason').value;
+    const customReason = document.getElementById('customReason').value;
+    const description = document.getElementById('holdDescription').value;
+    
+    if (!reason) {
+        showNotification('Please select a reason for DHL hold', 'warning');
+        return;
+    }
+    
+    const finalReason = reason === 'Other' ? customReason : reason;
+    
+    fetch('/admin/package/' + currentPackageId + '/hold', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            reason: finalReason,
+            description: description,
+            notify: document.getElementById('notifyHold').checked
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            bootstrap.Modal.getInstance(document.getElementById('holdModal')).hide();
+            showNotification('DHL package placed on hold', 'warning');
+            setTimeout(() => location.reload(), 1500);
+        } else {
+            showNotification('Error: ' + (data.error || 'Unknown error'), 'error');
+        }
+    })
+    .catch(error => {
+        showNotification('Error placing DHL package on hold: ' + error, 'error');
+    });
+}
+
+function releaseHold(packageId) {
+    if (!confirm('Are you sure you want to release this DHL package from hold?')) {
+        return;
+    }
+    
+    fetch('/admin/package/' + packageId + '/release-hold', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            showNotification('DHL hold released successfully', 'success');
+            setTimeout(() => location.reload(), 1500);
+        } else {
+            showNotification('Error: ' + (data.error || 'Unknown error'), 'error');
+        }
+    })
+    .catch(error => {
+        showNotification('Error releasing DHL hold: ' + error, 'error');
+    });
+}
+
+function markDelivered(packageId) {
+    currentPackageId = packageId;
+    document.getElementById('deliveryPackageId').value = packageId;
+    
+    // Initialize delivery map (Google Maps)
+    setTimeout(() => {
+        const deliveryEl = document.getElementById('deliveryMap');
+        if (deliveryEl && !deliveryEl._map) {
+            const map = initializeMap('deliveryMap', [-98.5795, 39.8283], 3);
+            if (map && map.addListener) {
+                map.addListener('click', function(e) {
+                    document.getElementById('deliveryLat').value = e.latLng.lat();
+                    document.getElementById('deliveryLng').value = e.latLng.lng();
+                });
+            }
+            deliveryEl._map = map;
+        }
+    }, 500);
+    
+    var modal = new bootstrap.Modal(document.getElementById('deliveryModal'));
+    modal.show();
+}
+
+function confirmDelivery() {
+    const data = {
+        received_by: document.getElementById('receivedBy').value,
+        relationship: document.getElementById('relationship').value,
+        notes: document.getElementById('deliveryNotes').value
+    };
+    
+    if (!data.received_by) {
+        showNotification('Please enter who received the DHL package', 'warning');
+        return;
+    }
+    
+    fetch('/admin/package/' + currentPackageId + '/deliver', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            bootstrap.Modal.getInstance(document.getElementById('deliveryModal')).hide();
+            showNotification('DHL package marked as delivered!', 'success');
+            setTimeout(() => location.reload(), 1500);
+        } else {
+            showNotification('Error: ' + (data.error || 'Unknown error'), 'error');
+        }
+    })
+    .catch(error => {
+        showNotification('Error marking DHL delivery: ' + error, 'error');
+    });
+}
+
+function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(function() {
+        showNotification('DHL tracking code copied to clipboard!', 'success');
+    }).catch(function() {
+        showNotification('Failed to copy DHL tracking code', 'error');
+    });
+}
+
+function bulkImport() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.csv,.xlsx,.xls';
+    input.onchange = function(e) {
+        const file = e.target.files[0];
+        const formData = new FormData();
+        formData.append('file', file);
+        
+        showNotification('Uploading DHL bulk import file...', 'info');
+        
+        fetch('/admin/bulk-import', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showNotification(`Successfully imported ${data.imported} DHL packages`, 'success');
+                if (data.errors.length > 0) {
+                    console.log('DHL import errors:', data.errors);
+                }
+                setTimeout(() => location.reload(), 2000);
+            } else {
+                showNotification('Error: ' + data.error, 'error');
+            }
+        })
+        .catch(error => {
+            showNotification('Error uploading DHL file: ' + error, 'error');
+        });
+    };
+    input.click();
+}
+
+function showNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.className = `dhl-notification ${type}`;
+    notification.innerHTML = `
+        <div class="d-flex align-items-center">
+            <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'} me-3"></i>
+            <span>${message}</span>
+        </div>
+    `;
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.style.animation = 'dhlSlideOutRight 0.3s ease forwards';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
+}
+
+// Show/hide custom reason in hold modal
+document.getElementById('holdReason')?.addEventListener('change', function() {
+    document.getElementById('customReasonDiv').style.display = 
+        this.value === 'Other' ? 'block' : 'none';
+});
+
+// Initialize tooltips
+document.addEventListener('DOMContentLoaded', function() {
+    if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[title]'));
+        tooltipTriggerList.map(function(tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    }
+});
+</script>
+{% endblock %}

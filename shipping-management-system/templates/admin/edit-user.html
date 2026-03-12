@@ -1,0 +1,756 @@
+{% extends "base.html" %}
+
+{% block title %}DHL Express - Edit User{% endblock %}
+
+{% block content %}
+<div class="dhl-edit-user-page">
+    <!-- Page Header -->
+    <div class="dhl-page-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>
+                            <li class="breadcrumb-item"><a href="{{ url_for('manage_users') }}">User Management</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Edit User</li>
+                        </ol>
+                    </nav>
+                    <h1 class="page-title">
+                        <i class="fas fa-user-edit me-3"></i>
+                        Edit User Profile
+                    </h1>
+                    <p class="page-description">
+                        Update user information, permissions, and account settings
+                    </p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container py-4">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <!-- Edit User Card -->
+                <div class="dhl-edit-card">
+                    <div class="card-header">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-user-cog me-2"></i>
+                            <h5 class="mb-0">User Information</h5>
+                        </div>
+                        <span class="badge bg-warning">Editing: {{ user.username }}</span>
+                    </div>
+                    
+                    <div class="card-body">
+                        <form method="POST" class="dhl-form">
+                            <!-- Username (Read Only) -->
+                            <div class="form-section">
+                                <h6 class="section-subtitle">Account Details</h6>
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                <i class="fas fa-user"></i>
+                                                Username
+                                            </label>
+                                            <div class="readonly-field">
+                                                <i class="fas fa-lock text-muted me-2"></i>
+                                                {{ user.username }}
+                                            </div>
+                                            <small class="text-muted">Username cannot be changed</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                <i class="fas fa-envelope"></i>
+                                                Email Address <span class="text-danger">*</span>
+                                            </label>
+                                            <input type="email" 
+                                                   name="email" 
+                                                   class="form-control" 
+                                                   value="{{ user.email }}" 
+                                                   required
+                                                   placeholder="user@example.com">
+                                            <small class="text-muted">Used for notifications and login</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                <i class="fas fa-id-card"></i>
+                                                Full Name
+                                            </label>
+                                            <input type="text" 
+                                                   name="full_name" 
+                                                   class="form-control" 
+                                                   value="{{ user.full_name }}"
+                                                   placeholder="Enter full name">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                <i class="fas fa-phone"></i>
+                                                Phone Number
+                                            </label>
+                                            <input type="text" 
+                                                   name="phone" 
+                                                   class="form-control" 
+                                                   value="{{ user.phone }}"
+                                                   placeholder="+1 234 567 8900">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Role & Permissions Section -->
+                            <div class="form-section">
+                                <h6 class="section-subtitle">Role & Permissions</h6>
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                <i class="fas fa-shield-alt"></i>
+                                                User Role
+                                            </label>
+                                            <select name="role" class="form-select">
+                                                <option value="admin" {% if user.role=='admin' %}selected{% endif %}>
+                                                    Administrator
+                                                </option>
+                                                <option value="super_admin" {% if user.role=='super_admin' %}selected{% endif %}>
+                                                    Super Administrator
+                                                </option>
+                                                <option value="viewer" {% if user.role=='viewer' %}selected{% endif %}>
+                                                    Viewer (Read Only)
+                                                </option>
+                                            </select>
+                                            <small class="text-muted">Determines access level</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                <i class="fas fa-building"></i>
+                                                Department
+                                            </label>
+                                            <select name="department" class="form-select">
+                                                <option value="">Select Department</option>
+                                                <option value="operations" {% if user.department=='operations' %}selected{% endif %}>
+                                                    Operations
+                                                </option>
+                                                <option value="logistics" {% if user.department=='logistics' %}selected{% endif %}>
+                                                    Logistics
+                                                </option>
+                                                <option value="customer_service" {% if user.department=='customer_service' %}selected{% endif %}>
+                                                    Customer Service
+                                                </option>
+                                                <option value="management" {% if user.department=='management' %}selected{% endif %}>
+                                                    Management
+                                                </option>
+                                                <option value="it" {% if user.department=='it' %}selected{% endif %}>
+                                                    IT Department
+                                                </option>
+                                                <option value="warehouse" {% if user.department=='warehouse' %}selected{% endif %}>
+                                                    Warehouse
+                                                </option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Permission Indicators -->
+                                <div class="permission-indicators mt-3">
+                                    <span class="permission-tag">
+                                        <i class="fas fa-check-circle text-success"></i>
+                                        View Packages
+                                    </span>
+                                    <span class="permission-tag">
+                                        <i class="fas fa-{% if user.role != 'viewer' %}check-circle text-success{% else %}times-circle text-danger{% endif %}"></i>
+                                        Create Packages
+                                    </span>
+                                    <span class="permission-tag">
+                                        <i class="fas fa-{% if user.role == 'admin' or user.role == 'super_admin' %}check-circle text-success{% else %}times-circle text-danger{% endif %}"></i>
+                                        Edit Packages
+                                    </span>
+                                    <span class="permission-tag">
+                                        <i class="fas fa-{% if user.role == 'super_admin' %}check-circle text-success{% else %}times-circle text-danger{% endif %}"></i>
+                                        Delete Packages
+                                    </span>
+                                    <span class="permission-tag">
+                                        <i class="fas fa-{% if user.role == 'super_admin' %}check-circle text-success{% else %}times-circle text-danger{% endif %}"></i>
+                                        User Management
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Password Section -->
+                            <div class="form-section">
+                                <h6 class="section-subtitle">Password & Security</h6>
+                                <div class="row">
+                                    <div class="col-12">
+                                        <div class="form-group">
+                                            <label class="form-label">
+                                                <i class="fas fa-key"></i>
+                                                New Password
+                                            </label>
+                                            <input type="password" 
+                                                   name="password" 
+                                                   class="form-control" 
+                                                   placeholder="Leave blank to keep current password">
+                                            <small class="text-muted">
+                                                <i class="fas fa-info-circle"></i>
+                                                Password must be at least 8 characters with uppercase, lowercase, and numbers
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Account Status -->
+                            <div class="form-section">
+                                <h6 class="section-subtitle">Account Status</h6>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="status-card">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <span>
+                                                    <i class="fas fa-circle text-success me-2"></i>
+                                                    Account Active
+                                                </span>
+                                                <span class="badge bg-success">Active</span>
+                                            </div>
+                                            <small class="text-muted d-block mt-2">
+                                                Last login: {{ user.last_login|default('Never', true) }}
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="status-card">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <span>
+                                                    <i class="fas fa-clock me-2"></i>
+                                                    Created
+                                                </span>
+                                                <span class="local-time" data-iso="{{ user.created_at.strftime('%Y-%m-%dT%H:%M:%SZ') }}" data-format="datetime">{{ user.created_at|format_date }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Form Actions -->
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-save me-2"></i>
+                                    Save Changes
+                                </button>
+                                <a href="{{ url_for('manage_users') }}" class="btn btn-outline-secondary btn-lg">
+                                    <i class="fas fa-times me-2"></i>
+                                    Cancel
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Danger Zone (for Super Admins) -->
+                {% if current_user.role == 'super_admin' and user.role != 'super_admin' %}
+                <div class="dhl-danger-zone mt-4">
+                    <div class="card-header">
+                        <i class="fas fa-exclamation-triangle text-danger me-2"></i>
+                        Danger Zone
+                    </div>
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h6>Delete User Account</h6>
+                                <p class="text-muted mb-0">
+                                    Once you delete this user, there is no going back. Please be certain.
+                                </p>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <button class="btn btn-outline-danger" onclick="confirmDelete('{{ user.id }}')">
+                                    <i class="fas fa-trash-alt me-2"></i>
+                                    Delete User
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-exclamation-triangle text-danger me-2"></i>
+                    Confirm Delete
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete user <strong>{{ user.username }}</strong>?</p>
+                <p class="text-danger mb-0">
+                    <i class="fas fa-warning"></i>
+                    This action cannot be undone. All associated data will be permanently removed.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <a href="#" id="confirmDeleteBtn" class="btn btn-danger">
+                    <i class="fas fa-trash-alt me-2"></i>
+                    Delete Permanently
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* DHL Edit User Page Styles */
+.dhl-edit-user-page {
+    background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+    min-height: calc(100vh - 200px);
+}
+
+/* Page Header */
+.dhl-page-header {
+    background: linear-gradient(135deg, var(--dhl-dark) 0%, #1a1a1a 100%);
+    color: white;
+    padding: 30px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.dhl-page-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,204,0,0.1) 0%, transparent 70%);
+    animation: rotate 30s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.dhl-page-header .breadcrumb {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 15px;
+}
+
+.dhl-page-header .breadcrumb-item,
+.dhl-page-header .breadcrumb-item a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.dhl-page-header .breadcrumb-item a:hover {
+    color: var(--dhl-yellow);
+}
+
+.dhl-page-header .breadcrumb-item.active {
+    color: white;
+}
+
+.dhl-page-header .page-title {
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.dhl-page-header .page-description {
+    color: rgba(255,255,255,0.7);
+    font-size: 1rem;
+    margin: 0;
+}
+
+.user-avatar i {
+    font-size: 5rem;
+    color: var(--dhl-yellow);
+    opacity: 0.8;
+}
+
+/* Edit Card */
+.dhl-edit-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    overflow: hidden;
+    border: 1px solid var(--dhl-border);
+}
+
+.dhl-edit-card .card-header {
+    background: linear-gradient(135deg, var(--dhl-red) 0%, #ff4d4d 100%);
+    color: white;
+    padding: 20px 25px;
+    border-bottom: 3px solid var(--dhl-yellow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dhl-edit-card .card-header i {
+    color: var(--dhl-yellow);
+}
+
+.dhl-edit-card .card-header .badge {
+    background: var(--dhl-yellow);
+    color: var(--dhl-dark);
+    font-size: 0.9rem;
+    padding: 5px 15px;
+}
+
+.dhl-edit-card .card-body {
+    padding: 30px;
+}
+
+/* Form Sections */
+.form-section {
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--dhl-border);
+}
+
+.form-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.section-subtitle {
+    color: var(--dhl-dark);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    position: relative;
+    padding-left: 15px;
+}
+
+.section-subtitle::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--dhl-red);
+    border-radius: 3px;
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--dhl-gray);
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.form-label i {
+    color: var(--dhl-red);
+    width: 20px;
+    margin-right: 5px;
+}
+
+.form-control, .form-select {
+    border: 2px solid var(--dhl-border);
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    background: white;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--dhl-red);
+    box-shadow: 0 0 0 3px rgba(212,5,17,0.1);
+    outline: none;
+}
+
+.form-control[readonly] {
+    background: var(--dhl-light-gray);
+    cursor: not-allowed;
+    border-color: var(--dhl-border);
+}
+
+.readonly-field {
+    background: var(--dhl-light-gray);
+    border: 2px solid var(--dhl-border);
+    border-radius: 8px;
+    padding: 12px 15px;
+    color: var(--dhl-gray);
+    display: flex;
+    align-items: center;
+}
+
+/* Permission Indicators */
+.permission-indicators {
+    background: var(--dhl-light-gray);
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.permission-tag {
+    background: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--dhl-border);
+}
+
+.permission-tag i {
+    font-size: 0.9rem;
+}
+
+/* Status Cards */
+.status-card {
+    background: var(--dhl-light-gray);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--dhl-border);
+}
+
+.status-card .badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid var(--dhl-border);
+}
+
+.form-actions .btn {
+    min-width: 150px;
+    padding: 12px 25px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background: var(--dhl-red);
+    border-color: var(--dhl-red);
+}
+
+.btn-primary:hover {
+    background: var(--dhl-dark-red);
+    border-color: var(--dhl-dark-red);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212,5,17,0.3);
+}
+
+.btn-outline-secondary {
+    border: 2px solid var(--dhl-border);
+    color: var(--dhl-gray);
+}
+
+.btn-outline-secondary:hover {
+    background: var(--dhl-light-gray);
+    border-color: var(--dhl-gray);
+    transform: translateY(-2px);
+}
+
+/* Danger Zone */
+.dhl-danger-zone {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--dhl-border);
+}
+
+.dhl-danger-zone .card-header {
+    background: #fff5f5;
+    color: var(--dhl-red);
+    padding: 15px 20px;
+    font-weight: 600;
+    border-bottom: 1px solid #ffcdd2;
+}
+
+.dhl-danger-zone .card-body {
+    padding: 20px;
+}
+
+.dhl-danger-zone .btn-outline-danger {
+    border: 2px solid var(--dhl-red);
+    color: var(--dhl-red);
+    padding: 10px 20px;
+    font-weight: 600;
+}
+
+.dhl-danger-zone .btn-outline-danger:hover {
+    background: var(--dhl-red);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Modal Styles */
+.modal-content {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.modal-header {
+    background: #fff5f5;
+    color: var(--dhl-red);
+    border-bottom: 2px solid #ffcdd2;
+    padding: 20px;
+}
+
+.modal-header .btn-close:hover {
+    transform: rotate(90deg);
+}
+
+.modal-body {
+    padding: 30px;
+    font-size: 1.1rem;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--dhl-border);
+    padding: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .dhl-page-header {
+        padding: 20px 0;
+        text-align: center;
+    }
+    
+    .dhl-page-header .page-title {
+        font-size: 1.5rem;
+    }
+    
+    .user-avatar i {
+        font-size: 3rem;
+        margin-top: 20px;
+    }
+    
+    .dhl-edit-card .card-body {
+        padding: 20px;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .form-actions .btn {
+        width: 100%;
+    }
+    
+    .permission-indicators {
+        flex-direction: column;
+    }
+    
+    .permission-tag {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .dhl-edit-card .card-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .section-subtitle {
+        font-size: 1rem;
+    }
+    
+    .status-card {
+        margin-bottom: 15px;
+    }
+}
+</style>
+
+<script>
+function confirmDelete(userId) {
+    var modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+    document.getElementById('confirmDeleteBtn').href = '/admin/user/' + userId + '/delete';
+    modal.show();
+}
+
+// Form validation
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    form.addEventListener('submit', function(e) {
+        const email = document.querySelector('input[name="email"]').value;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        
+        if (!emailRegex.test(email)) {
+            e.preventDefault();
+            alert('Please enter a valid email address');
+            return false;
+        }
+        
+        const password = document.querySelector('input[name="password"]').value;
+        if (password) {
+            if (password.length < 8) {
+                e.preventDefault();
+                alert('Password must be at least 8 characters long');
+                return false;
+            }
+            if (!/[A-Z]/.test(password)) {
+                e.preventDefault();
+                alert('Password must contain at least one uppercase letter');
+                return false;
+            }
+            if (!/[a-z]/.test(password)) {
+                e.preventDefault();
+                alert('Password must contain at least one lowercase letter');
+                return false;
+            }
+            if (!/[0-9]/.test(password)) {
+                e.preventDefault();
+                alert('Password must contain at least one number');
+                return false;
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

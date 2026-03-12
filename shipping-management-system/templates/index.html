@@ -1,0 +1,1010 @@
+{% extends "base.html" %}
+
+{% block title %}DHL Group - Global Logistics Leader{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* DHL Hero Section */
+    .hero-section {
+        background: linear-gradient(135deg, #D40511 0%, #AA0000 100%);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23FFCC00" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+        background-size: cover;
+        opacity: 0.15;
+        animation: dhlWave 20s linear infinite;
+    }
+
+    @keyframes dhlWave {
+        0% { transform: translateX(0) translateY(0); }
+        50% { transform: translateX(-25%) translateY(10px); }
+        100% { transform: translateX(0) translateY(0); }
+    }
+
+    .tracking-form {
+        background: #FFFFFF;
+        border: none;
+        border-top: 4px solid #FFCC00;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s ease;
+    }
+
+    .tracking-form:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 40px rgba(212, 5, 17, 0.2);
+    }
+
+    .tracking-form h4 i {
+        color: #D40511;
+    }
+
+    /* DHL Feature Icons */
+    .feature-icon {
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        transition: all 0.3s ease;
+        background: #FFF5F5 !important;
+        color: #D40511 !important;
+    }
+
+    .card:hover .feature-icon {
+        transform: scale(1.1);
+        background: #D40511 !important;
+        color: #FFFFFF !important;
+    }
+
+    .card:hover .feature-icon i {
+        color: #FFFFFF;
+    }
+
+    .card .feature-icon i {
+        transition: all 0.3s ease;
+        color: #D40511;
+    }
+
+    /* DHL Step Connectors */
+    .step-connector {
+        position: absolute;
+        top: 30px;
+        right: -50px;
+        width: 100px;
+        height: 2px;
+        background: linear-gradient(90deg, #D40511, #FFCC00);
+        animation: dhlPulse 2s infinite;
+    }
+
+    @keyframes dhlPulse {
+        0%, 100% { opacity: 0.3; }
+        50% { opacity: 1; }
+    }
+
+    .step-number {
+        position: relative;
+        z-index: 2;
+        background: #D40511 !important;
+        box-shadow: 0 10px 20px rgba(212, 5, 17, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .step-number:hover {
+        transform: scale(1.1);
+        background: #AA0000 !important;
+        box-shadow: 0 15px 30px rgba(212, 5, 17, 0.3);
+    }
+
+    /* DHL Stats Cards */
+    .stats-card {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: none !important;
+        border-bottom: 4px solid #FFCC00 !important;
+    }
+
+    .stats-card::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+        opacity: 0;
+        transition: opacity 0.5s ease;
+        transform: scale(0);
+    }
+
+    .stats-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(212, 5, 17, 0.15) !important;
+    }
+
+    .stats-card:hover::before {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .stats-card i {
+        transition: all 0.5s ease;
+        opacity: 0.9;
+    }
+
+    .stats-card:hover i {
+        transform: rotate(360deg) scale(1.1);
+        opacity: 1;
+    }
+
+    .stats-card.bg-primary {
+        background: #D40511 !important;
+    }
+
+    .stats-card.bg-success {
+        background: #2E7D32 !important;
+    }
+
+    .stats-card.bg-info {
+        background: #0066CC !important;
+    }
+
+    .stats-card.bg-warning {
+        background: #ED6C02 !important;
+    }
+
+    /* DHL Testimonials */
+    .testimonials .card {
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: none !important;
+        border-bottom: 3px solid transparent;
+    }
+
+    .testimonials .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1) !important;
+        border-bottom-color: #FFCC00;
+    }
+
+    .testimonials .card img {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border: 3px solid #FFFFFF;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .testimonials .card:hover img {
+        transform: scale(1.05);
+        border-color: #FFCC00;
+    }
+
+    .fa-star, .fa-star-half-alt {
+        color: #FFCC00;
+        animation: starPulse 2s infinite;
+    }
+
+    @keyframes starPulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+
+    /* DHL CTA Section */
+    .cta-section {
+        background: linear-gradient(135deg, #D40511 0%, #AA0000 100%);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cta-section::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,204,0,0.15) 0%, transparent 70%);
+        animation: dhlRotate 30s linear infinite;
+    }
+
+    @keyframes dhlRotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    .cta-section .btn-light {
+        background: #FFCC00;
+        color: #D40511;
+        border: none;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: relative;
+        overflow: hidden;
+        z-index: 2;
+        transition: all 0.3s ease;
+    }
+
+    .cta-section .btn-light:hover {
+        background: #FFFFFF;
+        color: #D40511;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    /* DHL Newsletter */
+    .newsletter .card {
+        background: linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 100%);
+        border: none;
+        border-top: 4px solid #FFCC00;
+    }
+
+    .newsletter .form-control {
+        border: 2px solid #E5E5E5;
+        border-radius: 0;
+        transition: all 0.3s ease;
+    }
+
+    .newsletter .form-control:focus {
+        border-color: #D40511;
+        box-shadow: 0 0 0 0.2rem rgba(212, 5, 17, 0.1);
+        transform: scale(1.01);
+    }
+
+    .newsletter .btn-primary {
+        background: #D40511;
+        border: none;
+        border-radius: 0;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .newsletter .btn-primary:hover {
+        background: #AA0000;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(212, 5, 17, 0.3);
+    }
+
+    /* DHL Quick Track Buttons */
+    .btn-outline-secondary {
+        border: 2px solid #E5E5E5;
+        color: #666;
+        border-radius: 0;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.3px;
+    }
+
+    .btn-outline-secondary:hover {
+        background: #D40511;
+        border-color: #D40511;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(212, 5, 17, 0.3);
+    }
+
+    .btn-outline-secondary::before {
+        display: none;
+    }
+
+    /* DHL Input Group */
+    .input-group-text {
+        background: #FFCC00;
+        color: #D40511;
+        border: none;
+        border-radius: 0;
+        font-weight: 600;
+    }
+
+    .form-control.form-control-lg {
+        border: 2px solid #E5E5E5;
+        border-left: none;
+        border-radius: 0;
+        font-weight: 500;
+    }
+
+    .form-control.form-control-lg:focus {
+        border-color: #D40511;
+        box-shadow: none;
+    }
+
+    /* DHL Badge */
+    .bg-primary {
+        background: #D40511 !important;
+    }
+
+    .text-primary {
+        color: #D40511 !important;
+    }
+
+    .border-primary {
+        border-color: #FFCC00 !important;
+    }
+
+    .btn-primary {
+        background: #D40511;
+        border: none;
+        border-radius: 0;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 0.75rem 1.5rem;
+    }
+
+    .btn-primary:hover {
+        background: #AA0000;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(212, 5, 17, 0.3);
+    }
+
+    /* DHL Section Headers */
+    h2 .border-bottom {
+        border-bottom: 3px solid #FFCC00 !important;
+        padding-bottom: 10px;
+        display: inline-block;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: -0.5px;
+    }
+
+    /* DHL Cards */
+    .card {
+        border: 1px solid #E5E5E5;
+        border-radius: 0;
+        transition: all 0.3s ease;
+    }
+
+    .card:hover {
+        border-color: #D40511;
+        box-shadow: 0 10px 30px rgba(212, 5, 17, 0.1);
+    }
+
+    .card h5 {
+        font-weight: 600;
+        color: #2D2D2D;
+        margin-top: 1rem;
+    }
+
+    .card .text-muted {
+        color: #666666 !important;
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        .hero-section h1 {
+            font-size: 2rem;
+        }
+        
+        .step-connector {
+            display: none;
+        }
+        
+        .stats-card {
+            margin-bottom: 1rem;
+        }
+        
+        .newsletter .btn {
+            margin-top: 1rem;
+        }
+        
+        .quick-track-btn {
+            margin-top: 0.5rem;
+        }
+    }
+
+    /* DHL Loading Animation */
+    .stats-loading {
+        position: relative;
+        min-height: 100px;
+    }
+
+    .stats-loading::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 30px;
+        height: 30px;
+        border: 3px solid #F5F5F5;
+        border-top: 3px solid #D40511;
+        border-right: 3px solid #FFCC00;
+        border-radius: 50%;
+        animation: dhlSpin 1s linear infinite;
+        transform: translate(-50%, -50%);
+    }
+
+    @keyframes dhlSpin {
+        0% { transform: translate(-50%, -50%) rotate(0deg); }
+        100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    /* DHL Tooltip Styles */
+    .tooltip-inner {
+        background: #D40511;
+        border-radius: 0;
+        padding: 8px 15px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    .bs-tooltip-top .tooltip-arrow::before {
+        border-top-color: #D40511;
+    }
+
+    /* DHL Form Text */
+    .form-text {
+        color: #666666;
+        font-size: 0.8rem;
+        margin-top: 0.5rem;
+    }
+
+    .form-text i {
+        color: #FFCC00;
+        margin-right: 5px;
+    }
+
+    /* DHL Alert */
+    .alert-danger {
+        background: #FEF5F5;
+        color: #D40511;
+        border-left: 4px solid #D40511;
+        border-radius: 0;
+    }
+
+    .alert-success {
+        background: #F0F9F0;
+        color: #2E7D32;
+        border-left: 4px solid #2E7D32;
+        border-radius: 0;
+    }
+
+    /* DHL Background Light */
+    .bg-light {
+        background: #F8F9FA !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-white py-5">
+    <div class="container position-relative" style="z-index: 1;">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4 animate__animated animate__fadeInUp">
+                    <i class="fas fa-shipping-fast"></i> DHL Group
+                </h1>
+                <p class="lead mb-4 animate__animated animate__fadeInUp animate__delay-1s">
+                    DHL is the world's leading logistics company, connecting people and markets and enabling global trade. With around 600,000 employees in more than 220 countries and territories, we deliver excellence. Simply delivered.
+                </p>
+                
+                <!-- Tracking Form -->
+                <div class="tracking-form bg-white p-4 rounded shadow-lg animate__animated animate__fadeInUp animate__delay-2s">
+                    <h4 class="text-dark mb-3">
+                        <i class="fas fa-search"></i> Track Your DHL Shipment
+                    </h4>
+                    <form id="trackingForm" class="row g-3">
+                        <div class="col-md-8">
+                            <div class="input-group">
+                                <span class="input-group-text bg-warning">
+                                    <i class="fas fa-barcode"></i>
+                                </span>
+                                <input type="text" class="form-control form-control-lg" 
+                                       id="trackingCode" placeholder="Enter DHL tracking number" 
+                                       pattern="[A-Z0-9]{20}" maxlength="20" required
+                                       data-bs-toggle="tooltip" title="Enter your 20-character DHL tracking code">
+                            </div>
+                            <div class="form-text">
+                                <i class="fas fa-info-circle"></i> 
+                                Format: 20 characters (letters and numbers only)
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                <i class="fas fa-search"></i> Track
+                            </button>
+                        </div>
+                    </form>
+                    <div id="trackingError" class="alert alert-danger mt-2" style="display: none;"></div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="position-relative">
+                    <img src="https://group.dhl.com/content/dam/deutschepostdhl/en/about-us/hero-story-stage/dhl-group-about-us-employees.web.1325.569.jpg" alt="DHL Employees Worldwide" 
+                         class="img-fluid animate__animated animate__fadeInRight">
+                    <div class="position-absolute top-50 start-50 translate-middle">
+                        <div class="spinner-grow text-warning" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Divisions Section -->
+<section class="features-section py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">
+            <span class="border-bottom border-primary pb-2">Our Five Operating Divisions</span>
+        </h2>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm text-center" data-bs-toggle="tooltip" title="International express shipping">
+                    <div class="card-body p-4">
+                        <div class="feature-icon bg-primary bg-opacity-10 text-primary rounded-circle p-3 d-inline-block mb-3">
+                            <i class="fas fa-plane fa-2x"></i>
+                        </div>
+                        <h5>DHL Express</h5>
+                        <p class="text-muted">International express shipping and time-definite deliveries to more than 220 countries worldwide.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm text-center" data-bs-toggle="tooltip" title="Global freight forwarding">
+                    <div class="card-body p-4">
+                        <div class="feature-icon bg-success bg-opacity-10 text-success rounded-circle p-3 d-inline-block mb-3">
+                            <i class="fas fa-ship fa-2x"></i>
+                        </div>
+                        <h5>DHL Global Forwarding</h5>
+                        <p class="text-muted">Air, ocean, road and rail freight services with comprehensive supply chain solutions.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm text-center" data-bs-toggle="tooltip" title="Supply chain solutions">
+                    <div class="card-body p-4">
+                        <div class="feature-icon bg-info bg-opacity-10 text-info rounded-circle p-3 d-inline-block mb-3">
+                            <i class="fas fa-warehouse fa-2x"></i>
+                        </div>
+                        <h5>DHL Supply Chain</h5>
+                        <p class="text-muted">Warehousing, distribution, and value-added logistics services for businesses of all sizes.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm text-center" data-bs-toggle="tooltip" title="E-commerce logistics">
+                    <div class="card-body p-4">
+                        <div class="feature-icon bg-warning bg-opacity-10 text-warning rounded-circle p-3 d-inline-block mb-3">
+                            <i class="fas fa-shopping-cart fa-2x"></i>
+                        </div>
+                        <h5>DHL eCommerce</h5>
+                        <p class="text-muted">Parcel delivery and cross-border e-commerce solutions for online retailers.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mx-auto mt-4">
+                <div class="card h-100 border-0 shadow-sm text-center" data-bs-toggle="tooltip" title="German postal services">
+                    <div class="card-body p-4">
+                        <div class="feature-icon bg-secondary bg-opacity-10 text-secondary rounded-circle p-3 d-inline-block mb-3">
+                            <i class="fas fa-envelope fa-2x"></i>
+                        </div>
+                        <h5>Post & Parcel Germany</h5>
+                        <p class="text-muted">Domestic mail and parcel services within the German market.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works bg-light py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">
+            <span class="border-bottom border-primary pb-2">DHL Tracking Process</span>
+        </h2>
+        <div class="row">
+            <div class="col-md-3">
+                <div class="text-center position-relative">
+                    <div class="step-number bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" 
+                         style="width: 60px; height: 60px; font-size: 24px; font-weight: bold;">
+                        1
+                    </div>
+                    <h5>Shipment Created</h5>
+                    <p class="text-muted">DHL receives your package and generates a unique tracking number</p>
+                    <div class="step-connector d-none d-md-block"></div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center position-relative">
+                    <div class="step-number bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" 
+                         style="width: 60px; height: 60px; font-size: 24px; font-weight: bold;">
+                        2
+                    </div>
+                    <h5>In Transit</h5>
+                    <p class="text-muted">Package moves through DHL's global network with scan events at each checkpoint</p>
+                    <div class="step-connector d-none d-md-block"></div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center position-relative">
+                    <div class="step-number bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" 
+                         style="width: 60px; height: 60px; font-size: 24px; font-weight: bold;">
+                        3
+                    </div>
+                    <h5>Out for Delivery</h5>
+                    <p class="text-muted">Package arrives at local facility and is assigned to a DHL courier</p>
+                    <div class="step-connector d-none d-md-block"></div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center">
+                    <div class="step-number bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" 
+                         style="width: 60px; height: 60px; font-size: 24px; font-weight: bold;">
+                        4
+                    </div>
+                    <h5>Delivered</h5>
+                    <p class="text-muted">Package delivered with proof of delivery and signature capture</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section - DHL Group Key Figures -->
+<section class="stats-section py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">
+            <span class="border-bottom border-primary pb-2">DHL Group Key Figures</span>
+        </h2>
+        <div class="row text-center">
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stats-card bg-primary text-white p-4 rounded" data-bs-toggle="tooltip" title="DHL Group employees worldwide">
+                    <i class="fas fa-users fa-3x mb-3 opacity-50"></i>
+                    <h2 class="fw-bold mb-0 counter" id="employees" data-target="600000">0</h2>
+                    <p class="mb-0">Employees Worldwide</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stats-card bg-success text-white p-4 rounded" data-bs-toggle="tooltip" title="Countries and territories served">
+                    <i class="fas fa-globe fa-3x mb-3 opacity-50"></i>
+                    <h2 class="fw-bold mb-0 counter" id="countries" data-target="220">0</h2>
+                    <p class="mb-0">Countries & Territories</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stats-card bg-info text-white p-4 rounded" data-bs-toggle="tooltip" title="Annual revenue in billions">
+                    <i class="fas fa-chart-line fa-3x mb-3 opacity-50"></i>
+                    <h2 class="fw-bold mb-0 counter" id="revenue" data-target="82">0</h2>
+                    <p class="mb-0">Annual Revenue (€B)</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stats-card bg-warning text-white p-4 rounded" data-bs-toggle="tooltip" title="Daily shipments processed">
+                    <i class="fas fa-boxes fa-3x mb-3 opacity-50"></i>
+                    <h2 class="fw-bold mb-0 counter" id="shipments" data-target="45">0</h2>
+                    <p class="mb-0">Daily Shipments (M)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials - Client Success -->
+<section class="testimonials py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">
+            <span class="border-bottom border-primary pb-2">Trusted by Global Businesses</span>
+        </h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="mb-3 text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-muted">"DHL's global network and reliability have been essential to our international expansion. Their express services are unmatched."</p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://randomuser.me/api/portraits/men/1.jpg" class="rounded-circle me-3" alt="Client" style="width: 50px; height: 50px; object-fit: cover;">
+                            <div>
+                                <h6 class="mb-0">Klaus Schmidt</h6>
+                                <small class="text-muted">CEO, GermanTech Solutions</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="mb-3 text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-muted">"The supply chain solutions from DHL have transformed our logistics operations. Their expertise in e-commerce is outstanding."</p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://randomuser.me/api/portraits/women/2.jpg" class="rounded-circle me-3" alt="Client" style="width: 50px; height: 50px; object-fit: cover;">
+                            <div>
+                                <h6 class="mb-0">Maria Garcia</h6>
+                                <small class="text-muted">Logistics Director, EuroFashion</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="mb-3 text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="text-muted">"DHL's global forwarding team handles our complex international shipments with precision. A trusted partner for over a decade."</p>
+                        <div class="d-flex align-items-center">
+                            <img src="https://randomuser.me/api/portraits/men/3.jpg" class="rounded-circle me-3" alt="Client" style="width: 50px; height: 50px; object-fit: cover;">
+                            <div>
+                                <h6 class="mb-0">James Wong</h6>
+                                <small class="text-muted">Supply Chain VP, AsiaImporters</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section text-white py-5">
+    <div class="container text-center">
+        <h2 class="mb-3">Partner with the Global Logistics Leader</h2>
+        <p class="lead mb-4">Join the thousands of businesses that trust DHL for their shipping and logistics needs worldwide.</p>
+        <a href="{{ url_for('services') }}" class="btn btn-light btn-lg px-5">
+            <i class="fas fa-rocket"></i> Explore DHL Services
+        </a>
+    </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card border-0 shadow">
+                    <div class="card-body p-5">
+                        <h3 class="text-center mb-3">Subscribe to DHL Industry Insights</h3>
+                        <p class="text-center text-muted mb-4">Receive the latest logistics trends, supply chain insights, and DHL updates.</p>
+                        <form id="newsletterForm" class="row g-3">
+                            <div class="col-md-8">
+                                <input type="email" class="form-control form-control-lg" id="newsletterEmail" 
+                                       placeholder="Enter your email" required
+                                       data-bs-toggle="tooltip" title="We'll never share your email">
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" class="btn btn-primary btn-lg w-100">
+                                    <i class="fas fa-paper-plane"></i> Subscribe
+                                </button>
+                            </div>
+                        </form>
+                        <div id="newsletterMessage" class="mt-3 text-center" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize tooltips
+    initializeTooltips();
+    
+    // Animate stats with counter
+    animateStats();
+    
+    // Handle tracking form
+    initializeTrackingForm();
+    
+    // Handle newsletter form
+    initializeNewsletterForm();
+    
+    // Add parallax effect
+    initializeParallax();
+});
+
+function initializeTooltips() {
+    if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.map(function(tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    }
+}
+
+function initializeTrackingForm() {
+    const trackingForm = document.getElementById('trackingForm');
+    const trackingCode = document.getElementById('trackingCode');
+    const errorDiv = document.getElementById('trackingError');
+    
+    // Auto-uppercase input
+    trackingCode.addEventListener('input', function() {
+        this.value = this.value.toUpperCase();
+    });
+    
+    trackingForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const code = trackingCode.value.trim();
+        const isValid = validateTrackingCode(code);
+        
+        if (isValid) {
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Tracking...';
+            submitBtn.disabled = true;
+            
+            // Redirect to tracking page
+            window.location.href = '/track/' + code;
+        } else {
+            showError(errorDiv, 'Please enter a valid 20-character DHL tracking code (letters and numbers only)');
+            
+            // Shake animation on error
+            trackingCode.classList.add('shake');
+            setTimeout(() => {
+                trackingCode.classList.remove('shake');
+            }, 500);
+        }
+    });
+}
+
+function validateTrackingCode(code) {
+    return code && code.length === 20 && /^[A-Z0-9]+$/.test(code);
+}
+
+function showError(element, message) {
+    element.textContent = message;
+    element.style.display = 'block';
+    
+    // Hide error after 3 seconds
+    setTimeout(() => {
+        element.style.display = 'none';
+    }, 3000);
+}
+
+function initializeNewsletterForm() {
+    const newsletterForm = document.getElementById('newsletterForm');
+    const messageDiv = document.getElementById('newsletterMessage');
+    
+    newsletterForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const email = document.getElementById('newsletterEmail').value;
+        
+        // Validate email
+        if (!isValidEmail(email)) {
+            showNewsletterMessage(messageDiv, 'Please enter a valid email address', 'danger');
+            return;
+        }
+        
+        // Show loading state
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Subscribing...';
+        submitBtn.disabled = true;
+        
+        // Simulate API call
+        setTimeout(() => {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+            
+            showNewsletterMessage(messageDiv, 'Thank you for subscribing to DHL updates! Check your email for confirmation.', 'success');
+            this.reset();
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }, 1500);
+    });
+}
+
+function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function showNewsletterMessage(element, message, type) {
+    element.textContent = message;
+    element.className = `alert alert-${type} mt-3 text-center`;
+    element.style.display = 'block';
+}
+
+function animateStats() {
+    const counters = document.querySelectorAll('.counter');
+    
+    counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-target'));
+        const duration = 2000; // 2 seconds
+        const step = target / (duration / 16); // 60fps
+        
+        let current = 0;
+        
+        const updateCounter = () => {
+            current += step;
+            if (current < target) {
+                counter.textContent = Math.floor(current).toLocaleString();
+                requestAnimationFrame(updateCounter);
+            } else {
+                counter.textContent = target.toLocaleString();
+            }
+        };
+        
+        updateCounter();
+    });
+}
+
+function initializeParallax() {
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const heroSection = document.querySelector('.hero-section');
+        
+        if (heroSection) {
+            heroSection.style.backgroundPositionY = -(scrolled * 0.5) + 'px';
+        }
+    });
+}
+
+// Add CSS animation for shake effect
+const style = document.createElement('style');
+style.textContent = `
+    .shake {
+        animation: shake 0.5s ease-in-out;
+    }
+    
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+        20%, 40%, 60%, 80% { transform: translateX(5px); }
+    }
+    
+    .btn-primary {
+        transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+        transform: scale(1.05);
+    }
+    
+    .counter {
+        transition: all 0.3s ease;
+    }
+`;
+document.head.appendChild(style);
+</script>
+{% endblock %}

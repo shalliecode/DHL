@@ -1,0 +1,684 @@
+{% extends "base.html" %}
+
+{% block title %}Press Center - DHL Global Logistics{% endblock %}
+
+{% block content %}
+<style>
+    /* DHL Press Center Styles */
+    .dhl-press-hero {
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        padding: 60px 0;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 4px solid var(--dhl-yellow);
+    }
+
+    .dhl-press-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: url('https://www.dhl.com/content/dam/dhl/global/core/images/backgrounds/dhl-bg-pattern.png');
+        background-size: 400px;
+        background-repeat: repeat;
+        opacity: 0.03;
+        pointer-events: none;
+    }
+
+    .dhl-press-header h1 {
+        color: var(--dhl-red);
+        font-weight: 700;
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .dhl-press-header h1::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 80px;
+        height: 4px;
+        background: var(--dhl-yellow);
+    }
+
+    .dhl-press-header .lead {
+        color: var(--dhl-gray);
+        font-size: 1.2rem;
+        max-width: 800px;
+    }
+
+    /* Press Stats */
+    .dhl-press-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+        margin: 40px 0;
+    }
+
+    .stat-item {
+        background: white;
+        border: 1px solid var(--dhl-border);
+        padding: 30px 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        border-bottom: 3px solid transparent;
+    }
+
+    .stat-item:hover {
+        border-bottom-color: var(--dhl-yellow);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .stat-number {
+        color: var(--dhl-red);
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .stat-label {
+        color: var(--dhl-text-light);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* Latest News Section */
+    .dhl-news-section {
+        margin: 50px 0;
+    }
+
+    .section-title {
+        color: var(--dhl-gray);
+        font-weight: 700;
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: var(--dhl-yellow);
+    }
+
+    .news-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    .news-card {
+        background: white;
+        border: 1px solid var(--dhl-border);
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+
+    .news-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(212, 5, 17, 0.1);
+        border-color: var(--dhl-yellow);
+    }
+
+    .news-image {
+        height: 200px;
+        overflow: hidden;
+        position: relative;
+        background: var(--dhl-light-gray);
+    }
+
+    .news-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .news-card:hover .news-image img {
+        transform: scale(1.05);
+    }
+
+    .news-content {
+        padding: 20px;
+    }
+
+    .news-date {
+        color: var(--dhl-red);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .news-title {
+        color: var(--dhl-gray);
+        font-weight: 600;
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        line-height: 1.4;
+    }
+
+    .news-excerpt {
+        color: var(--dhl-text-light);
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+        line-height: 1.6;
+    }
+
+    .news-link {
+        color: var(--dhl-red);
+        text-decoration: none;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: all 0.3s ease;
+    }
+
+    .news-link:hover {
+        color: var(--dhl-dark-red);
+        gap: 10px;
+    }
+
+    /* Press Releases Section */
+    .press-releases {
+        margin: 50px 0;
+    }
+
+    .release-item {
+        display: flex;
+        align-items: center;
+        padding: 20px;
+        border: 1px solid var(--dhl-border);
+        margin-bottom: 15px;
+        transition: all 0.3s ease;
+        background: white;
+    }
+
+    .release-item:hover {
+        border-color: var(--dhl-yellow);
+        transform: translateX(5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .release-date {
+        min-width: 100px;
+        color: var(--dhl-red);
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .release-content {
+        flex: 1;
+        padding: 0 20px;
+    }
+
+    .release-content h4 {
+        color: var(--dhl-gray);
+        font-weight: 600;
+        margin-bottom: 5px;
+        font-size: 1.1rem;
+    }
+
+    .release-content p {
+        color: var(--dhl-text-light);
+        margin: 0;
+        font-size: 0.9rem;
+    }
+
+    .release-link {
+        color: var(--dhl-yellow);
+        font-size: 1.2rem;
+        transition: transform 0.3s ease;
+    }
+
+    .release-link:hover {
+        transform: translateX(5px);
+        color: var(--dhl-red);
+    }
+
+    /* Media Resources */
+    .media-resources {
+        background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        padding: 40px;
+        margin: 50px 0;
+        border: 1px solid var(--dhl-border);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .media-resources::before {
+        content: '';
+        position: absolute;
+        top: -30px;
+        right: -30px;
+        width: 200px;
+        height: 200px;
+        background-image: url('https://www.dhl.com/content/dam/dhl/global/core/images/logos/dhl-logo-symbol.svg');
+        background-size: contain;
+        background-repeat: no-repeat;
+        opacity: 0.03;
+        transform: rotate(15deg);
+    }
+
+    .resources-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 30px;
+    }
+
+    .resource-card {
+        background: white;
+        border: 1px solid var(--dhl-border);
+        padding: 25px;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .resource-card:hover {
+        border-color: var(--dhl-yellow);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+
+    .resource-card i {
+        font-size: 2.5rem;
+        color: var(--dhl-red);
+        margin-bottom: 15px;
+    }
+
+    .resource-card h5 {
+        color: var(--dhl-gray);
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .resource-card p {
+        color: var(--dhl-text-light);
+        font-size: 0.85rem;
+        margin: 0;
+    }
+
+    /* Contact Section */
+    .press-contact {
+        background: var(--dhl-red);
+        color: white;
+        padding: 40px;
+        margin: 50px 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .press-contact::before {
+        content: '';
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 200px;
+        height: 200px;
+        background-image: url('https://www.dhl.com/content/dam/dhl/global/core/images/logos/dhl-logo-symbol.svg');
+        background-size: contain;
+        background-repeat: no-repeat;
+        opacity: 0.1;
+        transform: rotate(15deg);
+    }
+
+    .press-contact h3 {
+        color: white;
+        font-weight: 700;
+        margin-bottom: 20px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .press-contact h3::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background: var(--dhl-yellow);
+    }
+
+    .contact-details {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        margin-top: 30px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .contact-item i {
+        font-size: 2rem;
+        color: var(--dhl-yellow);
+    }
+
+    .contact-item h6 {
+        color: white;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+
+    .contact-item p {
+        color: rgba(255,255,255,0.8);
+        margin: 0;
+        font-size: 0.9rem;
+    }
+
+    .contact-item a {
+        color: white;
+        text-decoration: none;
+    }
+
+    .contact-item a:hover {
+        color: var(--dhl-yellow);
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+        .dhl-press-stats {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .news-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .resources-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .contact-details {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .dhl-press-header h1 {
+            font-size: 2rem;
+        }
+        
+        .news-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .resources-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .contact-details {
+            grid-template-columns: 1fr;
+        }
+        
+        .release-item {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .release-date {
+            min-width: auto;
+        }
+        
+        .release-content {
+            padding: 0;
+        }
+    }
+</style>
+
+<div class="dhl-press-hero">
+    <div class="container py-4">
+        <div class="dhl-press-header">
+            <h1><i class="fas fa-newspaper me-3" style="color: var(--dhl-yellow);"></i>DHL Press Center</h1>
+            <p class="lead">DHL is the leading global brand in the logistics industry. Our divisions offer an unrivalled portfolio of logistics services ranging from national and international parcel delivery, e-commerce shipping and fulfillment solutions, international express, road, air and ocean transport to industrial supply chain management. [citation:1]</p>
+        </div>
+
+        <!-- Press Stats -->
+        <div class="dhl-press-stats">
+            <div class="stat-item">
+                <div class="stat-number">220+</div>
+                <div class="stat-label">Countries & Territories</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">380,000</div>
+                <div class="stat-label">Employees Worldwide</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Global Operations</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">#1</div>
+                <div class="stat-label">Global Logistics Leader</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-4">
+    <!-- Latest News Section -->
+    <div class="dhl-news-section">
+        <h2 class="section-title"><i class="fas fa-clock me-2" style="color: var(--dhl-red);"></i>Latest News</h2>
+        
+        <div class="news-grid">
+            <!-- News Item 1 - Last Mile Delivery Campaign -->
+            <div class="news-card">
+                <div class="news-image">
+                    <img src="https://erp.adgully.me/artical_image/e1e55ee91bc724e26be0f8d0bce4f219.png" 
+                         alt="DHL Last Mile Delivery" 
+                         onerror="this.src='https://www.dhl.com/content/dam/dhl/global/core/images/logos/dhl-logo.svg'">
+                </div>
+                <div class="news-content">
+                    <span class="news-date"><i class="far fa-calendar-alt me-1"></i> March 2026</span>
+                    <h3 class="news-title">DHL Innovates Last-Mile Delivery to Remote Spots</h3>
+                    <p class="news-excerpt">From deserts traversed by camels to dense forests crossed by hikers, DHL showcases extraordinary lengths to ensure parcels reach even the most remote corners of the globe. [citation:6]</p>
+                    <a href="#" class="news-link">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- News Item 2 - Message Delivery Campaign -->
+            <div class="news-card">
+                <div class="news-image">
+                    <img src="https://www.dhl.com/content/dam/dhl/global/core/images/logos/dhl-truck.jpg" 
+                         alt="DHL Message Delivery" 
+                         onerror="this.src='https://www.dhl.com/content/dam/dhl/global/core/images/logos/dhl-logo.svg'">
+                </div>
+                <div class="news-content">
+                    <span class="news-date"><i class="far fa-calendar-alt me-1"></i> February 2026</span>
+                    <h3 class="news-title">DHL Message Delivery Campaign Wins Bronze at Cresta Awards</h3>
+                    <p class="news-excerpt">DHL's innovative brand storytelling campaign "Message Delivery" recognized for excellence in creative communications and logistics storytelling. [citation:8]</p>
+                    <a href="#" class="news-link">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- News Item 3 - Container Operations -->
+            <div class="news-card">
+                <div class="news-image">
+                    <img src="https://mediafaxfoto.ro/Preview.aspx?Id=8071675" 
+                         alt="DHL Container Operations" 
+                         onerror="this.src='https://www.dhl.com/content/dam/dhl/global/core/images/logos/dhl-logo.svg'">
+                </div>
+                <div class="news-content">
+                    <span class="news-date"><i class="far fa-calendar-alt me-1"></i> January 2026</span>
+                    <h3 class="news-title">DHL Expands Logistics Operations in Europe</h3>
+                    <p class="news-excerpt">Containers from the logistics and parcel company DHL, listed as Deutsche Post AG, continue to expand operations at key logistics centers across Germany. [citation:3]</p>
+                    <a href="#" class="news-link">Read More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Press Releases Section -->
+    <div class="press-releases">
+        <h2 class="section-title"><i class="fas fa-file-alt me-2" style="color: var(--dhl-red);"></i>Press Releases</h2>
+        
+        <div class="release-item">
+            <div class="release-date">MAR 15, 2026</div>
+            <div class="release-content">
+                <h4>DHL Announces Major Expansion of Electric Delivery Fleet</h4>
+                <p>DHL accelerates green logistics with 10,000 new electric vehicles across Europe and North America</p>
+            </div>
+            <a href="#" class="release-link"><i class="fas fa-download"></i></a>
+        </div>
+
+        <div class="release-item">
+            <div class="release-date">FEB 28, 2026</div>
+            <div class="release-content">
+                <h4>DHL Reports Strong Q4 2025 Results</h4>
+                <p>Revenue growth driven by e-commerce and international express shipments; outlook remains positive</p>
+            </div>
+            <a href="#" class="release-link"><i class="fas fa-download"></i></a>
+        </div>
+
+        <div class="release-item">
+            <div class="release-date">FEB 10, 2026</div>
+            <div class="release-content">
+                <h4>DHL Partners with Global Tech Companies for Smart Logistics</h4>
+                <p>Strategic partnerships announced to enhance AI-powered supply chain solutions and tracking technology [citation:5]</p>
+            </div>
+            <a href="#" class="release-link"><i class="fas fa-download"></i></a>
+        </div>
+
+        <div class="release-item">
+            <div class="release-date">JAN 22, 2026</div>
+            <div class="release-content">
+                <h4>DHL Unveils New Brand Campaign: "Deliver Anywhere, By Any Means"</h4>
+                <p>Campaign highlights DHL's commitment to reaching customers regardless of terrain or location [citation:6]</p>
+            </div>
+            <a href="#" class="release-link"><i class="fas fa-download"></i></a>
+        </div>
+    </div>
+
+    <!-- Media Resources -->
+    <div class="media-resources">
+        <h2 class="section-title"><i class="fas fa-images me-2" style="color: var(--dhl-red);"></i>Media Resources</h2>
+        
+        <div class="resources-grid">
+            <div class="resource-card">
+                <i class="fas fa-camera"></i>
+                <h5>Image Library</h5>
+                <p>High-resolution images of DHL operations, vehicles, and facilities</p>
+            </div>
+            <div class="resource-card">
+                <i class="fas fa-video"></i>
+                <h5>Video Gallery</h5>
+                <p>B-roll footage and campaign videos for media use</p>
+            </div>
+            <div class="resource-card">
+                <i class="fas fa-file-pdf"></i>
+                <h5>Fact Sheets</h5>
+                <p>Company facts, figures, and background information</p>
+            </div>
+            <div class="resource-card">
+                <i class="fas fa-chart-line"></i>
+                <h5>Financial Reports</h5>
+                <p>Quarterly and annual financial statements</p>
+            </div>
+            <div class="resource-card">
+                <i class="fas fa-tag"></i>
+                <h5>Brand Guidelines</h5>
+                <p>DHL logo usage and brand identity resources</p>
+            </div>
+            <div class="resource-card">
+                <i class="fas fa-users"></i>
+                <h5>Executive Bios</h5>
+                <p>Leadership team profiles and photos</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Press Contact -->
+    <div class="press-contact">
+        <h3><i class="fas fa-phone-alt me-2" style="color: var(--dhl-yellow);"></i>Press Contact</h3>
+        
+        <div class="contact-details">
+            <div class="contact-item">
+                <i class="fas fa-globe"></i>
+                <div>
+                    <h6>Global Press Portal</h6>
+                    <p><a href="https://www.dhl.com/global-en/home/press.html" target="_blank">www.dhl.com/press</a></p>
+                </div>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-phone-alt"></i>
+                <div>
+                    <h6>Media Hotline</h6>
+                    <p><a href="tel:+492284290">+49 228 429-0</a></p>
+                </div>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <h6>Email</h6>
+                    <p><a href="mailto:press@dhl.com">press@dhl.com</a></p>
+                </div>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <h6>Headquarters</h6>
+                    <p>Charles-de-Gaulle-Str. 20<br>53113 Bonn, Germany</p>
+                </div>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-twitter"></i>
+                <div>
+                    <h6>Twitter/X</h6>
+                    <p><a href="#">@DHLPress</a></p>
+                </div>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fas fa-linkedin"></i>
+                <div>
+                    <h6>LinkedIn</h6>
+                    <p><a href="#">DHL Group</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About DHL -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="fas fa-info-circle me-2" style="color: var(--dhl-yellow);"></i>About DHL Group</h5>
+                    <p class="card-text">DHL is the leading global brand in the logistics industry. Our divisions offer an unrivalled portfolio of logistics services ranging from national and international parcel delivery, e-commerce shipping and fulfillment solutions, international express, road, air and ocean transport to industrial supply chain management. With about 380,000 employees in more than 220 countries and territories worldwide, DHL connects people and businesses securely and reliably, enabling global sustainable trade flows. [citation:1]</p>
+                    <p class="card-text mt-2"><small class="text-muted">DHL is part of Deutsche Post DHL Group. The Group generated revenues of more than €80 billion in 2024.</small></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,705 @@
+{% extends "base.html" %}
+
+{% block title %}DHL Express - Careers{% endblock %}
+
+{% block extra_css %}
+<style>
+/* DHL Careers Page Styles */
+:root {
+    --dhl-red: #D40511;
+    --dhl-yellow: #FFCC00;
+    --dhl-dark: #2D2D2D;
+    --dhl-gray: #666666;
+    --dhl-light-gray: #F5F5F5;
+    --dhl-border: #E5E5E5;
+}
+
+/* Hero Section - DHL Gradient */
+.dhl-careers-hero {
+    background: linear-gradient(135deg, var(--dhl-yellow) 0%, var(--dhl-red) 100%);
+    padding: 60px 50px;
+    border-radius: 20px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(212,5,17,0.2);
+    animation: dhlHeroPulse 2s ease-in-out;
+}
+
+@keyframes dhlHeroPulse {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.dhl-careers-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 70%;
+    height: 200%;
+    background: rgba(255,255,255,0.1);
+    transform: rotate(30deg);
+    animation: dhlShimmer 8s infinite linear;
+}
+
+@keyframes dhlShimmer {
+    0% { transform: rotate(30deg) translateX(-100%); }
+    100% { transform: rotate(30deg) translateX(100%); }
+}
+
+.dhl-careers-hero::after {
+    content: 'DHL';
+    position: absolute;
+    bottom: -30px;
+    right: 20px;
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.1);
+    text-transform: uppercase;
+    letter-spacing: 10px;
+}
+
+.dhl-careers-hero h1 {
+    color: var(--dhl-dark);
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    position: relative;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.dhl-careers-hero p {
+    color: var(--dhl-dark);
+    font-size: 1.3rem;
+    max-width: 600px;
+    opacity: 0.9;
+    position: relative;
+    font-weight: 400;
+}
+
+/* Job Cards */
+.dhl-job-card {
+    background: white;
+    border: 1px solid var(--dhl-border);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.dhl-job-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 20px 30px rgba(212,5,17,0.15);
+    border-color: var(--dhl-red);
+}
+
+.dhl-job-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 0;
+    background: linear-gradient(180deg, var(--dhl-yellow) 0%, var(--dhl-red) 100%);
+    transition: height 0.3s ease;
+}
+
+.dhl-job-card:hover::before {
+    height: 100%;
+}
+
+.dhl-job-card h5 {
+    color: var(--dhl-dark);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    transition: color 0.3s ease;
+}
+
+.dhl-job-card:hover h5 {
+    color: var(--dhl-red);
+}
+
+.dhl-job-meta {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.dhl-job-meta span {
+    background: var(--dhl-light-gray);
+    padding: 5px 15px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--dhl-gray);
+    display: inline-flex;
+    align-items: center;
+}
+
+.dhl-job-meta i {
+    color: var(--dhl-yellow);
+    margin-right: 5px;
+}
+
+.dhl-job-description {
+    color: var(--dhl-gray);
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.dhl-job-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--dhl-border);
+}
+
+.dhl-btn-apply {
+    background: var(--dhl-red);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.dhl-btn-apply:hover {
+    background: var(--dhl-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212,5,17,0.3);
+    color: var(--dhl-yellow);
+}
+
+.dhl-btn-apply i {
+    margin-right: 8px;
+    transition: transform 0.3s ease;
+}
+
+.dhl-btn-apply:hover i {
+    transform: translateX(5px);
+}
+
+/* Sidebar Card */
+.dhl-benefits-card {
+    background: linear-gradient(135deg, var(--dhl-dark) 0%, #1a1a1a 100%);
+    border-radius: 20px;
+    padding: 30px;
+    color: white;
+    position: sticky;
+    top: 100px;
+    box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,204,0,0.2);
+}
+
+.dhl-benefits-card h5 {
+    color: var(--dhl-yellow);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.dhl-benefits-card h5::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: var(--dhl-yellow);
+}
+
+.dhl-benefits-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 25px;
+}
+
+.dhl-benefits-list li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    color: rgba(255,255,255,0.9);
+}
+
+.dhl-benefits-list i {
+    color: var(--dhl-yellow);
+    margin-right: 12px;
+    font-size: 1.1rem;
+}
+
+.dhl-contact-recruiting {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,204,0,0.3);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 40px;
+    width: 100%;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.dhl-contact-recruiting:hover {
+    background: var(--dhl-yellow);
+    border-color: var(--dhl-yellow);
+    color: var(--dhl-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255,204,0,0.3);
+}
+
+/* Stats Section */
+.dhl-stats-section {
+    margin-top: 50px;
+    padding: 40px 0;
+    background: linear-gradient(135deg, var(--dhl-light-gray) 0%, white 100%);
+    border-radius: 20px;
+}
+
+.dhl-stat-item {
+    text-align: center;
+    padding: 20px;
+}
+
+.dhl-stat-number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--dhl-red);
+    margin-bottom: 5px;
+}
+
+.dhl-stat-label {
+    color: var(--dhl-gray);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+/* Department Tags */
+.dhl-department-tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.dhl-department-tag {
+    background: white;
+    border: 2px solid var(--dhl-border);
+    border-radius: 30px;
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--dhl-gray);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dhl-department-tag:hover,
+.dhl-department-tag.active {
+    background: var(--dhl-red);
+    border-color: var(--dhl-red);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Job Alerts */
+.dhl-job-alert {
+    background: white;
+    border: 2px dashed var(--dhl-yellow);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.dhl-job-alert h4 {
+    color: var(--dhl-dark);
+    margin-bottom: 15px;
+}
+
+.dhl-job-alert p {
+    color: var(--dhl-gray);
+    margin-bottom: 20px;
+}
+
+.dhl-btn-alert {
+    background: transparent;
+    border: 2px solid var(--dhl-red);
+    color: var(--dhl-red);
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.dhl-btn-alert:hover {
+    background: var(--dhl-red);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212,5,17,0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .dhl-careers-hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .dhl-careers-hero p {
+        font-size: 1.1rem;
+    }
+    
+    .dhl-job-card {
+        padding: 20px;
+    }
+    
+    .dhl-job-meta {
+        gap: 10px;
+    }
+    
+    .dhl-stat-number {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .dhl-careers-hero {
+        padding: 40px 20px;
+    }
+    
+    .dhl-careers-hero h1 {
+        font-size: 2rem;
+    }
+    
+    .dhl-job-footer {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .dhl-btn-apply {
+        width: 100%;
+    }
+}
+
+/* Animation Classes */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-job {
+    animation: fadeInUp 0.5s ease forwards;
+    opacity: 0;
+}
+
+.job-card-1 { animation-delay: 0.1s; }
+.job-card-2 { animation-delay: 0.2s; }
+.job-card-3 { animation-delay: 0.3s; }
+.job-card-4 { animation-delay: 0.4s; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Hero Section -->
+    <div class="dhl-careers-hero mb-5">
+        <h1>Join the DHL Team</h1>
+        <p class="mb-0">Work with a global logistics leader — innovate, deliver and grow your career with us.</p>
+    </div>
+
+    <!-- Department Filters -->
+    <div class="dhl-department-tags mb-4">
+        <span class="dhl-department-tag active">All Departments</span>
+        <span class="dhl-department-tag">Logistics</span>
+        <span class="dhl-department-tag">Engineering</span>
+        <span class="dhl-department-tag">Operations</span>
+        <span class="dhl-department-tag">Customer Service</span>
+        <span class="dhl-department-tag">Management</span>
+    </div>
+
+    <div class="row">
+        <!-- Job Listings -->
+        <div class="col-lg-8">
+            <h3 class="mb-4" style="color: var(--dhl-dark);">
+                <i class="fas fa-briefcase me-2" style="color: var(--dhl-red);"></i>
+                Open Positions
+            </h3>
+            
+            <div class="job-list">
+                <!-- Job Card 1 -->
+                <div class="dhl-job-card animate-job job-card-1">
+                    <h5>Operations Coordinator</h5>
+                    <div class="dhl-job-meta">
+                        <span><i class="fas fa-clock"></i> Full-time</span>
+                        <span><i class="fas fa-building"></i> Logistics</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Remote / Hybrid</span>
+                    </div>
+                    <p class="dhl-job-description">
+                        Support daily operations, coordinate shipments, liaise with carriers and ensure on-time delivery across our global network.
+                    </p>
+                    <div class="dhl-job-footer">
+                        <span class="text-muted"><i class="fas fa-calendar-alt me-1"></i> Posted 2 days ago</span>
+                        <button class="dhl-btn-apply" onclick="applyForJob('Operations Coordinator')">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job Card 2 -->
+                <div class="dhl-job-card animate-job job-card-2">
+                    <h5>Software Engineer — Tracking Platform</h5>
+                    <div class="dhl-job-meta">
+                        <span><i class="fas fa-clock"></i> Full-time</span>
+                        <span><i class="fas fa-code"></i> Engineering</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Remote</span>
+                    </div>
+                    <p class="dhl-job-description">
+                        Build and improve our tracking platform, APIs and real-time map features using modern web technologies. Work with React, Node.js, and Google Maps.
+                    </p>
+                    <div class="dhl-job-footer">
+                        <span class="text-muted"><i class="fas fa-calendar-alt me-1"></i> Posted 3 days ago</span>
+                        <button class="dhl-btn-apply" onclick="applyForJob('Software Engineer — Tracking Platform')">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job Card 3 -->
+                <div class="dhl-job-card animate-job job-card-3">
+                    <h5>Customs Specialist</h5>
+                    <div class="dhl-job-meta">
+                        <span><i class="fas fa-clock"></i> Full-time</span>
+                        <span><i class="fas fa-passport"></i> Operations</span>
+                        <span><i class="fas fa-map-marker-alt"></i> On-site</span>
+                    </div>
+                    <p class="dhl-job-description">
+                        Manage import/export customs clearance, documentation and compliance for international shipments across multiple regions.
+                    </p>
+                    <div class="dhl-job-footer">
+                        <span class="text-muted"><i class="fas fa-calendar-alt me-1"></i> Posted 1 week ago</span>
+                        <button class="dhl-btn-apply" onclick="applyForJob('Customs Specialist')">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Job Card 4 -->
+                <div class="dhl-job-card animate-job job-card-4">
+                    <h5>Customer Service Representative</h5>
+                    <div class="dhl-job-meta">
+                        <span><i class="fas fa-clock"></i> Full-time</span>
+                        <span><i class="fas fa-headset"></i> Customer Service</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Hybrid</span>
+                    </div>
+                    <p class="dhl-job-description">
+                        Provide exceptional support to DHL customers, resolve inquiries and ensure satisfaction with our shipping services.
+                    </p>
+                    <div class="dhl-job-footer">
+                        <span class="text-muted"><i class="fas fa-calendar-alt me-1"></i> Posted 1 week ago</span>
+                        <button class="dhl-btn-apply" onclick="applyForJob('Customer Service Representative')">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Alert Signup -->
+            <div class="dhl-job-alert">
+                <h4><i class="fas fa-bell me-2" style="color: var(--dhl-yellow);"></i> Don't see the right role?</h4>
+                <p>Sign up for job alerts and be the first to know when new positions open.</p>
+                <div class="row g-2">
+                    <div class="col-md-8">
+                        <input type="email" class="form-control" placeholder="Enter your email address" id="alertEmail">
+                    </div>
+                    <div class="col-md-4">
+                        <button class="dhl-btn-alert w-100" onclick="signUpForAlerts()">
+                            <i class="fas fa-bell me-2"></i> Get Alerts
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <div class="dhl-benefits-card">
+                <h5>Why Join DHL?</h5>
+                <ul class="dhl-benefits-list">
+                    <li><i class="fas fa-globe-americas"></i> Global opportunities across 220+ countries</li>
+                    <li><i class="fas fa-chart-line"></i> Clear career progression paths</li>
+                    <li><i class="fas fa-medal"></i> Industry-leading training programs</li>
+                    <li><i class="fas fa-heart"></i> Comprehensive health & wellness benefits</li>
+                    <li><i class="fas fa-graduation-cap"></i> Tuition reimbursement & professional development</li>
+                    <li><i class="fas fa-users"></i> Inclusive and collaborative culture</li>
+                    <li><i class="fas fa-home"></i> Flexible work arrangements</li>
+                    <li><i class="fas fa-gift"></i> Competitive compensation & bonuses</li>
+                </ul>
+                
+                <button class="dhl-contact-recruiting" onclick="contactRecruiting()">
+                    <i class="fas fa-envelope"></i>
+                    Contact Recruiting Team
+                </button>
+
+                <!-- Quick Stats -->
+                <div class="mt-4 pt-4" style="border-top: 1px solid rgba(255,255,255,0.1);">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="text-center">
+                                <div class="h4 mb-0" style="color: var(--dhl-yellow);">50+</div>
+                                <small class="text-white-50">Open Positions</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-center">
+                                <div class="h4 mb-0" style="color: var(--dhl-yellow);">15</div>
+                                <small class="text-white-50">Countries</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="dhl-stats-section">
+        <div class="row">
+            <div class="col-md-3 col-6">
+                <div class="dhl-stat-item">
+                    <div class="dhl-stat-number">220+</div>
+                    <div class="dhl-stat-label">Countries</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="dhl-stat-item">
+                    <div class="dhl-stat-number">50k+</div>
+                    <div class="dhl-stat-label">Employees</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="dhl-stat-item">
+                    <div class="dhl-stat-number">30+</div>
+                    <div class="dhl-stat-label">Years of Excellence</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="dhl-stat-item">
+                    <div class="dhl-stat-number">#1</div>
+                    <div class="dhl-stat-label">Global Logistics</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Job application function
+function applyForJob(jobTitle) {
+    showLoading();
+    
+    // Simulate API call
+    setTimeout(() => {
+        hideLoading();
+        showNotification(`Application started for ${jobTitle}`, 'success');
+        
+        // In a real app, redirect to application form
+        // window.location.href = `/apply?job=${encodeURIComponent(jobTitle)}`;
+    }, 1000);
+}
+
+// Contact recruiting
+function contactRecruiting() {
+    window.location.href = 'mailto:careers@dhlshiptrack.com?subject=Career%20Inquiry';
+}
+
+// Sign up for job alerts
+function signUpForAlerts() {
+    const email = document.getElementById('alertEmail').value;
+    
+    if (!email || !email.includes('@')) {
+        showNotification('Please enter a valid email address', 'warning');
+        return;
+    }
+    
+    showLoading();
+    
+    // Simulate API call
+    setTimeout(() => {
+        hideLoading();
+        showNotification('Successfully signed up for job alerts!', 'success');
+        document.getElementById('alertEmail').value = '';
+    }, 1000);
+}
+
+// Department filter functionality
+document.querySelectorAll('.dhl-department-tag').forEach(tag => {
+    tag.addEventListener('click', function() {
+        // Remove active class from all tags
+        document.querySelectorAll('.dhl-department-tag').forEach(t => t.classList.remove('active'));
+        
+        // Add active class to clicked tag
+        this.classList.add('active');
+        
+        const department = this.textContent.trim();
+        
+        if (department === 'All Departments') {
+            document.querySelectorAll('.dhl-job-card').forEach(job => job.style.display = 'block');
+        } else {
+            document.querySelectorAll('.dhl-job-card').forEach(job => {
+                const jobMeta = job.querySelector('.dhl-job-meta span:nth-child(2)').textContent;
+                if (jobMeta.includes(department)) {
+                    job.style.display = 'block';
+                } else {
+                    job.style.display = 'none';
+                }
+            });
+        }
+        
+        showNotification(`Showing ${department} positions`, 'info');
+    });
+});
+
+// Initialize animations
+document.addEventListener('DOMContentLoaded', function() {
+    // Add smooth scroll for job cards
+    const jobCards = document.querySelectorAll('.dhl-job-card');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    jobCards.forEach(card => observer.observe(card));
+});
+</script>
+{% endblock %}
